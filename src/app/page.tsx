@@ -10,7 +10,7 @@ import {
   Target,
   UserCheck,
 } from "lucide-react";
-import { ClientsSection, FounderExperienceStrip } from "@/components/Credibility";
+import { FounderExperienceStrip } from "@/components/Credibility";
 import { StatsSection } from "@/components/StatsSection";
 import { CtaBand } from "@/components/CtaBand";
 import { HeroVisual } from "@/components/HeroVisual";
@@ -173,7 +173,6 @@ export default function Home() {
 
       {/* Results numbers (src/content/stats.ts). Hidden on the live site until real numbers are filled in */}
       <StatsSection />
-      <ClientsSection />
 
       {/* What we do */}
       <Section tone="mist">
