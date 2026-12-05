@@ -471,3 +471,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Punit bio updated with parts of his Cascadia bio: technical and corporate recruiting, focus on AI startups, handles the full hiring process (sourcing, screening, interviews, offers).
 - **2026-12-04:** Punit bio says he "leads" (not "handles") the full hiring process, since Mandeep also helps with sourcing.
 - **2026-12-04:** Mandeep bio: workflows "find strong candidates and match them with the companies they fit best" (client-focused; replaces "find candidates faster and automate repetitive tasks").
+- **2026-12-04:** Mandeep bio: workflows "find the people who help startups grow fast".
