@@ -468,4 +468,3 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Dropped "make more money" from Mandeep's AI consulting line.
 - **2026-12-04:** Mandeep bio names his Apple roles again: sales, the Genius Bar and Apple Business (Previously at too).
 - **2026-12-04:** Removed "studied computer science" from Mandeep bio (shown under Education).
-- **2026-12-04:** Mandeep bio paragraph 1 second sentence: builds the AI tools and workflows behind Scalewrk recruiting, so we find great candidates faster and spend less time on busywork.
