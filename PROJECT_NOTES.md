@@ -465,3 +465,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Mandeep: "IT consulting" is now "AI consulting" (bio and Previously at). He learned how each business worked, found where AI could help and trained their staff.
 - **2026-12-04:** Shortened Mandeep bio paragraph 2 (Apple roles and CS are already in Previously at and Education).
 - **2026-12-04:** Mandeep AI consulting wording: set up AI for businesses to help them grow, work better and make more money (no "trained their staff").
+- **2026-12-04:** Dropped "make more money" from Mandeep's AI consulting line.
