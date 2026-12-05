@@ -4,8 +4,8 @@ import { useId } from "react";
 // Points are shared with the favicon and social images (src/lib/brand.ts).
 import { markPoints, markViewBox } from "@/lib/brand";
 
-// `glow`: a blurred copy of the S behind it with the colours crossed over (sky blue on the left where the S
-// is purple, light violet on the right where it is blue), in the hero star colours. Used on the dark hero.
+// `glow`: a round glow behind the S like the sun, with the colours crossed over (sky blue on the left where the
+// S is purple, light violet on the right where it is blue), in the hero star colours. Used on the dark hero.
 export function LogoMark({ className = "h-7 w-auto", glow = false }: { className?: string; glow?: boolean }) {
   const id = useId();
   return (
@@ -21,24 +21,15 @@ export function LogoMark({ className = "h-7 w-auto", glow = false }: { className
               <stop offset="0" stopColor="#3fa0ff" />
               <stop offset="1" stopColor="#9685ff" />
             </linearGradient>
-            {/* Sizes are in logo units (the S is 274 tall). The glow is spread out past the edges first, then
-                blurred, so the crossed colours show around the S instead of hiding behind it */}
+            {/* In logo units (the S is 274 tall): a soft round glow like the sun */}
             <filter id={`${id}-blur`} x="-100%" y="-100%" width="300%" height="300%">
-              <feMorphology operator="dilate" radius="18" />
-              <feGaussianBlur stdDeviation="24" />
-            </filter>
-            <filter id={`${id}-wide`} x="-150%" y="-150%" width="400%" height="400%">
-              <feGaussianBlur stdDeviation="80" />
+              <feGaussianBlur stdDeviation="45" />
             </filter>
           </>
         )}
       </defs>
-      {glow && (
-        <>
-          <polygon points={markPoints} fill={`url(#${id}-glow)`} filter={`url(#${id}-wide)`} opacity={0.55} />
-          <polygon points={markPoints} fill={`url(#${id}-glow)`} filter={`url(#${id}-blur)`} />
-        </>
-      )}
+      {/* Round glow behind the S (centre of the 192 × 274 mark) */}
+      {glow && <circle cx="96" cy="137" r="150" fill={`url(#${id}-glow)`} filter={`url(#${id}-blur)`} opacity={0.75} />}
       <polygon points={markPoints} fill={`url(#${id})`} />
     </svg>
   );
