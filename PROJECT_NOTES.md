@@ -492,3 +492,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Bridge S glow is drawn inside the logo (LogoMark `glow`): a spread-out, blurred copy of the S with the colours crossed (sky blue on the left where the S is purple, light violet on the right where it is blue), in the star colours.
 - **2026-12-04:** Bridge S glow is now round like the sun: a blurred circle behind the S, sky blue on the left fading to light violet on the right.
 - **2026-12-04:** Bridge S glow made bigger (circle r 230, blur 70 in logo units); cards sit above it (z-10).
+- **2026-12-04:** Bridge S glow is real starlight colour: white centre fading to a cool blue-white edge (radial gradient), same size as before.
