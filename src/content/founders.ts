@@ -6,7 +6,7 @@
 */
 
 import type { ComponentType } from "react";
-import { Camera, Clapperboard, Dog, Dumbbell, Mountain, Music, Plane, SquareTerminal, Sunset, UtensilsCrossed } from "lucide-react";
+import { Camera, Clapperboard, Dog, Dumbbell, HandFist, Mountain, Music, Plane, SquareTerminal, Sunset, UtensilsCrossed } from "lucide-react";
 import { MuayThaiFighter, SoccerBall } from "@/components/icons";
 
 type Icon = ComponentType<{ className?: string; strokeWidth?: number }>;
@@ -48,6 +48,7 @@ export const founders: Founder[] = [
     calendlyUrl: "https://calendly.com/PLACEHOLDER",
     outsideWork: [
       { icon: Dumbbell, label: "Fitness" },
+      { icon: HandFist, label: "Boxing" },
       { icon: Dog, label: "Ducky the dog" },
       { icon: Clapperboard, label: "Movies" },
       { icon: Music, label: "Music festivals" },

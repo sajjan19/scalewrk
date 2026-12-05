@@ -480,3 +480,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Mandeep AI consulting line ends "to help them grow" (dropped "and work better").
 - **2026-12-04:** Mandeep bio and Previously at: "AI automation consultant" / "AI automation consulting" (matches his LinkedIn).
 - **2026-12-04:** About contact buttons: Email icon in brand purple, LinkedIn icon in LinkedIn blue (#0a66c2).
+- **2026-12-04:** Added "Boxing" (fist icon) to Punit's outside-work list, after Fitness.
