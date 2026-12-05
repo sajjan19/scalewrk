@@ -463,3 +463,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Titles use "&" for both founders: "Co-Founder & Principal Recruiter" and "Co-Founder & Head of AI".
 - **2026-12-04:** Mandeep bio reworded to match his Cascadia bio (manages the AI tools, automation and technical side; computer science background), keeping "AI-powered sourcing" (matches the Home hero) and the IT consulting line.
 - **2026-12-04:** Mandeep: "IT consulting" is now "AI consulting" (bio and Previously at). He learned how each business worked, found where AI could help and trained their staff.
+- **2026-12-04:** Shortened Mandeep bio paragraph 2 (Apple roles and CS are already in Previously at and Education).
