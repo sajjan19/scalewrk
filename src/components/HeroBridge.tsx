@@ -196,7 +196,7 @@ export function HeroBridge({ className = "" }: { className?: string }) {
         return (
           <div
             key={`p${i}`}
-            className={`bridge-card glass-dark absolute left-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === p ? "is-on is-person" : ""}`}
+            className={`bridge-card glass-dark absolute z-10 left-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === p ? "is-on is-person" : ""}`}
             style={{ top: `${rows[i]}%` }}
           >
             {/* key = which role, so a new one flips in. Very small phones (under 380px) hide the icon and the second line so the cards fit */}
@@ -219,7 +219,7 @@ export function HeroBridge({ className = "" }: { className?: string }) {
         return (
           <div
             key={`s${i}`}
-            className={`bridge-card glass-dark absolute right-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === s ? "is-on is-startup" : ""}`}
+            className={`bridge-card glass-dark absolute z-10 right-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === s ? "is-on is-startup" : ""}`}
             style={{ top: `${rows[i]}%` }}
           >
             <span key={startup.match} className="bridge-swap flex min-w-0 items-center gap-2 sm:gap-2.5">

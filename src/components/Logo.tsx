@@ -22,14 +22,14 @@ export function LogoMark({ className = "h-7 w-auto", glow = false }: { className
               <stop offset="1" stopColor="#9685ff" />
             </linearGradient>
             {/* In logo units (the S is 274 tall): a soft round glow like the sun */}
-            <filter id={`${id}-blur`} x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="45" />
+            <filter id={`${id}-blur`} x="-200%" y="-200%" width="500%" height="500%">
+              <feGaussianBlur stdDeviation="70" />
             </filter>
           </>
         )}
       </defs>
       {/* Round glow behind the S (centre of the 192 × 274 mark) */}
-      {glow && <circle cx="96" cy="137" r="150" fill={`url(#${id}-glow)`} filter={`url(#${id}-blur)`} opacity={0.75} />}
+      {glow && <circle cx="96" cy="137" r="230" fill={`url(#${id}-glow)`} filter={`url(#${id}-blur)`} opacity={0.75} />}
       <polygon points={markPoints} fill={`url(#${id})`} />
     </svg>
   );
