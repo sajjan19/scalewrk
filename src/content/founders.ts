@@ -63,12 +63,12 @@ export const founders: Founder[] = [
     location: "Vancouver, Canada",
     bio: [
       "Mandeep powers the “AI” in our AI-powered sourcing. He manages the AI tools, automation and technical side of Scalewrk’s recruiting, building workflows that help us find candidates faster and automate repetitive tasks.",
-      "He spent seven years at Apple across sales, technical support and Apple Business and has a background in computer science. He also helped businesses in Canada and the US grow through IT consulting.",
+      "He spent seven years at Apple across sales, technical support and Apple Business and has a background in computer science. As an AI consultant, he helped businesses in Canada and the US work faster: he learned how each one worked, found where AI could help and trained their staff to use it.",
     ],
     experienceAt: [],
     previouslyAt: [
       { name: "Apple", detail: "Sales, technical support and Apple Business" },
-      { name: "IT consulting", detail: "Helped businesses in Canada and the US grow" },
+      { name: "AI consulting", detail: "Brought AI into businesses in Canada and the US and trained their staff" },
     ],
     education: [
       { name: "University of British Columbia (UBC)", detail: "BSc in Computer Science" },
