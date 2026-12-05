@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   Bot,
   Boxes,
@@ -126,7 +126,7 @@ const people: Role[] = [
   { icon: Puzzle, title: "Product Engineer", detail: "Engineering", at: funded },
   // Newer roles that are growing fast
   { icon: Bot, title: "AI Agent Engineer", detail: "Engineering", at: funded, in: aiApps },
-  { icon: Compass, title: "Forward Deployed", detail: "Engineer", at: funded, in: deployed }, // full title is too long for the card
+  { icon: Compass, title: "Forward Deployed", detail: "Engineering", at: funded, in: deployed }, // full title is too long for the card
   { icon: Workflow, title: "GTM Engineer", detail: "Go-to-market", at: headOf },
   { icon: FlaskConical, title: "Evals Engineer", detail: "Engineering", at: funded, in: aiModels },
   { icon: Server, title: "AI Infra Engineer", detail: "Engineering", at: funded, in: aiInfra },
@@ -140,11 +140,31 @@ const pairs: [number, number][] = [
 const rows = [12.5, 37.5, 62.5, 87.5];
 const STEP_MS = 4000; // how long each match stays up
 
+// Colour for each team (left cards) and each stage (right cards)
+const teamColor: Record<string, string> = {
+  Engineering: "#a78bfa",
+  Product: "#7dd3fc",
+  Design: "#f9a8d4",
+  Sales: "#fcd34d",
+  Marketing: "#6ee7b7",
+  "Go-to-market": "#fdba74",
+};
+const stageColor: Record<Stage, string> = {
+  "Pre-seed": "#cbd5e1",
+  Seed: "#6ee7b7",
+  "Series A": "#7dd3fc",
+  "Series B": "#a78bfa",
+  "Series C": "#f9a8d4",
+  "Series D": "#fcd34d",
+};
+
 // Line from a person card (left) to the S, and from the S to a startup card (right), in a 0–100 box
-const leftLine = (y: number) => `M 34 ${y} C 41 ${y}, 39 50, 45 50`;
-const rightLine = (y: number) => `M 55 50 C 61 50, 59 ${y}, 66 ${y}`;
+const leftLine = (y: number) => `M 36 ${y} C 42 ${y}, 40 50, 45 50`;
+const rightLine = (y: number) => `M 55 50 C 60 50, 58 ${y}, 64 ${y}`;
 
 export function HeroBridge({ className = "" }: { className?: string }) {
+  // Each copy (phone and desktop) gets its own gradient ids
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   // Counts up every STEP_MS. People who turn off motion keep the first pair lit, with nothing moving.
   const [step, setStep] = useState(0);
 
@@ -174,75 +194,116 @@ export function HeroBridge({ className = "" }: { className?: string }) {
     while (pairs[m % pairs.length][1] !== slot) m++;
     const role = people[roleCount(pairs[m % pairs.length][0], m) % people.length];
     const pool = role.in ?? industries;
-    return { match: m, title: pick(role.at, m), detail: pick(pool, m) };
+    return { match: m, stage: pick(role.at, m), industry: pick(pool, m) };
   };
 
+  const person = people[roleCount(p, step) % people.length];
+  const startup = startupFor(s);
+
   return (
-    <div className={`hero-bridge relative mx-auto aspect-[5/4] w-full max-w-lg lg:mx-0 lg:justify-self-end ${className}`} aria-hidden="true">
-      {/* Lines: faint for everyone, bright for the pair being matched */}
+    <div className={`hero-match relative mx-auto aspect-[5/4] w-full max-w-lg lg:mx-0 lg:justify-self-end ${className}`} aria-hidden="true">
+      {/* Column labels (tablets and up; phones are short on space) */}
+      <span className="absolute -top-7 left-0 hidden text-[11px] font-semibold tracking-[0.14em] text-white/40 uppercase sm:block">Talent</span>
+      <span className="absolute -top-7 right-0 hidden text-[11px] font-semibold tracking-[0.14em] text-white/40 uppercase sm:block">Startups</span>
+
+      {/* Lines: hairlines for everyone; the matched pair gets a coloured line with a spark running along it */}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+        <defs>
+          <linearGradient id={`${uid}-l`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor={teamColor[person.detail] ?? "#a78bfa"} />
+            <stop offset="1" stopColor="#8b5cf6" />
+          </linearGradient>
+          <linearGradient id={`${uid}-r`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#6366f1" />
+            <stop offset="1" stopColor={stageColor[startup.stage]} />
+          </linearGradient>
+        </defs>
         {rows.map((y, i) => (
-          <path key={`l${i}`} d={leftLine(y)} vectorEffect="non-scaling-stroke" className={`bridge-line ${i === p ? "is-on is-left" : ""}`} />
+          <path key={`l${i}`} d={leftLine(y)} vectorEffect="non-scaling-stroke" className="match-line" />
         ))}
         {rows.map((y, i) => (
-          <path key={`r${i}`} d={rightLine(y)} vectorEffect="non-scaling-stroke" className={`bridge-line ${i === s ? "is-on is-right" : ""}`} />
+          <path key={`r${i}`} d={rightLine(y)} vectorEffect="non-scaling-stroke" className="match-line" />
         ))}
+        {/* The lit pair, redrawn on top (key = step so the spark restarts with each match) */}
+        <g key={step}>
+          <path d={leftLine(rows[p])} vectorEffect="non-scaling-stroke" className="match-line is-on" style={{ stroke: `url(#${uid}-l)` }} />
+          <path d={rightLine(rows[s])} vectorEffect="non-scaling-stroke" className="match-line is-on" style={{ stroke: `url(#${uid}-r)` }} />
+          <path d={leftLine(rows[p])} pathLength={100} vectorEffect="non-scaling-stroke" className="match-spark" />
+          <path d={rightLine(rows[s])} pathLength={100} vectorEffect="non-scaling-stroke" className="match-spark is-right" />
+        </g>
       </svg>
 
       {/* People */}
       {rows.map((_, i) => {
         const at = roleCount(i, step);
-        const person = people[at % people.length];
+        const role = people[at % people.length];
+        const color = teamColor[role.detail] ?? "#a78bfa";
         return (
           <div
             key={`p${i}`}
-            className={`bridge-card glass-dark absolute left-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === p ? "is-on is-person" : ""}`}
-            style={{ top: `${rows[i]}%` }}
+            className={`match-card absolute left-0 flex h-[20%] w-[36%] -translate-y-1/2 items-center rounded-2xl px-2 text-white sm:px-3 ${i === p ? "is-on" : ""}`}
+            style={{ top: `${rows[i]}%`, "--c": color } as React.CSSProperties}
           >
-            {/* key = which role, so a new one flips in. Very small phones (under 380px) hide the icon and the second line so the cards fit */}
+            {/* key = which role, so a new one flips in. Under 380px the icon and team name hide so the cards fit */}
             <span key={at} className="bridge-swap flex min-w-0 items-center gap-2 sm:gap-2.5">
-              <span className="hidden h-7 w-7 flex-none items-center justify-center rounded-full bg-violet-400/20 text-violet-200 min-[380px]:flex sm:h-8 sm:w-8">
-                <person.icon className="h-4 w-4" strokeWidth={2} />
+              <span
+                className="hidden h-7 w-7 flex-none items-center justify-center rounded-lg min-[380px]:flex sm:h-9 sm:w-9 sm:rounded-xl"
+                style={{ background: `color-mix(in srgb, ${color} 16%, transparent)`, color }}
+              >
+                <role.icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2} />
               </span>
               <span className="min-w-0">
-                <span className="block text-[11px] leading-tight font-semibold sm:text-[13px]">{person.title}</span>
-                <span className="hidden truncate text-[10px] text-white/55 min-[380px]:block sm:text-xs">{person.detail}</span>
+                <span className="line-clamp-2 text-[11px] leading-tight font-semibold sm:text-sm">{role.title}</span>
+                <span className="mt-0.5 hidden truncate text-[10px] font-medium min-[380px]:block sm:text-[11px]" style={{ color }}>
+                  {role.detail}
+                </span>
               </span>
             </span>
           </div>
         );
       })}
 
-      {/* Startups */}
+      {/* Startups: a coloured stage badge over the industry */}
       {rows.map((_, i) => {
-        const startup = startupFor(i);
+        const co = startupFor(i);
+        const color = stageColor[co.stage];
         return (
           <div
             key={`s${i}`}
-            className={`bridge-card glass-dark absolute right-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === s ? "is-on is-startup" : ""}`}
-            style={{ top: `${rows[i]}%` }}
+            className={`match-card absolute right-0 flex h-[20%] w-[36%] -translate-y-1/2 items-center rounded-2xl px-2 text-white sm:px-3 ${i === s ? "is-on" : ""}`}
+            style={{ top: `${rows[i]}%`, "--c": color } as React.CSSProperties}
           >
-            <span key={startup.match} className="bridge-swap flex min-w-0 items-center gap-2 sm:gap-2.5">
-              <span className="hidden h-7 w-7 flex-none items-center justify-center rounded-full bg-blue-400/20 text-blue-200 min-[380px]:flex sm:h-8 sm:w-8">
-                <Rocket className="h-4 w-4" strokeWidth={2} />
+            <span key={co.match} className="bridge-swap flex min-w-0 items-center gap-2 sm:gap-2.5">
+              <span
+                className="hidden h-7 w-7 flex-none items-center justify-center rounded-lg min-[380px]:flex sm:h-9 sm:w-9 sm:rounded-xl"
+                style={{ background: `color-mix(in srgb, ${color} 16%, transparent)`, color }}
+              >
+                <Rocket className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2} />
               </span>
               <span className="min-w-0">
-                <span className="block text-[11px] leading-tight font-semibold sm:text-[13px]">{startup.title}</span>
-                <span className="hidden truncate text-[10px] text-white/55 min-[380px]:block sm:text-xs">{startup.detail}</span>
+                <span
+                  className="inline-block rounded-full px-1.5 py-px text-[9px] leading-tight font-semibold whitespace-nowrap sm:px-2 sm:text-[11px]"
+                  style={{ background: `color-mix(in srgb, ${color} 18%, transparent)`, color }}
+                >
+                  {co.stage}
+                </span>
+                <span className="mt-0.5 block truncate text-[11px] leading-tight font-semibold sm:mt-1 sm:text-sm">{co.industry}</span>
               </span>
             </span>
           </div>
         );
       })}
 
-      {/* Scalewrk in the middle, with a "Matched" tag for each new pair */}
+      {/* Scalewrk in the middle: a ring pulses out with each match, then the "Matched" tag */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-        <span key={step} className="bridge-hub flex h-11 w-11 items-center justify-center rounded-2xl bg-white sm:h-14 sm:w-14">
+        <span key={`r${step}`} className="match-pulse absolute inset-0 rounded-2xl" />
+        <span key={`r2${step}`} className="match-pulse is-late absolute inset-0 rounded-2xl" />
+        <span className="match-hub relative flex h-11 w-11 items-center justify-center rounded-2xl bg-white sm:h-14 sm:w-14">
           <LogoMark className="h-6 w-auto sm:h-7" />
         </span>
         <span
           key={`m${step}`}
-          className="bridge-matched absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-emerald-200 ring-1 ring-emerald-300/30 sm:text-[11px]"
+          className="bridge-matched absolute top-full left-1/2 mt-2.5 -translate-x-1/2 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-emerald-200 ring-1 ring-emerald-300/30 sm:text-[11px]"
         >
           ✓ Matched
         </span>
