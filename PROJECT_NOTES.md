@@ -460,3 +460,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Mandeep's title is now "Co-Founder, Head of AI" (was "Co-Founder, Head of Growth & Technology"). Bio already leads with building the AI sourcing tools, so it stays.
 - **2026-12-04:** Added "Claude Code" (terminal icon) to Mandeep's outside-work list, after Vibe coding.
 - **2026-12-04:** Removed "Vibe coding" from Mandeep's outside-work list (Claude Code covers it).
+- **2026-12-04:** Titles use "&" for both founders: "Co-Founder & Principal Recruiter" and "Co-Founder & Head of AI".

@@ -57,7 +57,7 @@ export const founders: Founder[] = [
   },
   {
     name: "Mandeep Sajjan",
-    title: "Co-Founder, Head of AI",
+    title: "Co-Founder & Head of AI",
     initials: "MS",
     photo: "/founders/mandeep-sajjan-square.jpg",
     location: "Vancouver, Canada",
