@@ -36,7 +36,7 @@ export const founders: Founder[] = [
     title: "Co-Founder & Principal Recruiter",
     initials: "PS",
     photo: "/founders/punit.jpg",
-    location: "Vancouver, Canada",
+    location: "Vancouver, BC",
     bio: [
       "Punit has worked in tech recruiting since 2018, hiring for high-growth companies like TikTok, PayPal and Sully.ai. He has experience across technical and corporate recruiting, with a focus on AI startups.",
       "He has hired across engineering, sales and go-to-market teams. He leads the full hiring process, from sourcing and screening candidates to managing interviews and offers.",
@@ -60,7 +60,7 @@ export const founders: Founder[] = [
     title: "Co-Founder & Head of AI",
     initials: "MS",
     photo: "/founders/mandeep-sajjan-square.jpg",
-    location: "Vancouver, Canada & Seattle, United States",
+    location: "Vancouver, BC & Seattle, WA",
     bio: [
       "Mandeep powers the “AI” in our AI-powered sourcing. He manages the AI tools, automation and technical side of Scalewrk’s recruiting, building workflows that help startups build the teams behind their growth.",
       "He spent seven years at Apple in sales, the Genius Bar and Apple Business. As an AI consultant, he set up AI for businesses in Canada and the US to help them grow and work better.",
