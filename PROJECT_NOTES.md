@@ -487,3 +487,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** TODO.md has a new "Business setup" section at the top: register the business, money, domain and email, and before the first client pays.
 - **2026-12-04:** Bridge S box is see-through glass (glass-dark) instead of white.
 - **2026-12-04:** Bridge S floats on its own (no box), with a purple-blue glow; S is 44px tall on phones, 56px from tablets up.
+- **2026-12-04:** Brighter S undone; the bridge S keeps the brand colours with a white glow instead.

@@ -771,9 +771,9 @@ body[data-menu="open"] .mobile-book-bar {
     inset 0 0 0 1px rgba(96, 165, 250, 0.7),
     0 0 24px -4px rgba(96, 165, 250, 0.7);
 }
-/* The S floats on its own (no box), with a soft glow so it stands out on the night sky */
+/* The S floats on its own (no box), with a white glow so it stands out on the night sky */
 .bridge-hub {
-  filter: drop-shadow(0 0 12px rgba(122, 47, 245, 0.75)) drop-shadow(0 0 4px rgba(96, 165, 250, 0.5));
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
   animation: bridge-hub 1s cubic-bezier(0.22, 1.4, 0.36, 1) both;
 }
 @keyframes bridge-hub {
