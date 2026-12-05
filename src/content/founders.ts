@@ -6,7 +6,7 @@
 */
 
 import type { ComponentType } from "react";
-import { Camera, Clapperboard, CodeXml, Dog, Dumbbell, Mountain, Music, Plane, SquareTerminal, Sunset, UtensilsCrossed } from "lucide-react";
+import { Camera, Clapperboard, Dog, Dumbbell, Mountain, Music, Plane, SquareTerminal, Sunset, UtensilsCrossed } from "lucide-react";
 import { MuayThaiFighter, SoccerBall } from "@/components/icons";
 
 type Icon = ComponentType<{ className?: string; strokeWidth?: number }>;
@@ -82,7 +82,6 @@ export const founders: Founder[] = [
       { icon: MuayThaiFighter, label: "Muay Thai" },
       { icon: SoccerBall, label: "Soccer" },
       { icon: Mountain, label: "Hiking" },
-      { icon: CodeXml, label: "Vibe coding" },
       { icon: SquareTerminal, label: "Claude Code" },
       { icon: Camera, label: "Photography" },
       { icon: Sunset, label: "Sunsets" },

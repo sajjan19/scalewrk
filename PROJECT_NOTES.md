@@ -459,3 +459,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** LinkedIn banners in marketing/linkedin: profile (1584×396) and company page (1128×191), rendered at 2x with local headless Chrome from profile.html / company.html (shared banner.css, banner.js, icons.js and the Geist font). Same night sky, gradient headline and a still "bridge" match. Content stays clear of where LinkedIn puts the profile photo / page logo (bottom-left).
 - **2026-12-04:** Mandeep's title is now "Co-Founder, Head of AI" (was "Co-Founder, Head of Growth & Technology"). Bio already leads with building the AI sourcing tools, so it stays.
 - **2026-12-04:** Added "Claude Code" (terminal icon) to Mandeep's outside-work list, after Vibe coding.
+- **2026-12-04:** Removed "Vibe coding" from Mandeep's outside-work list (Claude Code covers it).
