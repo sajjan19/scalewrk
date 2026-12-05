@@ -489,3 +489,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Bridge S floats on its own (no box), with a purple-blue glow; S is 44px tall on phones, 56px from tablets up.
 - **2026-12-04:** Brighter S undone; the bridge S keeps the brand colours with a white glow instead.
 - **2026-12-04:** Bridge S glow now matches the hero stars (light violet close in, soft sky-blue halo) instead of white.
+- **2026-12-04:** Bridge S glow is drawn inside the logo (LogoMark `glow`): a spread-out, blurred copy of the S with the colours crossed (sky blue on the left where the S is purple, light violet on the right where it is blue), in the star colours.

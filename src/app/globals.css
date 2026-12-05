@@ -771,11 +771,9 @@ body[data-menu="open"] .mobile-book-bar {
     inset 0 0 0 1px rgba(96, 165, 250, 0.7),
     0 0 24px -4px rgba(96, 165, 250, 0.7);
 }
-/* The S floats on its own (no box) and glows like the hero stars: light violet close in, a soft sky-blue
-   halo further out (the stars are the brand violet and blue, brightened) */
+/* The S floats on its own (no box). Its glow is drawn inside the logo (LogoMark `glow`): sky blue on the
+   left where the S is purple, light violet on the right where it is blue */
 .bridge-hub {
-  filter: drop-shadow(0 0 2px rgba(150, 133, 255, 0.95)) drop-shadow(0 0 10px rgba(150, 133, 255, 0.65))
-    drop-shadow(0 0 20px rgba(63, 160, 255, 0.45));
   animation: bridge-hub 1s cubic-bezier(0.22, 1.4, 0.36, 1) both;
 }
 @keyframes bridge-hub {
