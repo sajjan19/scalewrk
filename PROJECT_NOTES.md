@@ -483,3 +483,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Added "Boxing" (fist icon) to Punit's outside-work list, after Fitness.
 - **2026-12-04:** Punit "Boxing" tag now uses a custom BoxingGlove icon (src/components/icons.tsx) instead of the fist.
 - **2026-12-04:** Bridge redesign undone (back to the first design). The S in the middle is bigger: 56px on phones (was 44), 72px from tablets up (was 56). Lint skips marketing/ (LinkedIn banner scripts).
+- **2026-12-04:** Bridge S a bit bigger again: 60px on phones, 80px from tablets up (13px line gap each side at 320px).
