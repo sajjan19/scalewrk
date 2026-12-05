@@ -773,7 +773,7 @@ body[data-menu="open"] .mobile-book-bar {
 }
 /* The S floats on its own (no box), with a soft glow so it stands out on the night sky */
 .bridge-hub {
-  filter: drop-shadow(0 0 12px rgba(122, 47, 245, 0.75)) drop-shadow(0 0 4px rgba(96, 165, 250, 0.5));
+  filter: drop-shadow(0 0 14px rgba(167, 139, 250, 0.8)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.35));
   animation: bridge-hub 1s cubic-bezier(0.22, 1.4, 0.36, 1) both;
 }
 @keyframes bridge-hub {
