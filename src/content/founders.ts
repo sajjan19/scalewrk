@@ -39,7 +39,7 @@ export const founders: Founder[] = [
     location: "Vancouver, Canada",
     bio: [
       "Punit has worked in tech recruiting since 2018, hiring for high-growth companies like TikTok, PayPal and Sully.ai. He has experience across technical and corporate recruiting, with a focus on AI startups.",
-      "He has hired across engineering, sales and go-to-market teams. He handles the full hiring process, from sourcing and screening candidates to managing interviews and offers.",
+      "He has hired across engineering, sales and go-to-market teams. He leads the full hiring process, from sourcing and screening candidates to managing interviews and offers.",
     ],
     experienceAt: ["TikTok", "PayPal", "Sully.ai"],
     education: [{ name: "British Columbia Institute of Technology (BCIT)", detail: "School of Business + Media" }],
