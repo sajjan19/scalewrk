@@ -45,3 +45,27 @@ export function SoccerBall({ className = "h-5 w-5", strokeWidth = 1.75 }: IconPr
   );
 }
 
+
+// A boxing glove: the mitt with the thumb wrapped over the front and a laced cuff
+export function BoxingGlove({ className = "h-5 w-5", strokeWidth = 1.75 }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {/* mitt */}
+      <path d="M7.5 10.5V9a6 6 0 0 1 6-6h.5a5.5 5.5 0 0 1 5.5 5.5V12a3 3 0 0 1-3 3H8" />
+      {/* thumb */}
+      <path d="M11 10.5H6.75a2.25 2.25 0 0 0 0 4.5H8" />
+      {/* cuff and strap */}
+      <rect x="8" y="15" width="10.5" height="6" rx="1.5" />
+      <path d="M11 18h4.5" />
+    </svg>
+  );
+}
