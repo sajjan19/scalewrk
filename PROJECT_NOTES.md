@@ -479,3 +479,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Founder locations in local style: Punit "Vancouver, BC", Mandeep "Vancouver, BC & Seattle, WA" (matches job listings, one line on phones).
 - **2026-12-04:** Mandeep AI consulting line ends "to help them grow" (dropped "and work better").
 - **2026-12-04:** Mandeep bio and Previously at: "AI automation consultant" / "AI automation consulting" (matches his LinkedIn).
+- **2026-12-04:** About contact buttons: Email icon in brand purple, LinkedIn icon in LinkedIn blue (#0a66c2).
