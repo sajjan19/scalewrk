@@ -38,8 +38,8 @@ export const founders: Founder[] = [
     photo: "/founders/punit.jpg",
     location: "Vancouver, Canada",
     bio: [
-      "Punit has worked in tech recruiting since 2018, hiring for high-growth companies like TikTok, PayPal and Sully.ai.",
-      "He has hired across engineering, sales and go-to-market teams. That gives him a clear view of the people who drive product and revenue at a startup. He brings that experience to every Scalewrk search.",
+      "Punit has worked in tech recruiting since 2018, hiring for high-growth companies like TikTok, PayPal and Sully.ai. He has experience across technical and corporate recruiting, with a focus on AI startups.",
+      "He has hired across engineering, sales and go-to-market teams. He handles the full hiring process, from sourcing and screening candidates to managing interviews and offers.",
     ],
     experienceAt: ["TikTok", "PayPal", "Sully.ai"],
     education: [{ name: "British Columbia Institute of Technology (BCIT)", detail: "School of Business + Media" }],

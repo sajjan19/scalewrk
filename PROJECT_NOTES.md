@@ -468,3 +468,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Dropped "make more money" from Mandeep's AI consulting line.
 - **2026-12-04:** Mandeep bio names his Apple roles again: sales, the Genius Bar and Apple Business (Previously at too).
 - **2026-12-04:** Removed "studied computer science" from Mandeep bio (shown under Education).
+- **2026-12-04:** Punit bio updated with parts of his Cascadia bio: technical and corporate recruiting, focus on AI startups, handles the full hiring process (sourcing, screening, interviews, offers).
