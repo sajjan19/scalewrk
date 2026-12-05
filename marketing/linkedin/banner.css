@@ -1,0 +1,89 @@
+/* Shared styles for the LinkedIn banners (same night sky, glass and gradient as the Home hero) */
+@font-face {
+  font-family: Geist;
+  font-weight: 100 900;
+  src: url(geist-latin.woff2) format("woff2");
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; background: #0b1020; }
+body { font-family: Geist, system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+
+.banner {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background: linear-gradient(160deg, #0b1020 0%, #141a3a 55%, #1e1b4b 100%);
+}
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  background: linear-gradient(135deg, rgba(122, 47, 245, 0.32), rgba(13, 110, 253, 0.28));
+}
+.star { position: absolute; border-radius: 50%; background: #fff; }
+
+.gradient {
+  background: linear-gradient(90deg, #a78bfa, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.glass {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.logo { display: flex; align-items: center; gap: 0.45em; }
+.logo svg { height: 1.25em; width: auto; }
+.logo b { font-weight: 700; }
+.logo span { font-weight: 300; }
+
+/* Mini bridge: people on the left, the S in the middle, startups on the right */
+.bridge { position: absolute; }
+.bridge svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bridge .line { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 1.5; }
+.bridge .line.on { stroke: url(#lit); stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.8)); }
+.card {
+  position: absolute;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  border-radius: 0.8em;
+  padding: 0.55em 0.75em;
+  opacity: 0.72;
+}
+.card.on { opacity: 1; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 1.5px rgba(167, 139, 250, 0.7), 0 0 24px rgba(139, 92, 246, 0.45); }
+.card.startup.on { box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 1.5px rgba(96, 165, 250, 0.7), 0 0 24px rgba(59, 130, 246, 0.45); }
+.card .icon {
+  flex: none;
+  width: 1.9em; height: 1.9em;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(167, 139, 250, 0.2);
+  color: #ddd6fe;
+}
+.card.startup .icon { background: rgba(96, 165, 250, 0.2); color: #bfdbfe; }
+.card .icon svg { width: 1em; height: 1em; }
+.card .t { display: block; font-weight: 600; font-size: 0.95em; line-height: 1.15; white-space: nowrap; }
+.card .d { display: block; font-size: 0.78em; color: rgba(255, 255, 255, 0.58); white-space: nowrap; }
+.hub {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 0.9em;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+}
+.matched {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 0.2em 0.65em;
+  font-size: 0.72em;
+  font-weight: 600;
+  color: #a7f3d0;
+  background: rgba(52, 211, 153, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(110, 231, 183, 0.3);
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>LinkedIn company page banner (1128×191)</title>
+<link rel="stylesheet" href="banner.css" />
+<style>
+  /* Company page cover. The page logo covers the bottom-left, so the text starts at x≈230 */
+  :root { --w: 1128px; --h: 191px; }
+  .text { position: absolute; left: 232px; top: 40px; }
+  h1 { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; }
+  .sub { margin-top: 12px; font-size: 15px; line-height: 1.45; color: #cbd5e1; }
+  .sub b { color: #fff; font-weight: 600; }
+  .bridge { left: 790px; top: 14px; width: 318px; height: 163px; font-size: 10px; }
+</style>
+</head>
+<body>
+  <div class="banner" id="banner">
+    <div class="glow" style="left: 760px; top: -220px; width: 420px; height: 420px"></div>
+
+    <div class="text">
+      <h1>Built to <span class="gradient">Scale</span>. Powered by <span class="gradient">Talent</span>.</h1>
+      <p class="sub">Engineering, product, design, sales and marketing hires<br />for startups from <b>Seed to Series D</b> · US and Canada</p>
+    </div>
+
+    <div class="bridge" id="bridge"></div>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="banner.js"></script>
+  <script>
+    bridge(document.getElementById("bridge"), {
+      people: [
+        { icon: "brain-circuit", t: "AI Engineer", d: "Engineering" },
+        { icon: "handshake", t: "Account Exec", d: "Sales" },
+        { icon: "palette", t: "Designer", d: "Design" },
+      ],
+      startups: [
+        { icon: "rocket", t: "Seed", d: "AI agents" },
+        { icon: "rocket", t: "Series A", d: "Fintech" },
+        { icon: "rocket", t: "Series B", d: "Voice AI" },
+      ],
+      lit: [0, 1],
+      hub: 38,
+    });
+    stars(document.getElementById("banner"), 90, 11, [[225, 30, 780, 160], [785, 10, 1115, 182]]);
+  </script>
+</body>
+</html>
