@@ -473,3 +473,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Mandeep bio: workflows "find strong candidates and match them with the companies they fit best" (client-focused; replaces "find candidates faster and automate repetitive tasks").
 - **2026-12-04:** Mandeep bio: workflows "find the people who help startups grow fast".
 - **2026-12-04:** Mandeep bio: workflows "help startups build the teams behind their growth".
+- **2026-12-04:** Mandeep location: "Vancouver, Canada & Seattle, US" (fits one line on a 375px phone).
