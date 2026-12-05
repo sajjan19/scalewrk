@@ -8,6 +8,35 @@ When you finish an item, tick it here (`[x]`) and update PROJECT_NOTES.md.
 
 ---
 
+## Business setup (do first: the rest depends on it)
+
+Suggested order: accountant → register → co-founder agreement → bank account → domain and email → connect the site → client agreement. The domain can be bought any time.
+
+### Register the business
+- [ ] **Talk to an accountant** who knows Canada–US (cross-border) work. Punit is in Vancouver, Mandeep in Vancouver and Seattle, and clients will be in both countries, so the structure matters for tax.
+- [ ] **Choose a structure**: BC partnership or sole proprietorship (quick, cheap), or a BC corporation (protects personal assets, can save tax as you grow). Maybe a Washington LLC later if much of the revenue is from the US.
+- [ ] **Register with BC Registries** (name approval, then registration or incorporation).
+- [ ] **CRA Business Number**.
+- [ ] **GST/HST**: register once revenue passes $30K over four quarters (or earlier by choice).
+- [ ] If you set up in Washington: **EIN**, **WA business license** and **B&O tax** registration.
+- [ ] **Co-founder agreement**: ownership %, roles, how money is split and what happens if someone leaves. Do this before money comes in.
+- [ ] **Trademark "Scalewrk"** (optional, later).
+
+### Money
+- [ ] **Business bank account**: open after registering (the bank asks for the papers). Pick one that handles CAD and USD, since US clients pay in USD.
+- [ ] **Invoicing**: QuickBooks, Wave or Stripe Invoicing.
+- [ ] **Bookkeeping**: keep business and personal spending separate from day one.
+
+### Domain and email
+- [ ] **Buy scalewrk.ai** (Namecheap, Cloudflare or Porkbun). .ai costs more than .com and some registrars ask for 2 years upfront.
+- [ ] **Email on the domain** (Google Workspace or Microsoft 365): create info@, punit@ and mandeep@scalewrk.ai. The site already shows these addresses, so mail to them bounces until this is done.
+- [ ] **Connect the domain to Vercel** (see "Connect domain" below).
+
+### Before the first client pays
+- [ ] **Client agreement**: fee (usually a % of first-year salary), payment terms and a replacement guarantee if a hire leaves early.
+- [ ] **Professional liability (E&O) insurance**.
+- [ ] **Candidate privacy**: you'll hold resumes, so follow BC and Canadian privacy rules (and have a lawyer review the privacy page, below).
+
 ## Before launch (links and accounts)
 
 - [ ] **Calendly link**: create the intro-call event, then paste its link into `src/content/site.ts` → `calendlyUrl`. Until then, Contact and /meet show an amber box with an "Email us to book" link.
