@@ -457,3 +457,5 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-11-22:** Bridge: added Series D. Growing-team roles, Staff/Platform/Enterprise Sales and general roles can meet Series D; Founding Engineer and "Head of" roles cannot.
 - **2026-12-03:** Removed the "Recent placements" section (LoanCrate card) from Home. ClientsSection and src/content/clients.ts are kept, so it can come back by adding `<ClientsSection />` after `<StatsSection />` in page.tsx.
 - **2026-12-04:** LinkedIn banners in marketing/linkedin: profile (1584×396) and company page (1128×191), rendered at 2x with local headless Chrome from profile.html / company.html (shared banner.css, banner.js, icons.js and the Geist font). Same night sky, gradient headline and a still "bridge" match. Content stays clear of where LinkedIn puts the profile photo / page logo (bottom-left).
+- **2026-12-04:** Mandeep's title is now "Co-Founder, Head of AI" (was "Co-Founder, Head of Growth & Technology"). Bio already leads with building the AI sourcing tools, so it stays.
+- **2026-12-04:** Added "Claude Code" (terminal icon) to Mandeep's outside-work list, after Vibe coding.
