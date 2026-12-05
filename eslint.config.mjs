@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone marketing files (LinkedIn banners), not part of the site
+    "marketing/**",
   ]),
 ]);
 
