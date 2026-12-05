@@ -474,3 +474,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Mandeep bio: workflows "find the people who help startups grow fast".
 - **2026-12-04:** Mandeep bio: workflows "help startups build the teams behind their growth".
 - **2026-12-04:** Mandeep location: "Vancouver, Canada & Seattle, US" (fits one line on a 375px phone).
+- **2026-12-04:** Seattle page: "Local to Seattle" card (Mandeep is in Seattle, rest of the team in Vancouver, same Pacific time) and the "Are you based in Seattle?" FAQ now says yes.

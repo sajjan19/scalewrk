@@ -1,4 +1,4 @@
-import { Building2, Car, Search } from "lucide-react";
+import { Building2, MapPin, Search } from "lucide-react";
 import { CityPage } from "@/components/CityPage";
 import { pageMetadata } from "@/lib/metadata";
 import seattlePhoto from "../../../public/places/seattle.jpg";
@@ -35,9 +35,9 @@ export default function SeattlePage() {
           body: ["Engineers who want to work in Seattle", "Remote hires for distributed teams", "We match the setup your team uses"],
         },
         {
-          icon: Car,
-          title: "Close by and on your time",
-          body: ["Our team is just up the road in Vancouver", "Same Pacific time zone", "Calls and updates during your workday"],
+          icon: MapPin,
+          title: "Local to Seattle",
+          body: ["Our co-founder Mandeep is in Seattle", "The rest of the team is just up the road in Vancouver", "Same Pacific time zone"],
         },
         {
           icon: Search,
@@ -54,7 +54,7 @@ export default function SeattlePage() {
         },
         {
           q: "Are you based in Seattle?",
-          a: "Our team is based in Vancouver, a short trip from Seattle and on the same Pacific time. We work with Seattle teams over video and phone.",
+          a: "Yes. Our co-founder Mandeep Sajjan is in Seattle and the rest of the team is just up the road in Vancouver, on the same Pacific time. We can meet in person or over video.",
         },
         {
           q: "Can you find engineers who want to move from big tech to a startup?",
