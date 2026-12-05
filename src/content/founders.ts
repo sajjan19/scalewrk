@@ -62,7 +62,7 @@ export const founders: Founder[] = [
     photo: "/founders/mandeep-sajjan-square.jpg",
     location: "Vancouver, Canada",
     bio: [
-      "Mandeep powers the “AI” in our AI-powered sourcing. He manages the AI tools, automation and technical side of Scalewrk’s recruiting, building workflows that help us find candidates faster and automate repetitive tasks.",
+      "Mandeep powers the “AI” in our AI-powered sourcing. He manages the AI tools, automation and technical side of Scalewrk’s recruiting, building workflows that find strong candidates and match them with the companies they fit best.",
       "He spent seven years at Apple in sales, the Genius Bar and Apple Business. As an AI consultant, he set up AI for businesses in Canada and the US to help them grow and work better.",
     ],
     experienceAt: [],
