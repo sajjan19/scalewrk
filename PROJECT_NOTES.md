@@ -468,3 +468,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Dropped "make more money" from Mandeep's AI consulting line.
 - **2026-12-04:** Mandeep bio names his Apple roles again: sales, the Genius Bar and Apple Business (Previously at too).
 - **2026-12-04:** Removed "studied computer science" from Mandeep bio (shown under Education).
+- **2026-12-04:** Mandeep bio paragraph 1: uses AI like a matchmaker to find great candidates and pair them with the startups they fit best.
