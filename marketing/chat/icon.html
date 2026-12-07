@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Scalewrk chat icon (1024×1024)</title>
+<!-- Chat profile icon: the S with its starlight glow on the Home hero's night sky.
+     Content stays inside the middle circle so it still works when a chat app crops it round.
+     Render: headless Chrome at 1024×1024 (see PROJECT_NOTES.md). -->
+<style>
+  html, body { margin: 0; width: 1024px; height: 1024px; overflow: hidden; background: #0b1020; }
+  .icon {
+    position: relative; width: 1024px; height: 1024px; overflow: hidden;
+    background: linear-gradient(160deg, #0b1020 0%, #141a3a 55%, #1e1b4b 100%);
+  }
+  .star { position: absolute; border-radius: 50%; background: #fff; }
+  svg.mark { position: absolute; left: 50%; top: 50%; height: 440px; transform: translate(-50%, -50%); overflow: visible; }
+</style>
+</head>
+<body>
+<div class="icon" id="icon">
+  <svg class="mark" viewBox="0 0 192 274">
+    <defs>
+      <linearGradient id="s" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7a2ff5" />
+        <stop offset="1" stop-color="#0d6efd" />
+      </linearGradient>
+      <!-- Real starlight: white centre, cool blue-white edge -->
+      <radialGradient id="glow">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.45" stop-color="#e8eeff" />
+        <stop offset="1" stop-color="#b8c9ff" stop-opacity="0.15" />
+      </radialGradient>
+      <filter id="blur" x="-200%" y="-200%" width="500%" height="500%">
+        <feGaussianBlur stdDeviation="70" />
+      </filter>
+    </defs>
+    <circle cx="96" cy="137" r="230" fill="url(#glow)" filter="url(#blur)" opacity="0.8" />
+    <polygon points="192,0 192,60 80,105 192,145 192,205 0,274 0,212 107,175 0,136 0,76" fill="url(#s)" />
+  </svg>
+</div>
+<script>
+  // A few faint stars, the same every time; none near the middle so the S stays clean
+  let seed = 5;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const icon = document.getElementById("icon");
+  for (let i = 0; i < 70; i++) {
+    const x = rand() * 1024, y = rand() * 1024, size = rand() < 0.2 ? 5 : rand() < 0.5 ? 3.5 : 2.5, o = 0.25 + rand() * 0.55;
+    if (Math.hypot(x - 512, y - 512) < 330) continue;
+    const s = document.createElement("span");
+    s.className = "star";
+    Object.assign(s.style, { left: x + "px", top: y + "px", width: size + "px", height: size + "px", opacity: o,
+      boxShadow: size > 4 ? "0 0 10px rgba(255,255,255,.8)" : "none" });
+    icon.prepend(s);
+  }
+</script>
+</body>
+</html>
