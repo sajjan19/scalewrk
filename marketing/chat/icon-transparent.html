@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Scalewrk chat icon, transparent (1024×1024)</title>
+<!-- Chat profile icon: the S with its starlight glow on the Home hero's night sky.
+     Content stays inside the middle circle so it still works when a chat app crops it round.
+     Render: headless Chrome at 1024×1024 (see PROJECT_NOTES.md). -->
+<style>
+  html, body { margin: 0; width: 1024px; height: 1024px; overflow: hidden; background: transparent; }
+  .icon {
+    position: relative; width: 1024px; height: 1024px; overflow: hidden;
+  }
+  .star { position: absolute; border-radius: 50%; background: #fff; }
+  svg.mark { position: absolute; left: 50%; top: 50%; height: 440px; transform: translate(-50%, -50%); overflow: visible; }
+</style>
+</head>
+<body>
+<div class="icon" id="icon">
+  <svg class="mark" viewBox="0 0 192 274">
+    <defs>
+      <linearGradient id="s" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7a2ff5" />
+        <stop offset="1" stop-color="#0d6efd" />
+      </linearGradient>
+      <!-- Real starlight: white centre, cool blue-white edge -->
+      <radialGradient id="glow">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.45" stop-color="#e8eeff" />
+        <stop offset="1" stop-color="#b8c9ff" stop-opacity="0.15" />
+      </radialGradient>
+      <filter id="blur" x="-200%" y="-200%" width="500%" height="500%">
+        <feGaussianBlur stdDeviation="70" />
+      </filter>
+    </defs>
+    <circle cx="96" cy="137" r="230" fill="url(#glow)" filter="url(#blur)" opacity="0.8" />
+    <polygon points="192,0 192,60 80,105 192,145 192,205 0,274 0,212 107,175 0,136 0,76" fill="url(#s)" />
+  </svg>
+</div>
+<!-- No sky and no stars: just the S and its glow, on a transparent background -->
+</body>
+</html>

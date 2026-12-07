@@ -494,3 +494,4 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-04:** Bridge S glow made bigger (circle r 230, blur 70 in logo units); cards sit above it (z-10).
 - **2026-12-04:** Bridge S glow is real starlight colour: white centre fading to a cool blue-white edge (radial gradient), same size as before.
 - **2026-12-07:** Chat profile icon: marketing/chat/scalewrk-chat-icon.png (1024×1024), the S with its starlight glow on the hero night sky; rendered from marketing/chat/icon.html with local headless Chrome. Content stays inside the middle circle for round crops.
+- **2026-12-07:** Transparent chat icon: marketing/chat/scalewrk-chat-icon-transparent.png (1024×1024 RGBA, S and starlight glow, no sky or stars), from icon-transparent.html rendered with --default-background-color=00000000.
