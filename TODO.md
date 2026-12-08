@@ -39,7 +39,7 @@ Suggested order: accountant → register → co-founder agreement → bank accou
 
 ### Domain and email
 - [ ] **Buy scalewrk.ai** (Namecheap, Cloudflare or Porkbun). .ai costs more than .com and some registrars ask for 2 years upfront.
-- [ ] **Email on the domain** (Google Workspace or Microsoft 365): create info@, punit@ and mandeep@scalewrk.ai. The site already shows these addresses, so mail to them bounces until this is done.
+- [ ] **Email on the domain** (Google Workspace Business Starter): create punit@ and mandeep@scalewrk.ai, and add info@ as a free alias. The site already shows these addresses, so mail to them bounces until this is done.
 - [ ] **Connect the domain to Vercel** (see "Connect domain" below).
 - [ ] **Move hosting to Cloudflare** (free, commercial use allowed) instead of paying for Vercel Pro.
 
