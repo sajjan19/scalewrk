@@ -16,11 +16,11 @@ Suggested order: accountant → register → co-founder agreement → bank accou
 - BC incorporation: ~$380 once (~$350 filing + ~$30 name request). BC beats federal because federal + BC registration costs more.
 - Domain `scalewrk.ai` on Cloudflare: ~$220 for the first 2 years (US$160), then ~$110/yr. Optional `scalewrk.com` ~$15/yr.
 - Hosting: move the site from Vercel to Cloudflare, $0 (Vercel's free plan is non-commercial; Pro is ~US$20/month).
-- Email: Zoho Mail free for punit@ and mandeep@, with info@ as a free alias, $0. Switch to Google Workspace (~C$20–24/month for 2) any time.
+- Email: Google Workspace Business Starter for punit@ and mandeep@ (~C$20–24/month for 2, ~C$240–290/yr). info@ is a free alias, not a third licence.
 - Forms: Formspree free (ask for a resume link, not an upload), $0. Calendly free, $0.
 - RBC business account: ~$0–6/month (ask about the first-year fee waiver).
 - Agreements from templates, LinkedIn page, Paraform waitlist, BD list: $0.
-- **Total: ~$600 upfront + ~$0–6/month.** Later, as needed: Google Workspace, Formspree paid (~US$15/month), WA business license (~US$50–90).
+- **Total: ~$600 upfront + ~$20–30/month.** Later, as needed: Formspree paid (~US$15/month), WA business license (~US$50–90).
 
 ### Register the business
 - [ ] **Talk to an accountant** who knows Canada–US (cross-border) work. Punit is in Vancouver, Mandeep in Vancouver and Seattle, and clients will be in both countries, so the structure matters for tax.
