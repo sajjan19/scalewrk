@@ -12,6 +12,16 @@ When you finish an item, tick it here (`[x]`) and update PROJECT_NOTES.md.
 
 Suggested order: accountant → register → co-founder agreement → bank account → domain and email → connect the site → client agreement. The domain can be bought any time.
 
+**Decision: we do it ourselves (no lawyer for now).** Rough budget (CAD, estimates as of mid-2026, check before paying):
+- Incorporation: ~$380 for BC (~$350 filing + ~$30 name request) or ~$215 federal
+- Domain: ~$20–30/yr .com, ~$150–250 for .ai (2 years upfront)
+- Email: Google Workspace ~$10–11/user/month (~$250/yr for both)
+- RBC business account: ~$0–6/month (ask about the first-year fee waiver)
+- Vercel Pro: ~US$20/month (the free plan doesn't allow commercial use)
+- Agreements: free from templates
+- LinkedIn page, Paraform waitlist, BD list: free
+- **Total: ~$450–700 upfront + ~$50/month.** Later: WA business license ~US$50–90.
+
 ### Register the business
 - [ ] **Talk to an accountant** who knows Canada–US (cross-border) work. Punit is in Vancouver, Mandeep in Vancouver and Seattle, and clients will be in both countries, so the structure matters for tax.
 - [ ] **Choose a structure**: BC partnership or sole proprietorship (quick, cheap), or a BC corporation (protects personal assets, can save tax as you grow). Maybe a Washington LLC later if much of the revenue is from the US.
@@ -31,6 +41,7 @@ Suggested order: accountant → register → co-founder agreement → bank accou
 - [ ] **Buy scalewrk.ai** (Namecheap, Cloudflare or Porkbun). .ai costs more than .com and some registrars ask for 2 years upfront.
 - [ ] **Email on the domain** (Google Workspace or Microsoft 365): create info@, punit@ and mandeep@scalewrk.ai. The site already shows these addresses, so mail to them bounces until this is done.
 - [ ] **Connect the domain to Vercel** (see "Connect domain" below).
+- [ ] **Upgrade Vercel to Pro** before taking clients (Hobby plan is non-commercial only).
 
 ### Before the first client pays
 - [ ] **Client agreement**: fee (usually a % of first-year salary), payment terms and a replacement guarantee if a hire leaves early.
