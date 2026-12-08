@@ -10,7 +10,13 @@ When you finish an item, tick it here (`[x]`) and update PROJECT_NOTES.md.
 
 ## Business setup (do first: the rest depends on it)
 
-Suggested order: accountant → register → co-founder agreement → bank account → domain and email → connect the site → client agreement. The domain can be bought any time.
+Order (and which card pays):
+1. Buy `scalewrk.ai` on Cloudflare now: ~$220, personal card (so nobody takes it).
+2. Incorporate in BC: ~$380, personal card.
+3. Start the Google Workspace 14-day free trial: $0.
+4. Open the business bank account with the incorporation papers: ~$0–6/month.
+5. Once the business card arrives, put Google Workspace (~$20–24/month) and every later cost on it. The company pays back the personal-card costs (keep receipts).
+6. Free, any time: website move to Cloudflare, LinkedIn page, Paraform waitlist, agreement drafts, BD list.
 
 **Decision: do it ourselves, cheapest setup.** Budget (CAD, estimates as of mid-2026, check before paying):
 - BC incorporation: ~$380 once (~$350 filing + ~$30 name request). BC beats federal because federal + BC registration costs more.
