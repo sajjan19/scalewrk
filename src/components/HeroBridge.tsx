@@ -281,16 +281,17 @@ export function HeroBridge({ className = "" }: { className?: string }) {
 
       {/* Scalewrk in the middle, with a "Matched" tag for each new pair */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-        {/* Two tilted orbits around the S, each with a small moon */}
+        {/* Three crossing orbits around the S (the classic atom symbol), each with a small moon */}
         <svg viewBox="-60 -60 120 120" className="pointer-events-none absolute top-1/2 left-1/2 h-[180%] w-[180%] -translate-x-1/2 -translate-y-1/2 overflow-visible">
           {[
-            { rx: 52, ry: 15, tilt: -22, dur: 9, color: "#c4b5fd" },
-            { rx: 44, ry: 12, tilt: 28, dur: 13, color: "#93c5fd" },
+            { rx: 50, ry: 16, tilt: 0, dur: 8, color: "#c4b5fd" },
+            { rx: 50, ry: 16, tilt: 60, dur: 10, color: "#93c5fd" },
+            { rx: 50, ry: 16, tilt: -60, dur: 12, color: "#e0e7ff" },
           ].map((o) => {
             const orbit = `M ${-o.rx} 0 A ${o.rx} ${o.ry} 0 1 1 ${o.rx} 0 A ${o.rx} ${o.ry} 0 1 1 ${-o.rx} 0`;
             return (
               <g key={o.tilt} transform={`rotate(${o.tilt})`}>
-                <ellipse rx={o.rx} ry={o.ry} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="0.8" />
+                <ellipse rx={o.rx} ry={o.ry} fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="0.9" />
                 <circle r="2.4" fill={o.color} filter="url(#comet-glow)" cx={motion ? 0 : -o.rx}>
                   {motion && <animateMotion dur={`${o.dur}s`} repeatCount="indefinite" path={orbit} />}
                 </circle>
