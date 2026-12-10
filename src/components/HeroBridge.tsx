@@ -144,7 +144,8 @@ const STEP_MS = 4000; // how long each match stays up
 // (the same shape as the 5:4 bridge, so comets and moons stay round)
 const leftLine = (y: number) => `M 42.5 ${y} C 51.25 ${y}, 48.75 50, 56.25 50`;
 const rightLine = (y: number) => `M 68.75 50 C 76.25 50, 73.75 ${y}, 82.5 ${y}`;
-// A comet: a bright head with a fading tail of smaller dots just behind it
+// A comet: a bright head with a fading tail of smaller dots just behind it. Its colour is the opposite
+// of its line (blue on the purple line, purple on the blue line) so it stands out
 const tail = [
   { r: 1.1, o: 1, lag: 0 },
   { r: 0.85, o: 0.55, lag: 0.05 },
@@ -155,7 +156,7 @@ function Comet({ path, color, delay }: { path: string; color: string; delay: num
   return (
     <g>
       {tail.map((t, i) => (
-        <circle key={i} r={t.r} fill={i === 0 ? "#fff" : color} opacity={t.o} filter={i === 0 ? "url(#comet-glow)" : undefined}>
+        <circle key={i} r={t.r} fill={color} opacity={t.o} filter={i === 0 ? "url(#comet-glow)" : undefined}>
           <animateMotion dur="1.6s" repeatCount="indefinite" begin={`${delay - t.lag}s`} path={path} keyPoints="0;1" keyTimes="0;1" calcMode="linear" />
         </circle>
       ))}
@@ -226,8 +227,8 @@ export function HeroBridge({ className = "" }: { className?: string }) {
         ))}
         {motion && (
           <g key={step}>
-            <Comet path={leftLine(rows[p])} color="#c4b5fd" delay={0} />
-            <Comet path={rightLine(rows[s])} color="#93c5fd" delay={0.8} />
+            <Comet path={leftLine(rows[p])} color="#60a5fa" delay={0} />
+            <Comet path={rightLine(rows[s])} color="#a78bfa" delay={0.8} />
           </g>
         )}
       </svg>
