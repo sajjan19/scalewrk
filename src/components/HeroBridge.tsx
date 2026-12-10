@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   Bot,
   Boxes,
@@ -140,13 +140,41 @@ const pairs: [number, number][] = [
 const rows = [12.5, 37.5, 62.5, 87.5];
 const STEP_MS = 4000; // how long each match stays up
 
-// Line from a person card (left) to the S, and from the S to a startup card (right), in a 0–100 box
-const leftLine = (y: number) => `M 34 ${y} C 41 ${y}, 39 50, 45 50`;
-const rightLine = (y: number) => `M 55 50 C 61 50, 59 ${y}, 66 ${y}`;
+// Line from a person card (left) to the S, and from the S to a startup card (right), in a 125 × 100 box
+// (the same shape as the 5:4 bridge, so comets and moons stay round)
+const leftLine = (y: number) => `M 42.5 ${y} C 51.25 ${y}, 48.75 50, 56.25 50`;
+const rightLine = (y: number) => `M 68.75 50 C 76.25 50, 73.75 ${y}, 82.5 ${y}`;
+// A comet: a bright head with a fading tail of smaller dots just behind it
+const tail = [
+  { r: 1.1, o: 1, lag: 0 },
+  { r: 0.85, o: 0.55, lag: 0.05 },
+  { r: 0.65, o: 0.35, lag: 0.1 },
+  { r: 0.45, o: 0.2, lag: 0.15 },
+];
+function Comet({ path, color, delay }: { path: string; color: string; delay: number }) {
+  return (
+    <g>
+      {tail.map((t, i) => (
+        <circle key={i} r={t.r} fill={i === 0 ? "#fff" : color} opacity={t.o} filter={i === 0 ? "url(#comet-glow)" : undefined}>
+          <animateMotion dur="1.6s" repeatCount="indefinite" begin={`${delay - t.lag}s`} path={path} keyPoints="0;1" keyTimes="0;1" calcMode="linear" />
+        </circle>
+      ))}
+    </g>
+  );
+}
+
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const subscribeMotion = (onChange: () => void) => {
+  const mq = window.matchMedia(REDUCE);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
 
 export function HeroBridge({ className = "" }: { className?: string }) {
   // Counts up every STEP_MS. People who turn off motion keep the first pair lit, with nothing moving.
   const [step, setStep] = useState(0);
+  // Comets and moons only when motion is allowed (false on the server, then the real value)
+  const motion = useSyncExternalStore(subscribeMotion, () => !window.matchMedia(REDUCE).matches, () => false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -179,14 +207,29 @@ export function HeroBridge({ className = "" }: { className?: string }) {
 
   return (
     <div className={`hero-bridge relative mx-auto aspect-[5/4] w-full max-w-lg lg:mx-0 lg:justify-self-end ${className}`} aria-hidden="true">
-      {/* Lines: faint for everyone, bright for the pair being matched */}
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+      {/* A soft nebula behind everything */}
+      <div className="bridge-nebula pointer-events-none absolute -inset-[8%]" />
+
+      {/* Lines: faint star trails for everyone, a bright line with comets for the pair being matched */}
+      <svg viewBox="0 0 125 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+        <defs>
+          <filter id="comet-glow" x="-300%" y="-300%" width="700%" height="700%">
+            <feGaussianBlur stdDeviation="0.9" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
         {rows.map((y, i) => (
           <path key={`l${i}`} d={leftLine(y)} vectorEffect="non-scaling-stroke" className={`bridge-line ${i === p ? "is-on is-left" : ""}`} />
         ))}
         {rows.map((y, i) => (
           <path key={`r${i}`} d={rightLine(y)} vectorEffect="non-scaling-stroke" className={`bridge-line ${i === s ? "is-on is-right" : ""}`} />
         ))}
+        {motion && (
+          <g key={step}>
+            <Comet path={leftLine(rows[p])} color="#c4b5fd" delay={0} />
+            <Comet path={rightLine(rows[s])} color="#93c5fd" delay={0.8} />
+          </g>
+        )}
       </svg>
 
       {/* People */}
@@ -201,7 +244,7 @@ export function HeroBridge({ className = "" }: { className?: string }) {
           >
             {/* key = which role, so a new one flips in. Very small phones (under 380px) hide the icon and the second line so the cards fit */}
             <span key={at} className="bridge-swap flex min-w-0 items-center gap-2 sm:gap-2.5">
-              <span className="hidden h-7 w-7 flex-none items-center justify-center rounded-full bg-violet-400/20 text-violet-200 min-[380px]:flex sm:h-8 sm:w-8">
+              <span className="hidden h-7 w-7 flex-none items-center justify-center bridge-planet is-violet rounded-full text-violet-100 min-[380px]:flex sm:h-8 sm:w-8">
                 <person.icon className="h-4 w-4" strokeWidth={2} />
               </span>
               <span className="min-w-0">
@@ -223,7 +266,7 @@ export function HeroBridge({ className = "" }: { className?: string }) {
             style={{ top: `${rows[i]}%` }}
           >
             <span key={startup.match} className="bridge-swap flex min-w-0 items-center gap-2 sm:gap-2.5">
-              <span className="hidden h-7 w-7 flex-none items-center justify-center rounded-full bg-blue-400/20 text-blue-200 min-[380px]:flex sm:h-8 sm:w-8">
+              <span className="hidden h-7 w-7 flex-none items-center justify-center bridge-planet is-blue rounded-full text-blue-100 min-[380px]:flex sm:h-8 sm:w-8">
                 <Rocket className="h-4 w-4" strokeWidth={2} />
               </span>
               <span className="min-w-0">
@@ -237,7 +280,24 @@ export function HeroBridge({ className = "" }: { className?: string }) {
 
       {/* Scalewrk in the middle, with a "Matched" tag for each new pair */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-        <span key={step} className="bridge-hub flex h-[3.75rem] w-[3.75rem] items-center justify-center sm:h-20 sm:w-20">
+        {/* Two tilted orbits around the S, each with a small moon */}
+        <svg viewBox="-60 -60 120 120" className="pointer-events-none absolute top-1/2 left-1/2 h-[180%] w-[180%] -translate-x-1/2 -translate-y-1/2 overflow-visible">
+          {[
+            { rx: 52, ry: 15, tilt: -22, dur: 9, color: "#c4b5fd" },
+            { rx: 44, ry: 12, tilt: 28, dur: 13, color: "#93c5fd" },
+          ].map((o) => {
+            const orbit = `M ${-o.rx} 0 A ${o.rx} ${o.ry} 0 1 1 ${o.rx} 0 A ${o.rx} ${o.ry} 0 1 1 ${-o.rx} 0`;
+            return (
+              <g key={o.tilt} transform={`rotate(${o.tilt})`}>
+                <ellipse rx={o.rx} ry={o.ry} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="0.8" />
+                <circle r="2.4" fill={o.color} filter="url(#comet-glow)" cx={motion ? 0 : -o.rx}>
+                  {motion && <animateMotion dur={`${o.dur}s`} repeatCount="indefinite" path={orbit} />}
+                </circle>
+              </g>
+            );
+          })}
+        </svg>
+        <span key={step} className="bridge-hub relative flex h-[3.75rem] w-[3.75rem] items-center justify-center sm:h-20 sm:w-20">
           <LogoMark glow className="h-11 w-auto sm:h-14" />
         </span>
         <span
