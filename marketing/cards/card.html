@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Scalewrk business card</title>
+<!-- Business cards: 3.5 × 2 in, plus 0.125 in bleed on every side = 3.75 × 2.25 in.
+     Drawn at 300 dpi: 1125 × 675 px. Trim line is 37.5 px in from each edge;
+     keep text at least ~75 px in (the safe area).
+     Pick the side with the URL: card.html?side=front, ?side=punit, ?side=mandeep.
+     Add &trim=1 to draw the trim and safe lines for checking (never print with it). -->
+<style>
+  @font-face { font-family: Geist; font-weight: 100 900; src: url(../linkedin/geist-latin.woff2) format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1125px; height: 675px; overflow: hidden; }
+  body { font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .card { position: relative; width: 1125px; height: 675px; overflow: hidden; }
+
+  /* Front: the S with its starlight glow on the night sky */
+  .front { background: linear-gradient(160deg, #0b1020 0%, #141a3a 55%, #1e1b4b 100%); color: #fff; }
+  .star { position: absolute; border-radius: 50%; background: #fff; }
+  .front .stack { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
+  .front svg.mark { height: 190px; overflow: visible; }
+  .front .word { margin-top: 44px; font-size: 54px; letter-spacing: -0.02em; line-height: 1; }
+  .front .tag { margin-top: 18px; font-size: 22px; letter-spacing: 0.04em; color: #c7d2fe; }
+
+  /* Back: white, with the name and contact details */
+  .back { background: #fff; color: #0b1020; }
+  .back .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 70px; background: linear-gradient(180deg, #7a2ff5, #0d6efd); }
+  .back .mark { position: absolute; right: 95px; top: 92px; height: 74px; }
+  .back .who { position: absolute; left: 128px; top: 112px; }
+  .back h1 { font-size: 60px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .back .title { margin-top: 16px; font-size: 27px; font-weight: 600; background: linear-gradient(90deg, #7a2ff5, #0d6efd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .back .rule { position: absolute; left: 128px; right: 95px; top: 290px; height: 2px; background: #e6e8f0; }
+  .back ul { position: absolute; left: 128px; top: 324px; list-style: none; }
+  .back li { display: flex; align-items: center; gap: 20px; font-size: 26px; color: #334155; height: 54px; }
+  .back li svg { width: 30px; height: 30px; flex: none; stroke: url(#g); }
+  .back .brand { position: absolute; right: 95px; bottom: 88px; font-size: 24px; color: #0b1020; }
+
+  .word b, .brand b { font-weight: 700; }
+  .word span, .brand span { font-weight: 300; }
+
+  /* Check mode: trim (solid) and safe area (dashed) */
+  .guide { position: absolute; pointer-events: none; }
+  .guide.trim { inset: 37.5px; outline: 2px solid #ef4444; }
+  .guide.safe { inset: 75px; outline: 2px dashed #22c55e; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#7a2ff5" /><stop offset="1" stop-color="#0d6efd" /></linearGradient>
+  </defs>
+</svg>
+<div id="root"></div>
+<script>
+  const people = {
+    punit:   { name: "Punit Singh",    title: "Co-Founder & Principal Recruiter", email: "punit@scalewrk.ai",   place: "Vancouver, BC" },
+    mandeep: { name: "Mandeep Sajjan", title: "Co-Founder & Head of AI",          email: "mandeep@scalewrk.ai", place: "Vancouver, BC & Seattle, WA" },
+  };
+  const S = "192,0 192,60 80,105 192,145 192,205 0,274 0,212 107,175 0,136 0,76";
+  const icon = {
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  };
+  const svgIcon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const q = new URLSearchParams(location.search);
+  const side = q.get("side") || "front";
+  const root = document.getElementById("root");
+
+  if (side === "front") {
+    root.innerHTML = `<div class="card front" id="c">
+      <div class="stack">
+        <svg class="mark" viewBox="0 0 192 274">
+          <defs>
+            <linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a2ff5"/><stop offset="1" stop-color="#0d6efd"/></linearGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#e8eeff"/><stop offset="1" stop-color="#b8c9ff" stop-opacity="0.15"/></radialGradient>
+            <filter id="blur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="70"/></filter>
+          </defs>
+          <circle cx="96" cy="137" r="230" fill="url(#glow)" filter="url(#blur)" opacity="0.8"/>
+          <polygon points="${S}" fill="url(#s)"/>
+        </svg>
+        <div class="word"><b>scalewrk</b> <span>talent</span></div>
+        <div class="tag">Built to Scale. Powered by Talent.</div>
+      </div>
+    </div>`;
+    // Faint stars, the same every time, kept away from the logo
+    let seed = 11;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    const c = document.getElementById("c");
+    for (let i = 0; i < 90; i++) {
+      const x = rand() * 1125, y = rand() * 675, size = rand() < 0.2 ? 4.5 : rand() < 0.5 ? 3 : 2.2, o = 0.25 + rand() * 0.5;
+      if (Math.abs(x - 562) < 300 && Math.abs(y - 337) < 240) continue;
+      const s = document.createElement("span");
+      s.className = "star";
+      Object.assign(s.style, { left: x + "px", top: y + "px", width: size + "px", height: size + "px", opacity: o,
+        boxShadow: size > 4 ? "0 0 8px rgba(255,255,255,.8)" : "none" });
+      c.prepend(s);
+    }
+  } else {
+    const p = people[side];
+    root.innerHTML = `<div class="card back">
+      <div class="bar"></div>
+      <svg class="mark" viewBox="0 0 192 274"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a2ff5"/><stop offset="1" stop-color="#0d6efd"/></linearGradient></defs><polygon points="${S}" fill="url(#m)"/></svg>
+      <div class="who"><h1>${p.name}</h1><div class="title">${p.title}</div></div>
+      <div class="rule"></div>
+      <ul>
+        <li>${svgIcon(icon.mail)}${p.email}</li>
+        <li>${svgIcon(icon.globe)}scalewrk.ai</li>
+        <li>${svgIcon(icon.pin)}${p.place}</li>
+      </ul>
+      <div class="brand"><b>scalewrk</b> <span>talent</span></div>
+    </div>`;
+  }
+  if (q.get("trim")) {
+    const card = root.firstElementChild;
+    card.insertAdjacentHTML("beforeend", '<div class="guide trim"></div><div class="guide safe"></div>');
+  }
+</script>
+</body>
+</html>
