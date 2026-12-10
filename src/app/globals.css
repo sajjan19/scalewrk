@@ -803,8 +803,7 @@ body[data-menu="open"] .mobile-book-bar {
 .bridge-card.is-startup .bridge-planet {
   box-shadow: inset -2px -3px 5px rgba(5, 10, 30, 0.5), 0 0 16px 2px rgba(96, 165, 250, 0.75);
 }
-/* The S floats on its own (no box). Its glow is drawn inside the logo (LogoMark `glow`): sky blue on the
-   left where the S is purple, light violet on the right where it is blue */
+/* The S floats on its own: no box and no glow */
 .bridge-hub {
   animation: bridge-hub 1s cubic-bezier(0.22, 1.4, 0.36, 1) both;
 }

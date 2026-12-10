@@ -293,8 +293,8 @@ export function HeroBridge({ className = "" }: { className?: string }) {
 
       {/* Scalewrk in the middle, with a "Matched" tag for each new pair */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-        <span key={step} className="bridge-hub relative flex h-[3.75rem] w-[3.75rem] items-center justify-center sm:h-20 sm:w-20">
-          <LogoMark glow className="h-11 w-auto sm:h-14" />
+        <span key={step} className="bridge-hub relative flex h-[4.5rem] w-[4.5rem] items-center justify-center sm:h-24 sm:w-24">
+          <LogoMark className="h-14 w-auto sm:h-[4.5rem]" />
         </span>
         <span
           key={`m${step}`}
