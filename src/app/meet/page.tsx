@@ -32,7 +32,7 @@ export default function MeetPage() {
 
         <ul className="mt-6 space-y-3">
           {[
-            { icon: UserRound, text: "Engineers across AI, software, hardware and more, plus sales and GTM roles" },
+            { icon: UserRound, text: "Engineers across AI, software, hardware and more, plus sales and GTM roles. Any other role too" },
             { icon: MapPin, text: "Seed to Series C+ startups across the US and Canada" },
           ].map((item) => (
             <li key={item.text} className="flex items-center gap-3 text-body">

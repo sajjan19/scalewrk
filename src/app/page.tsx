@@ -47,7 +47,7 @@ const whatWeDo = [
     theme: "theme-startup",
     audience: "For Startups",
     title: "We hire your team for you",
-    body: ["Engineering and sales roles", "We find and screen every candidate", "We help you close the offer"],
+    body: ["Tech and sales roles, plus any other role", "We find and screen every candidate", "We help you close the offer"],
     href: "/startups",
     link: "How we work with startups",
   },
@@ -73,9 +73,9 @@ const steps = [
 const reasons = [
   {
     icon: Sparkles,
-    title: "Tech and sales only",
-    body: ["We only hire engineers and salespeople", "We know these roles inside and out"],
-    versus: "Big agencies hire for every kind of job.",
+    title: "Tech and sales experts",
+    body: ["Engineers and salespeople are our specialty", "We can still hire for any role you need"],
+    versus: "Big agencies spread thin across every kind of job.",
   },
   {
     icon: UserCheck,
@@ -262,7 +262,7 @@ export default function Home() {
       {showRolePreview && (
       <Section className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="Roles we hire" title="Engineering and sales roles" intro="From AI engineers to founding account executives." />
+          <SectionHeading eyebrow="Roles we hire" title="Engineering and sales roles" intro="From AI engineers to founding account executives. Need a different role? We can hire for that too." />
           <SeeAllRolesLink />
         </div>
         <RoleTiles />
