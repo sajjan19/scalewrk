@@ -167,6 +167,15 @@ function Comet({ path, color, delay }: { path: string; color: string; delay: num
   );
 }
 
+// Each card floats slowly up and down, drifting a little towards the S as if pulled by its gravity.
+// Every card gets its own speed and start point so they never move in step. side: 1 = left, -1 = right.
+const floatStyle = (n: number, side: 1 | -1) =>
+  ({
+    "--float-dur": `${6 + ((n * 7) % 5) * 0.8}s`,
+    "--float-delay": `${-((n * 1.7) % 6)}s`,
+    "--float-dx": `${side * 3}px`,
+  }) as React.CSSProperties;
+
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const subscribeMotion = (onChange: () => void) => {
   const mq = window.matchMedia(REDUCE);
@@ -243,8 +252,8 @@ export function HeroBridge({ className = "" }: { className?: string }) {
         return (
           <div
             key={`p${i}`}
-            className={`bridge-card absolute z-10 left-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === p ? "is-on is-person" : ""}`}
-            style={{ top: `${rows[i]}%` }}
+            className={`bridge-card bridge-float absolute z-10 left-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === p ? "is-on is-person" : ""}`}
+            style={{ top: `${rows[i]}%`, ...floatStyle(i, 1) }}
           >
             {/* key = which role, so a new one flips in. Very small phones (under 380px) hide the icon and the second line so the cards fit */}
             <span key={at} className="bridge-swap flex min-w-0 items-center gap-2 sm:gap-2.5">
@@ -266,8 +275,8 @@ export function HeroBridge({ className = "" }: { className?: string }) {
         return (
           <div
             key={`s${i}`}
-            className={`bridge-card absolute z-10 right-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === s ? "is-on is-startup" : ""}`}
-            style={{ top: `${rows[i]}%` }}
+            className={`bridge-card bridge-float absolute z-10 right-0 flex w-[34%] -translate-y-1/2 items-center gap-2 rounded-xl p-2 text-white sm:gap-2.5 sm:p-2.5 ${i === s ? "is-on is-startup" : ""}`}
+            style={{ top: `${rows[i]}%`, ...floatStyle(i + 4, -1) }}
           >
             <span key={startup.match} className="bridge-swap flex min-w-0 items-center gap-2 sm:gap-2.5">
               <span className="hidden h-7 w-7 flex-none items-center justify-center bridge-planet is-blue rounded-full text-blue-100 min-[380px]:flex sm:h-8 sm:w-8">
