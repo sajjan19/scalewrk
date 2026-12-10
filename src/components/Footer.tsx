@@ -42,7 +42,7 @@ export function Footer() {
             href={`mailto:${site.email}`}
             className="rise mt-5 flex w-fit items-center gap-3 text-white link-gradient"
           >
-            <MailIcon className="h-4 w-4" stroke="#8b5cf6" />
+            <MailIcon className="h-4 w-4" stroke="#3b82f6" />
             {site.email}
           </a>
           <a
