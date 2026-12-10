@@ -54,6 +54,7 @@
   </defs>
 </svg>
 <div id="root"></div>
+<script src="../social/shooting-star.js"></script>
 <script>
   // QR code for https://scalewrk.ai/meet (made with macOS CoreImage, error correction M).
   // Regenerate if the link changes; 1 = dark module.
@@ -107,6 +108,8 @@
         boxShadow: size > 4 ? "0 0 8px rgba(255,255,255,.8)" : "none" });
       c.prepend(s);
     }
+    // Shooting star: faint tail at the bottom-left, bright head towards the top-right
+    shootingStar(c, 115, 585, 335, 300, 4);
   } else {
     const p = people[side];
     root.innerHTML = `<div class="card back">

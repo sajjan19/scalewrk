@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Scalewrk logos</title>
+<!-- Logo files. Pick one with ?v=:
+     profile        1024×1024 night-sky square with the S (social profile pictures; safe for round crops)
+     profile-white  1024×1024 white square with the S
+     mark           S only, transparent (render with --default-background-color=00000000)
+     wordmark-dark  S + "scalewrk talent" in dark text, transparent (for light backgrounds)
+     wordmark-light S + "scalewrk talent" in white text, transparent (for dark backgrounds) -->
+<style>
+  @font-face { font-family: Geist; font-weight: 100 900; src: url(../linkedin/geist-latin.woff2) format("woff2"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: transparent; font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+  .sq { width: 1024px; height: 1024px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .sky { background: linear-gradient(160deg, #0b1020 0%, #141a3a 55%, #1e1b4b 100%); }
+  .white { background: #fff; }
+  .star { position: absolute; border-radius: 50%; background: #fff; }
+  .wm { display: inline-flex; align-items: center; gap: 60px; padding: 40px; }
+  .wm svg { height: 300px; }
+  .wm .t { font-size: 210px; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+  .wm b { font-weight: 700; } .wm span { font-weight: 300; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const S = '<svg viewBox="0 0 192 274" style="height:HPX;width:auto;display:block"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a2ff5"/><stop offset="1" stop-color="#0d6efd"/></linearGradient></defs><polygon points="192,0 192,60 80,105 192,145 192,205 0,274 0,212 107,175 0,136 0,76" fill="url(#g)"/></svg>';
+  const mark = (h) => S.replace("HPX", h + "px");
+  const v = new URLSearchParams(location.search).get("v") || "profile";
+  const root = document.getElementById("root");
+  if (v === "profile" || v === "profile-white") {
+    root.innerHTML = `<div class="sq ${v === "profile" ? "sky" : "white"}" id="sq">${mark(460)}</div>`;
+    if (v === "profile") {
+      let seed = 5;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const sq = document.getElementById("sq");
+      for (let i = 0; i < 70; i++) {
+        const x = rand() * 1024, y = rand() * 1024, size = rand() < 0.2 ? 5 : rand() < 0.5 ? 3.5 : 2.5, o = 0.25 + rand() * 0.55;
+        if (Math.hypot(x - 512, y - 512) < 330) continue;
+        const s = document.createElement("span");
+        s.className = "star";
+        Object.assign(s.style, { left: x + "px", top: y + "px", width: size + "px", height: size + "px", opacity: o, boxShadow: size > 4 ? "0 0 10px rgba(255,255,255,.8)" : "none" });
+        sq.prepend(s);
+      }
+    }
+  } else if (v === "mark") {
+    root.innerHTML = `<div style="padding:20px">${mark(1024)}</div>`;
+  } else {
+    const color = v === "wordmark-light" ? "#ffffff" : "#0b1020";
+    root.innerHTML = `<div class="wm" id="wm">${mark(300)}<div class="t" style="color:${color}"><b>scalewrk</b> <span>talent</span></div></div>`;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Facebook cover (1640×624)</title>
+<link rel="stylesheet" href="../linkedin/banner.css" />
+<style>
+  /* Facebook cover. Desktop shows the whole width; phones crop the sides to roughly
+     the middle 1100 px, so everything important stays centred. */
+  :root { --w: 1640px; --h: 624px; }
+  .text { position: absolute; left: 0; right: 0; top: 78px; text-align: center; }
+  h1 { font-size: 66px; line-height: 1.08; font-weight: 600; letter-spacing: -0.035em; }
+  .sub { margin-top: 18px; font-size: 26px; color: #cbd5e1; }
+  .sub b { color: #fff; font-weight: 600; }
+  .bridge { left: 470px; top: 270px; width: 700px; height: 290px; font-size: 16px; }
+</style>
+</head>
+<body>
+  <div class="banner" id="banner">
+    <div class="glow" style="left: 520px; top: 120px; width: 600px; height: 600px"></div>
+    <div class="text">
+      <h1>Built to <span class="gradient">Scale</span>. Powered by <span class="gradient">Talent</span>.</h1>
+      <p class="sub">Tech recruiting for startups, <b>Seed to Series D</b> · US and Canada</p>
+    </div>
+    <div class="bridge" id="bridge"></div>
+  </div>
+  <script src="../linkedin/icons.js"></script>
+  <script src="../linkedin/banner.js"></script>
+  <script src="shooting-star.js"></script>
+  <script>
+    bridge(document.getElementById("bridge"), {
+      people: [
+        { icon: "brain-circuit", t: "AI Engineer", d: "Engineering" },
+        { icon: "handshake", t: "Account Exec", d: "Sales" },
+        { icon: "megaphone", t: "Growth Marketer", d: "Marketing" },
+      ],
+      startups: [
+        { icon: "rocket", t: "Seed", d: "AI agents" },
+        { icon: "rocket", t: "Series A", d: "Fintech" },
+        { icon: "rocket", t: "Series B", d: "Voice AI" },
+      ],
+      lit: [0, 1],
+      cardWidth: 0.32,
+      hub: 64,
+    });
+    stars(document.getElementById("banner"), 260, 3, [[300, 60, 1340, 210], [460, 260, 1180, 570]]);
+    shootingStar(document.getElementById("banner"), 60, 590, 400, 250, 3);
+  </script>
+</body>
+</html>
