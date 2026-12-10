@@ -31,7 +31,6 @@ import {
   Smartphone,
   Sparkles,
   Users,
-  Waypoints,
 } from "lucide-react";
 
 // The full Roles page (/roles) is off for now while the team is small. Home and New York still show a
@@ -245,19 +244,6 @@ export const roles: Role[] = [
       "Takes boards from design to production",
       "Works well with firmware and manufacturing",
       "Has shipped real devices",
-    ],
-  },
-  {
-    slug: "systems",
-    name: "Systems Engineers",
-    icon: Waypoints,
-    summary: "Make hardware, software and every part of a complex product work together.",
-    titles: ["Systems Engineer", "Systems Integration Engineer", "Test & Validation Engineer"],
-    skills: ["Requirements", "Integration", "Testing", "MBSE"],
-    screenFor: [
-      "Turns big goals into clear requirements",
-      "Brings hardware and software together and tests the whole thing",
-      "Has shipped complex products, like robots, aircraft or devices",
     ],
   },
   {
