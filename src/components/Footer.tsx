@@ -19,6 +19,10 @@ const footerLinks = [
   { href: "/testimonial", label: "Leave a testimonial" },
 ];
 
+// The Cities column is hidden for now. The city pages still exist (and stay in the sitemap); set this
+// to true to show the list in the footer again.
+const showCities = false;
+
 export function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -32,7 +36,7 @@ export function Footer() {
           </linearGradient>
         </defs>
       </svg>
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.4fr_0.9fr]">
+      <div className={`mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 ${showCities ? "md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.4fr_0.9fr]" : "md:grid-cols-[1.6fr_1fr_1fr]"}`}>
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs leading-relaxed">
@@ -67,6 +71,7 @@ export function Footer() {
           </ul>
         </div>
 
+        {showCities && (
         <div>
           <p className="text-sm font-medium text-white/60">Cities</p>
           {/* Two short columns so the long city list doesn't stretch the footer */}
@@ -80,6 +85,7 @@ export function Footer() {
             ))}
           </ul>
         </div>
+        )}
 
         <div>
           <p className="text-sm font-medium text-white/60">Follow</p>
