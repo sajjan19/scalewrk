@@ -23,7 +23,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-ink pb-24 text-white/70 lg:pb-0">
-      {/* Logo gradient for footer icons on hover (see .link-gradient in globals.css) */}
+      {/* Logo gradient for the email and phone icons (and other icons on hover, see .link-gradient in globals.css) */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="0">
@@ -42,14 +42,14 @@ export function Footer() {
             href={`mailto:${site.email}`}
             className="rise mt-5 flex w-fit items-center gap-3 text-white link-gradient"
           >
-            <MailIcon className="h-4 w-4" />
+            <MailIcon className="h-4 w-4" stroke="url(#brand-gradient)" />
             {site.email}
           </a>
           <a
             href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}
             className="rise mt-3 flex w-fit items-center gap-3 text-white link-gradient"
           >
-            <PhoneIcon className="h-4 w-4" />
+            <PhoneIcon className="h-4 w-4" stroke="url(#brand-gradient)" />
             {site.phone}
           </a>
         </div>
@@ -99,7 +99,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="rise inline-flex items-center gap-3 text-white link-gradient"
                 >
-                  <SocialIcon network={link.network} className="h-4 w-4" />
+                  <SocialIcon network={link.network} className="h-4 w-4" brand />
                   {link.label}
                 </a>
               </li>

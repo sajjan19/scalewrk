@@ -13,27 +13,46 @@ const paths = {
 
 export type SocialNetwork = keyof typeof paths;
 
-export function SocialIcon({ network, className = "h-5 w-5" }: { network: SocialNetwork; className?: string }) {
+// Each network's own colour, for `brand` icons. X is black, so on dark backgrounds it shows white.
+const brandFill: Record<SocialNetwork, string> = {
+  linkedin: "#0a66c2",
+  x: "#ffffff",
+  instagram: "url(#instagram-gradient)",
+  facebook: "#1877f2",
+};
+
+export function SocialIcon({ network, className = "h-5 w-5", brand = false }: { network: SocialNetwork; className?: string; brand?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={className} fill={brand ? brandFill[network] : "currentColor"} aria-hidden="true">
+      {brand && network === "instagram" && (
+        <defs>
+          <radialGradient id="instagram-gradient" cx="0.3" cy="1.07" r="1.3">
+            <stop offset="0" stopColor="#fdf497" />
+            <stop offset="0.1" stopColor="#fdf497" />
+            <stop offset="0.5" stopColor="#fd5949" />
+            <stop offset="0.68" stopColor="#d6249f" />
+            <stop offset="1" stopColor="#285aeb" />
+          </radialGradient>
+        </defs>
+      )}
       <path d={paths[network]} />
     </svg>
   );
 }
 
 // Outline icons for email and phone (24×24, uses the current text color).
-export function MailIcon({ className = "h-5 w-5" }: { className?: string }) {
+export function MailIcon({ className = "h-5 w-5", stroke = "currentColor" }: { className?: string; stroke?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke={stroke} strokeWidth="1.75" aria-hidden="true">
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="M3.5 6.5l8.5 6.5 8.5-6.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-export function PhoneIcon({ className = "h-5 w-5" }: { className?: string }) {
+export function PhoneIcon({ className = "h-5 w-5", stroke = "currentColor" }: { className?: string; stroke?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke={stroke} strokeWidth="1.75" aria-hidden="true">
       <path
         d="M5 4h3.5l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
         strokeLinejoin="round"
