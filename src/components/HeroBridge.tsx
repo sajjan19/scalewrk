@@ -135,10 +135,30 @@ const people: Role[] = [
   { icon: Cog, title: "Robotics Engineer", detail: "Engineering", at: funded, in: robotics },
   { icon: Waypoints, title: "Systems Engineer", detail: "Engineering", at: scaling, in: systems },
 ];
-// Who meets whom, in order: [person, startup]
-const pairs: [number, number][] = [
-  [0, 0], [2, 1], [1, 3], [3, 2], [0, 1], [2, 0], [1, 2], [3, 3],
-];
+// Who meets whom: [person row, startup row] for each step. The first match is always [0, 0] (so the server
+// and the first paint agree); after that the pairs are random, using a seed picked once per page visit.
+// A card that was just lit is never picked again for the very next match, so a card never changes while lit.
+type Pair = [number, number];
+const sequences = new Map<number, { list: Pair[]; state: number }>();
+const pairAt = (seed: number, m: number): Pair => {
+  let seq = sequences.get(seed);
+  if (!seq) {
+    seq = { list: [[0, 0]], state: seed || 1 };
+    sequences.set(seed, seq);
+  }
+  const next = () => (seq.state = (seq.state * 16807) % 2147483647) / 2147483647;
+  while (seq.list.length <= m) {
+    const [lastP, lastS] = seq.list[seq.list.length - 1];
+    const others = (last: number) => [0, 1, 2, 3].filter((r) => r !== last);
+    const ps = others(lastP), ss = others(lastS);
+    seq.list.push([ps[Math.floor(next() * ps.length)], ss[Math.floor(next() * ss.length)]]);
+  }
+  return seq.list[m];
+};
+// One random seed per visit in the browser; the server always uses 0
+const browserSeed = typeof window === "undefined" ? 0 : 1 + Math.floor(Math.random() * 2147483000);
+const noSubscribe = () => () => {};
+
 // Row centres, as % of the height (the lines are drawn to the same spots)
 const rows = [12.5, 37.5, 62.5, 87.5];
 const STEP_MS = 4000; // how long each match stays up
@@ -195,15 +215,17 @@ export function HeroBridge({ className = "" }: { className?: string }) {
     return () => window.clearInterval(timer);
   }, []);
 
-  const [p, s] = pairs[step % pairs.length];
+  // The random seed for this visit (0 while the server renders, then this visit's own seed)
+  const seed = useSyncExternalStore(noSubscribe, () => browserSeed, () => 0);
+  const [p, s] = pairAt(seed, step);
 
   // What each card shows: the cards start with the first four of each list. Once a match is done and the
   // line moves on to the next pair, the two cards that were just matched swap in a new role and a new startup.
   // (The next pair is never on the same cards, so a card never changes while it is lit.)
   // Returns a running count (0, 1, 2, ...) that picks the role; `at` is the step to work it out for.
   const roleCount = (slot: number, at: number) => {
-    for (let n = at; n >= 1 && n > at - pairs.length; n--) {
-      if (pairs[(n - 1) % pairs.length][0] === slot) return 3 + n;
+    for (let n = at; n >= 1; n--) {
+      if (pairAt(seed, n - 1)[0] === slot) return 3 + n;
     }
     return slot;
   };
@@ -212,8 +234,8 @@ export function HeroBridge({ className = "" }: { className?: string }) {
   // card stays the same until then and swaps right after, like the people cards.
   const startupFor = (slot: number) => {
     let m = step;
-    while (pairs[m % pairs.length][1] !== slot) m++;
-    const role = people[roleCount(pairs[m % pairs.length][0], m) % people.length];
+    while (pairAt(seed, m)[1] !== slot) m++;
+    const role = people[roleCount(pairAt(seed, m)[0], m) % people.length];
     const pool = role.in ?? industries;
     return { match: m, title: pick(role.at, m), detail: pick(pool, m) };
   };
