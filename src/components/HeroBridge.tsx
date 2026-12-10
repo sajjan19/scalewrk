@@ -174,19 +174,10 @@ const subscribeMotion = (onChange: () => void) => {
   return () => mq.removeEventListener("change", onChange);
 };
 
-// The planets around the S: radius of the orbit (rx, ry), planet size (r), seconds per lap, where it starts
-// (0–1 around the orbit) and where it sits when motion is off (rest, as a share of rx and ry)
-const solarPlanets = [
-  { id: "p1", rx: 22, ry: 7, r: 2, dur: 5, start: 0.1, rest: [0.7, 0.71], color: "#cbd5e1", light: "#f8fafc", dark: "#64748b" },
-  { id: "p2", rx: 34, ry: 10.5, r: 3, dur: 8, start: 0.55, rest: [-0.8, -0.6], color: "#38bdf8", light: "#e0f2fe", dark: "#1d4ed8" },
-  { id: "p3", rx: 46, ry: 14, r: 2.5, dur: 12, start: 0.8, rest: [-0.5, 0.87], color: "#fb7185", light: "#ffe4e6", dark: "#be123c" },
-  { id: "p4", rx: 58, ry: 18, r: 3.8, dur: 18, start: 0.3, rest: [0.6, -0.8], color: "#c084fc", light: "#f5d0fe", dark: "#6d28d9", ring: true },
-];
-
 export function HeroBridge({ className = "" }: { className?: string }) {
   // Counts up every STEP_MS. People who turn off motion keep the first pair lit, with nothing moving.
   const [step, setStep] = useState(0);
-  // Comets and moons only when motion is allowed (false on the server, then the real value)
+  // Comets only when motion is allowed (false on the server, then the real value)
   const motion = useSyncExternalStore(subscribeMotion, () => !window.matchMedia(REDUCE).matches, () => false);
 
   useEffect(() => {
@@ -293,36 +284,6 @@ export function HeroBridge({ className = "" }: { className?: string }) {
 
       {/* Scalewrk in the middle, with a "Matched" tag for each new pair */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-        {/* A little solar system: the S is the Sun, with level orbits that never cross. Each planet has its
-            own size, colour and speed (inner planets go faster), and the outer one has a ring like Saturn. */}
-        <svg viewBox="-60 -60 120 120" className="pointer-events-none absolute top-1/2 left-1/2 h-[215%] w-[215%] -translate-x-1/2 -translate-y-1/2 overflow-visible">
-          <defs>
-            {solarPlanets.map((pl) => (
-              <radialGradient key={pl.id} id={`planet-${pl.id}`} cx="0.35" cy="0.3" r="0.75">
-                <stop offset="0" stopColor={pl.light} />
-                <stop offset="0.55" stopColor={pl.color} />
-                <stop offset="1" stopColor={pl.dark} />
-              </radialGradient>
-            ))}
-          </defs>
-          <g transform="rotate(-12)">
-            {solarPlanets.map((pl) => {
-              const orbit = `M ${pl.rx} 0 A ${pl.rx} ${pl.ry} 0 1 1 ${-pl.rx} 0 A ${pl.rx} ${pl.ry} 0 1 1 ${pl.rx} 0`;
-              return (
-                <g key={pl.id}>
-                  <ellipse rx={pl.rx} ry={pl.ry} fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="0.8" strokeDasharray={pl.ring ? "1.5 2" : undefined} />
-                  {/* Without motion, each planet waits at its own spot on its orbit */}
-                  <g transform={motion ? undefined : `translate(${pl.rest[0] * pl.rx} ${pl.rest[1] * pl.ry})`}>
-                    {motion && <animateMotion dur={`${pl.dur}s`} begin={`${-pl.dur * pl.start}s`} repeatCount="indefinite" path={orbit} />}
-                    <circle r={pl.r + 1.6} fill={pl.color} opacity="0.25" filter="url(#comet-glow)" />
-                    <circle r={pl.r} fill={`url(#planet-${pl.id})`} />
-                    {pl.ring && <ellipse rx={pl.r * 2} ry={pl.r * 0.6} fill="none" stroke={pl.light} strokeWidth="0.7" opacity="0.85" transform="rotate(-20)" />}
-                  </g>
-                </g>
-              );
-            })}
-          </g>
-        </svg>
         <span key={step} className="bridge-hub relative flex h-[3.75rem] w-[3.75rem] items-center justify-center sm:h-20 sm:w-20">
           <LogoMark glow className="h-11 w-auto sm:h-14" />
         </span>
