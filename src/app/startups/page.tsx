@@ -69,7 +69,7 @@ const comparison: { label: string; values: [boolean, string][] }[] = [
 const faqs = [
   {
     q: "What roles do you hire for?",
-    a: "Engineering and sales. On the tech side: AI/ML, backend, frontend, data, hardware and engineering leaders. On the sales side: account executives, SDRs, customer success, RevOps, marketing and sales leaders. Tech and sales are our specialty, but we can hire for any role you need, like operations, finance or people.",
+    a: "Engineering and sales. On the tech side: AI/ML, backend, frontend, data, hardware, systems and engineering leaders. On the sales side: account executives, SDRs, customer success, RevOps, marketing and sales leaders. Tech and sales are our specialty, but we can hire for any role you need, like operations, finance or people.",
   },
   {
     q: "Where are the startups you work with?",

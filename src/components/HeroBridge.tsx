@@ -38,6 +38,7 @@ import {
   Target,
   TrendingUp,
   Users,
+  Waypoints,
   Workflow,
   Wrench,
   type LucideIcon,
@@ -79,6 +80,7 @@ const aiApps = ["AI agents", "AI startup", "Legal tech", "Healthcare AI", "Finte
 const aiModels = ["AI agents", "AI startup", "AI infra", "Consumer AI", "Healthcare AI", "Legal tech", "Bio AI", "Mortgage AI", "AI coding", "Voice AI", "AI security", "Drug discovery"];
 const aiInfra = ["AI infra", "AI startup", "AI agents", "Data infra", "Dev tools", "AI chips", "AI coding"];
 const deployed = ["AI agents", "AI startup", "Defense tech", "Healthcare AI", "Fintech", "Data infra", "Supply chain", "Voice AI", "AI security"];
+const systems = ["Robotics", "Defense tech", "Space tech", "Energy", "Humanoids", "Autonomy", "AI chips", "Nuclear", "Climate tech"];
 const consumer = ["Consumer AI", "Fintech", "Health tech", "E-commerce", "Edtech", "Gaming", "Proptech", "Marketplace", "Insurtech", "Logistics", "Voice AI"];
 
 // Picks an item for match number m, stepping through the list in a scattered order that still reaches
@@ -131,6 +133,7 @@ const people: Role[] = [
   { icon: FlaskConical, title: "Evals Engineer", detail: "Engineering", at: funded, in: aiModels },
   { icon: Server, title: "AI Infra Engineer", detail: "Engineering", at: funded, in: aiInfra },
   { icon: Cog, title: "Robotics Engineer", detail: "Engineering", at: funded, in: robotics },
+  { icon: Waypoints, title: "Systems Engineer", detail: "Engineering", at: scaling, in: systems },
 ];
 // Who meets whom, in order: [person, startup]
 const pairs: [number, number][] = [
