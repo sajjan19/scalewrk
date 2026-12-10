@@ -138,7 +138,7 @@ export default function Home() {
               </span>
             </h1>
             <p data-no-stars style={{ "--d": "380ms" } as React.CSSProperties} className="hero-pop mt-6 max-w-xl text-lg leading-relaxed text-slate-300 text-pretty sm:text-xl">
-              AI-powered sourcing. Human expertise. Exceptional talent, delivered faster.
+              AI-powered sourcing. Human expertise.
             </p>
             {/* Phones: the illustration sits between the subheading and the buttons, using the space left over
                 (up to 290px; smaller on short phones so the buttons still fit on screen) */}
