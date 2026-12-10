@@ -771,19 +771,23 @@ body[data-menu="open"] .mobile-book-bar {
   box-shadow: inset -2px -3px 5px rgba(5, 10, 30, 0.5), 0 0 10px rgba(96, 165, 250, 0.35);
 }
 .bridge-card {
-  transition: box-shadow 0.9s ease, scale 0.9s ease, opacity 0.9s ease;
+  /* A very faint glass fill and no border, so the card edge is barely visible */
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 50%, rgba(255, 255, 255, 0.035));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: scale 0.9s ease, opacity 0.9s ease;
   opacity: 0.7;
-  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.65); /* glass fill, but no glass border */
 }
 .bridge-card.is-on {
   opacity: 1;
   scale: 1.04;
 }
-.bridge-card.is-person {
-  box-shadow: 0 0 24px -4px rgba(167, 139, 250, 0.7); /* soft glow, no border */
+/* The lit card's planet icon glows (no border on the card) */
+.bridge-card.is-person .bridge-planet {
+  box-shadow: inset -2px -3px 5px rgba(8, 6, 30, 0.5), 0 0 16px 2px rgba(167, 139, 250, 0.75);
 }
-.bridge-card.is-startup {
-  box-shadow: 0 0 24px -4px rgba(96, 165, 250, 0.7); /* soft glow, no border */
+.bridge-card.is-startup .bridge-planet {
+  box-shadow: inset -2px -3px 5px rgba(5, 10, 30, 0.5), 0 0 16px 2px rgba(96, 165, 250, 0.75);
 }
 /* The S floats on its own (no box). Its glow is drawn inside the logo (LogoMark `glow`): sky blue on the
    left where the S is purple, light violet on the right where it is blue */
