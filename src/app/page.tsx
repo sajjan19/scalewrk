@@ -137,7 +137,7 @@ export default function Home() {
                 Powered by <span className="text-gradient">Talent</span>.
               </span>
             </h1>
-            <p data-no-stars style={{ "--d": "380ms" } as React.CSSProperties} className="hero-pop mt-6 max-w-xl text-lg leading-relaxed text-slate-300 text-pretty sm:text-xl">
+            <p data-no-stars style={{ "--d": "380ms" } as React.CSSProperties} className="hero-pop mt-3 max-w-xl text-lg leading-relaxed text-slate-300 text-pretty sm:text-xl">
               AI-powered sourcing. Human expertise.
             </p>
             {/* Phones: the illustration sits between the subheading and the buttons, using the space left over
