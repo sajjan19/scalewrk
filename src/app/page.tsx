@@ -86,7 +86,7 @@ const reasons = [
   {
     icon: HeartHandshake,
     title: "Here for the long run",
-    body: ["We build a real relationship with your team", "We grow with you from first hire to full team"],
+    body: ["We build a real relationship with your team", "We grow with you as your team keeps growing"],
     versus: "Many recruiters start from zero every time.",
   },
 ];
