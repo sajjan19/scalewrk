@@ -34,10 +34,12 @@
   .back ul { position: absolute; left: 128px; top: 324px; list-style: none; }
   .back li { display: flex; align-items: center; gap: 20px; font-size: 26px; color: #334155; height: 54px; }
   .back li svg { width: 30px; height: 30px; flex: none; stroke: url(#g); }
-  .back .brand { position: absolute; right: 95px; bottom: 88px; font-size: 24px; color: #0b1020; }
+  .back .qr { position: absolute; right: 95px; top: 318px; width: 196px; text-align: center; }
+  .back .qr svg { display: block; width: 196px; height: 196px; }
+  .back .qr p { margin-top: 12px; font-size: 18px; font-weight: 500; color: #64748b; white-space: nowrap; }
 
-  .word b, .brand b { font-weight: 700; }
-  .word span, .brand span { font-weight: 300; }
+  .word b { font-weight: 700; }
+  .word span { font-weight: 300; }
 
   /* Check mode: trim (solid) and safe area (dashed) */
   .guide { position: absolute; pointer-events: none; }
@@ -53,6 +55,15 @@
 </svg>
 <div id="root"></div>
 <script>
+  // QR code for https://scalewrk.ai/meet (made with macOS CoreImage, error correction M).
+  // Regenerate if the link changes; 1 = dark module.
+  const QR = ['1111111011100110001111111', '1000001010010110001000001', '1011101011101110001011101', '1011101000010101101011101', '1011101011001110001011101', '1000001001100000001000001', '1111111010101010101111111', '0000000001110101000000000', '1001111110111000110010111', '0000000100010111000111110', '1110111010100101011101001', '0111100101100011100001111', '1011111010100001001000001', '1110100010101011100010010', '1101001000100111001011111', '1010000001001001011101101', '1011101101011101111110110', '0000000011010001100010110', '1111111011101100101010001', '1000001010110101100010001', '1011101010011011111110000', '1011101011101011111000011', '1011101000111000010011111', '1000001000010010000110111', '1111111011010000111001001'];
+  const qrSvg = () => {
+    const n = QR.length;
+    let d = "";
+    QR.forEach((row, y) => [...row].forEach((v, x) => { if (v === "1") d += `M${x} ${y}h1v1h-1z`; }));
+    return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#0b1020"/></svg>`;
+  };
   const people = {
     punit:   { name: "Punit Singh",    title: "Co-Founder & Principal Recruiter", email: "punit@scalewrk.ai",   place: "Vancouver, BC" },
     mandeep: { name: "Mandeep Sajjan", title: "Co-Founder & Head of AI",          email: "mandeep@scalewrk.ai", place: "Vancouver, BC & Seattle, WA" },
@@ -108,7 +119,7 @@
         <li>${svgIcon(icon.globe)}scalewrk.ai</li>
         <li>${svgIcon(icon.pin)}${p.place}</li>
       </ul>
-      <div class="brand"><b>scalewrk</b> <span>talent</span></div>
+      <div class="qr">${qrSvg()}<p>Scan to book a call</p></div>
     </div>`;
   }
   if (q.get("trim")) {
