@@ -20,7 +20,7 @@ export default function VancouverPage() {
     <CityPage
       city="Vancouver"
       jobsLocation="Vancouver, BC"
-      intro="Between the mountains and the ocean, Vancouver's startup scene keeps growing, from gaming to climate tech. We're based here. We help local startups hire great engineers and salespeople. We also help those people find their next Vancouver startup."
+      intro="Between the mountains and the ocean, Vancouver's startup scene keeps growing, from gaming to climate tech. We're based here. We help local startups hire great engineers, salespeople and any other role they need. We also help those people find their next Vancouver startup."
       // Photo by Adrian Yu on Unsplash (Unsplash License)
       photo={{
         src: vancouverPhoto,
@@ -58,7 +58,7 @@ export default function VancouverPage() {
         },
         {
           q: "Do you only hire people in Vancouver?",
-          a: "No. We find engineers and salespeople in Vancouver, across Canada and in the US, for in-office, hybrid and remote roles.",
+          a: "No. We find engineers and salespeople in Vancouver, across Canada and in the US, for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "What does it cost?",

@@ -20,7 +20,7 @@ export default function NewYorkPage() {
     <CityPage
       city="New York"
       jobsLocation="New York, NY"
-      intro="From fintech in Midtown to AI in Brooklyn, New York startups never slow down. We help them hire great engineers and salespeople. We also help those people find their next New York startup."
+      intro="From fintech in Midtown to AI in Brooklyn, New York startups never slow down. We help them hire great engineers, salespeople and any other role they need. We also help those people find their next New York startup."
       // Photo by Jermaine Ee on Unsplash (Unsplash License)
       photo={{
         src: nyPhoto,
@@ -51,7 +51,7 @@ export default function NewYorkPage() {
       faqs={[
         {
           q: "Do you work with startups in New York?",
-          a: "Yes. We help New York startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help New York startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in New York?",

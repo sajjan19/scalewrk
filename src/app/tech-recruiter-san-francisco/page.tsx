@@ -20,7 +20,7 @@ export default function SanFranciscoPage() {
     <CityPage
       city="San Francisco"
       jobsLocation="San Francisco, CA"
-      intro="The Bay Area is where the next big AI startups are born. We help San Francisco teams hire the engineers who build them and the salespeople who sell them. We also help those people find their next Bay Area startup."
+      intro="The Bay Area is where the next big AI startups are born. We help San Francisco teams hire the engineers who build them, the salespeople who sell them and anyone else they need. We also help those people find their next Bay Area startup."
       // Photo by Maarten van den Heuvel on Unsplash (Unsplash License)
       photo={{
         src: sfPhoto,
@@ -50,7 +50,7 @@ export default function SanFranciscoPage() {
       faqs={[
         {
           q: "Do you work with startups in San Francisco?",
-          a: "Yes. We help San Francisco and Bay Area startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help San Francisco and Bay Area startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in San Francisco?",

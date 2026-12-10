@@ -20,7 +20,7 @@ export default function TorontoPage() {
     <CityPage
       city="Toronto"
       jobsLocation="Toronto, ON"
-      intro="From fintech on Bay Street to AI labs downtown, Toronto is Canada's biggest tech hub. We help Toronto startups hire great engineers and salespeople. We also help those people find their next Toronto startup."
+      intro="From fintech on Bay Street to AI labs downtown, Toronto is Canada's biggest tech hub. We help Toronto startups hire great engineers, salespeople and any other role they need. We also help those people find their next Toronto startup."
       // Photo by Berkay Gumustekin on Unsplash (Unsplash License)
       photo={{
         src: torontoPhoto,
@@ -50,7 +50,7 @@ export default function TorontoPage() {
       faqs={[
         {
           q: "Do you work with startups in Toronto?",
-          a: "Yes. We help Toronto startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help Toronto startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in Toronto?",

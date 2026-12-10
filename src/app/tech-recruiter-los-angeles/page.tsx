@@ -20,7 +20,7 @@ export default function LosAngelesPage() {
     <CityPage
       city="Los Angeles"
       jobsLocation="Los Angeles, CA"
-      intro="From Silicon Beach in Santa Monica to downtown, LA startups mix tech with media, entertainment and commerce. We help Los Angeles startups hire great engineers and salespeople. We also help those people find their next LA startup."
+      intro="From Silicon Beach in Santa Monica to downtown, LA startups mix tech with media, entertainment and commerce. We help Los Angeles startups hire great engineers, salespeople and any other role they need. We also help those people find their next LA startup."
       // Photo by Cedric Letsch on Unsplash (Unsplash License)
       photo={{
         src: losAngelesPhoto,
@@ -50,7 +50,7 @@ export default function LosAngelesPage() {
       faqs={[
         {
           q: "Do you work with startups in Los Angeles?",
-          a: "Yes. We help LA startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help LA startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in Los Angeles?",

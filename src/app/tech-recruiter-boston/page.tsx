@@ -20,7 +20,7 @@ export default function BostonPage() {
     <CityPage
       city="Boston"
       jobsLocation="Boston, MA"
-      intro="With world-class universities and deep roots in biotech and robotics, Boston turns research into startups. We help Boston startups hire great engineers and salespeople. We also help those people find their next Boston startup."
+      intro="With world-class universities and deep roots in biotech and robotics, Boston turns research into startups. We help Boston startups hire great engineers, salespeople and any other role they need. We also help those people find their next Boston startup."
       // Photo by Jacob Licht on Unsplash (Unsplash License)
       photo={{
         src: bostonPhoto,
@@ -50,7 +50,7 @@ export default function BostonPage() {
       faqs={[
         {
           q: "Do you work with startups in Boston?",
-          a: "Yes. We help Boston startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help Boston startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in Boston?",

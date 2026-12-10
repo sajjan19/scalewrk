@@ -20,7 +20,7 @@ export default function AustinPage() {
     <CityPage
       city="Austin"
       jobsLocation="Austin, TX"
-      intro="Austin mixes live music with one of the fastest-growing tech scenes in the US, from SaaS to chips to AI. We help Austin startups hire great engineers and salespeople. We also help those people find their next Austin startup."
+      intro="Austin mixes live music with one of the fastest-growing tech scenes in the US, from SaaS to chips to AI. We help Austin startups hire great engineers, salespeople and any other role they need. We also help those people find their next Austin startup."
       // Photo by MJ Tangonan on Unsplash (Unsplash License)
       photo={{
         src: austinPhoto,
@@ -50,7 +50,7 @@ export default function AustinPage() {
       faqs={[
         {
           q: "Do you work with startups in Austin?",
-          a: "Yes. We help Austin startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help Austin startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in Austin?",

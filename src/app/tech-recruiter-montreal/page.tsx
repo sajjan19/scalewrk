@@ -20,7 +20,7 @@ export default function MontrealPage() {
     <CityPage
       city="Montreal"
       jobsLocation="Montreal, QC"
-      intro="With world-class AI research and a creative tech scene, Montreal punches above its weight. We help Montreal startups hire great engineers and salespeople. We also help those people find their next Montreal startup."
+      intro="With world-class AI research and a creative tech scene, Montreal punches above its weight. We help Montreal startups hire great engineers, salespeople and any other role they need. We also help those people find their next Montreal startup."
       // Photo by Marc-Olivier Jodoin on Unsplash (Unsplash License)
       photo={{
         src: montrealPhoto,
@@ -50,7 +50,7 @@ export default function MontrealPage() {
       faqs={[
         {
           q: "Do you work with startups in Montreal?",
-          a: "Yes. We help Montreal startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help Montreal startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in Montreal?",

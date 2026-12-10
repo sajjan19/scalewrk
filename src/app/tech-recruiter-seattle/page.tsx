@@ -20,7 +20,7 @@ export default function SeattlePage() {
     <CityPage
       city="Seattle"
       jobsLocation="Seattle, WA"
-      intro="Home to cloud giants and a fast-growing startup scene, Seattle is full of engineers ready for their next big thing. We help Seattle startups hire great engineers and salespeople. We also help those people find their next Seattle startup."
+      intro="Home to cloud giants and a fast-growing startup scene, Seattle is full of engineers ready for their next big thing. We help Seattle startups hire great engineers, salespeople and any other role they need. We also help those people find their next Seattle startup."
       // Photo by Thom Milkovic on Unsplash (Unsplash License)
       photo={{
         src: seattlePhoto,
@@ -50,7 +50,7 @@ export default function SeattlePage() {
       faqs={[
         {
           q: "Do you work with startups in Seattle?",
-          a: "Yes. We help Seattle startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help Seattle startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in Seattle?",

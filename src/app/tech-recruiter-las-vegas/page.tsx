@@ -20,7 +20,7 @@ export default function LasVegasPage() {
     <CityPage
       city="Las Vegas"
       jobsLocation="Las Vegas, NV"
-      intro="Las Vegas is more than the Strip. Its startup scene keeps growing, from gaming tech to hospitality and fintech. We help Las Vegas startups hire great engineers and salespeople. We also help those people find their next Vegas startup."
+      intro="Las Vegas is more than the Strip. Its startup scene keeps growing, from gaming tech to hospitality and fintech. We help Las Vegas startups hire great engineers, salespeople and any other role they need. We also help those people find their next Vegas startup."
       // Photo by Yves Scheuber on Unsplash (Unsplash License)
       photo={{
         src: lasVegasPhoto,
@@ -50,7 +50,7 @@ export default function LasVegasPage() {
       faqs={[
         {
           q: "Do you work with startups in Las Vegas?",
-          a: "Yes. We help Las Vegas startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help Las Vegas startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in Las Vegas?",

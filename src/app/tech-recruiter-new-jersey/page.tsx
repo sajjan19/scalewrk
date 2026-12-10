@@ -20,7 +20,7 @@ export default function NewJerseyPage() {
     <CityPage
       city="New Jersey"
       jobsLocation="New Jersey"
-      intro="Right next to New York, New Jersey is home to fintech, pharma and growing startup hubs in Jersey City, Newark and Princeton. We help New Jersey startups hire great engineers and salespeople. We also help those people find their next New Jersey startup."
+      intro="Right next to New York, New Jersey is home to fintech, pharma and growing startup hubs in Jersey City, Newark and Princeton. We help New Jersey startups hire great engineers, salespeople and any other role they need. We also help those people find their next New Jersey startup."
       // Photo by Gautam Krishnan on Unsplash (Unsplash License)
       photo={{
         src: newJerseyPhoto,
@@ -50,7 +50,7 @@ export default function NewJerseyPage() {
       faqs={[
         {
           q: "Do you work with startups in New Jersey?",
-          a: "Yes. We help New Jersey startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help New Jersey startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in New Jersey?",

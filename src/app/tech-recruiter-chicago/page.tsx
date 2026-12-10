@@ -20,7 +20,7 @@ export default function ChicagoPage() {
     <CityPage
       city="Chicago"
       jobsLocation="Chicago, IL"
-      intro="From trading firms on LaSalle Street to logistics and health tech, Chicago builds practical tech at scale. We help Chicago startups hire great engineers and salespeople. We also help those people find their next Chicago startup."
+      intro="From trading firms on LaSalle Street to logistics and health tech, Chicago builds practical tech at scale. We help Chicago startups hire great engineers, salespeople and any other role they need. We also help those people find their next Chicago startup."
       // Photo by Pedro Lastra on Unsplash (Unsplash License)
       photo={{
         src: chicagoPhoto,
@@ -50,7 +50,7 @@ export default function ChicagoPage() {
       faqs={[
         {
           q: "Do you work with startups in Chicago?",
-          a: "Yes. We help Chicago startups hire engineers and sales teams for in-office, hybrid and remote roles.",
+          a: "Yes. We help Chicago startups hire engineers and sales teams for in-office, hybrid and remote roles. Tech and sales are our specialty, but we can hire for any role you need.",
         },
         {
           q: "Are you based in Chicago?",

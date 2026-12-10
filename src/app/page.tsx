@@ -75,7 +75,7 @@ const reasons = [
     icon: Sparkles,
     title: "Tech and sales experts",
     body: ["Engineers and salespeople are our specialty", "We can still hire for any role you need"],
-    versus: "Big agencies spread thin across every kind of job.",
+    versus: "Big agencies are spread thin.",
   },
   {
     icon: UserCheck,
