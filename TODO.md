@@ -54,7 +54,7 @@ Order (and which card pays):
 - [x] **Move hosting to Cloudflare**: live on Cloudflare Workers (project `scalewrk` in Punit's account, builds on every push to main). www redirects to scalewrk.ai with a Cloudflare Redirect Rule. Test address: scalewrk.punitsingh95.workers.dev
 - [x] **Delete the old Vercel project**: deleted (Dec 2026).
 - [x] **Cloudflare Web Analytics**: on for scalewrk.ai (automatic setup, no code). See Cloudflare → Analytics → Web analytics.
-- [ ] **Limit Cloudflare's GitHub access** to just the scalewrk repo: GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure → Only select repositories.
+- [x] **Limit Cloudflare's GitHub access**: the Cloudflare app on GitHub can only see sajjan19/scalewrk.
 
 ### Before the first client pays
 - [ ] **Client agreement**: fee (usually a % of first-year salary), payment terms and a replacement guarantee if a hire leaves early.
