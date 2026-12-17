@@ -10,7 +10,7 @@ import { showRolesPage } from "./roles";
 
 export const site = {
   name: "Scalewrk",
-  legalName: "Scalewrk Talent",
+  legalName: "Scalewrk Talent Inc.", // incorporated in BC, Dec 2026
   founded: 2026,
   basedIn: "Vancouver",
   // On Vercel this is the live production domain (scalewrk.vercel.app now,

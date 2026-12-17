@@ -31,7 +31,7 @@ Order (and which card pays):
 ### Register the business
 - [ ] **Talk to an accountant** who knows Canada–US (cross-border) work. Punit is in Vancouver, Mandeep in Vancouver and Seattle, and clients will be in both countries, so the structure matters for tax.
 - [x] **Choose a structure** (chose a BC corporation): BC partnership or sole proprietorship (quick, cheap), or a BC corporation (protects personal assets, can save tax as you grow). Maybe a Washington LLC later if much of the revenue is from the US.
-- [x] **Register with BC Registries**: incorporated in BC (Dec 2026).
+- [x] **Register with BC Registries**: incorporated in BC as Scalewrk Talent Inc. (Dec 2026). Brand "scalewrk talent" matches, so no assumed-name filing is needed.
 - [ ] **Company records**: save the Certificate of Incorporation, Notice of Articles and Articles. Set up the minute book, the share register (who owns which shares) and the transparency register (required for BC private companies).
 - [ ] **Issue shares** to Punit and Mandeep, matching the co-founder agreement.
 - [ ] **BC annual report** every year, within 2 months of the incorporation anniversary (~$43). Missing it can get the company dissolved.

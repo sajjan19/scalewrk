@@ -117,7 +117,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-6 text-sm sm:flex-row sm:justify-between sm:px-8">
           <p>
-            © {year} {site.legalName}. All rights reserved.
+            © {year} {site.legalName} All rights reserved.
           </p>
           <Link href="/privacy" className="rise inline-block link-gradient">
             Privacy
