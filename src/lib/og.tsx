@@ -38,7 +38,7 @@ export async function ogImage({ eyebrow, title }: { eyebrow: string; title: stri
           <img src={markDataUri(64)} height={64} width={45} alt="" />
           <div style={{ display: "flex", fontSize: 40, letterSpacing: -1 }}>
             <span style={{ fontWeight: 600 }}>scalewrk</span>
-            <span style={{ fontWeight: 500, color: "rgba(255,255,255,0.6)", marginLeft: 12 }}>talent</span>
+            <span style={{ fontWeight: 500, color: "rgba(255,255,255,0.6)" }}>.ai</span>
           </div>
         </div>
 

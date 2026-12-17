@@ -42,8 +42,8 @@ export function Logo({ light = false }: { light?: boolean }) {
     <span className="inline-flex items-center gap-2.5">
       <LogoMark className="h-7 w-auto" />
       <span className={`text-[1.35rem] leading-none tracking-tight ${light ? "text-white" : "text-ink"}`}>
-        <span className="font-bold">scalewrk</span>{" "}
-        <span className="font-light">talent</span>
+        <span className="font-bold">scalewrk</span>
+        <span className="font-light">.ai</span>
       </span>
     </span>
   );
