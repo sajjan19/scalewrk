@@ -82,7 +82,7 @@ export function Form({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="btn lift flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-[15px] font-medium text-night hover:bg-brand/85 disabled:opacity-60 sm:w-auto"
+        className="btn lift flex min-h-12 w-full items-center justify-center gap-2 rounded-xl btn-brand px-6 text-[15px] font-medium disabled:opacity-60 sm:w-auto"
       >
         {status === "sending" ? (
           "Sending…"
@@ -203,7 +203,7 @@ export function FileField({ label, name, accept, hint }: { label: string; name: 
       </span>
       {/* Custom "Choose file" button (the browser's own button can't show an icon) */}
       <label className="mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-line bg-mist px-4 py-4 transition hover:border-brand/40 [&:hover>span:first-child]:-translate-y-0.5 [&>span:first-child]:transition-transform has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/40">
-        <span className="inline-flex flex-none items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-night">
+        <span className="inline-flex flex-none items-center gap-2 rounded-lg btn-brand px-4 py-2 text-sm font-medium">
           <Paperclip className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           Choose file
         </span>

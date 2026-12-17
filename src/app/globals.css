@@ -5,7 +5,7 @@
   Change a color here and it updates everywhere, e.g. `bg-brand`, `text-ink`.
 */
 @theme {
-  /* Cascadia theme: one dark look (near-black) with a single electric teal accent.
+  /* Cascadia layout, scalewrk colours: one dark look (near-black) with the purple-to-blue logo gradient.
      The names are kept from the old light theme, so `text-ink` is now the light headline colour. */
   --color-ink: #ededef; /* headlines and main text */
   --color-body: #b4b4bd; /* paragraph text, 9:1 on the page */
@@ -13,12 +13,12 @@
   --color-line: rgb(255 255 255 / 0.09); /* borders, dividers */
   --color-mist: #15161a; /* every other section, a shade lighter than the page */
   --color-surface: #0f1012; /* cards */
-  --color-night: #09090b; /* the page, footer and dark text on teal buttons */
-  --color-brand: #2ee6b8; /* electric teal: links, highlights, focus rings. 13:1 on the page */
-  --color-brand-dark: #6ff0cf; /* lighter teal for hover and small text */
-  --color-brand-soft: rgb(46 230 184 / 0.1);
-  --color-violet: #2ee6b8; /* gradient start (name kept from the old purple) */
-  --color-blue: #8ff5dc; /* gradient end */
+  --color-night: #09090b; /* the page and footer */
+  --color-brand: #8b7cff; /* purple-blue: links, highlights, focus rings. 6.5:1 on the page */
+  --color-brand-dark: #b3a9ff; /* lighter for hover and small text */
+  --color-brand-soft: rgb(122 47 245 / 0.14);
+  --color-violet: #8b4dff; /* gradient start: purple */
+  --color-blue: #2f7dff; /* gradient end: blue */
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -33,18 +33,18 @@ body {
   color: var(--color-ink);
 }
 
-/* Audience colours: the Cascadia theme uses one teal for everyone. */
+/* Audience colours: one purple-to-blue for everyone. */
 .theme-startup,
 .theme-engineer {
-  --color-brand: #2ee6b8;
-  --color-brand-dark: #6ff0cf;
-  --color-brand-soft: rgb(46 230 184 / 0.1);
-  --color-violet: #2ee6b8;
-  --color-blue: #8ff5dc;
+  --color-brand: #8b7cff;
+  --color-brand-dark: #b3a9ff;
+  --color-brand-soft: rgb(122 47 245 / 0.14);
+  --color-violet: #8b4dff;
+  --color-blue: #2f7dff;
 }
 
 ::selection {
-  background: rgb(46 230 184 / 0.3);
+  background: rgb(122 47 245 / 0.35);
 }
 
 /* Gradient text that matches the logo mark */
@@ -63,22 +63,22 @@ body {
 
 /* Lighter version of the gradient for text on dark photos (e.g. the New York hero) */
 .text-gradient-light {
-  background-image: linear-gradient(90deg, #2ee6b8, #8ff5dc);
+  background-image: linear-gradient(90deg, #b48cff, #6aa8ff);
 }
 
-/* "Book a call" buttons: teal with dark text. On hover the gradient slides to its lighter end */
+/* "Book a call" buttons: the logo gradient with white text. On hover it slides to blue-to-purple */
 .btn-brand {
   background-image: linear-gradient(90deg, var(--color-violet), var(--color-blue), var(--color-violet));
   background-size: 200% 100%;
   background-position: 0% 0;
-  color: #04130f;
+  color: #ffffff;
   transition:
     background-position 400ms ease,
     box-shadow 150ms;
 }
 .btn-brand:hover {
   background-position: 100% 0;
-  box-shadow: 0 8px 28px -8px rgba(46, 230, 184, 0.55);
+  box-shadow: 0 8px 28px -8px rgba(77, 80, 249, 0.6);
 }
 @media (prefers-reduced-motion: reduce) {
   .btn-brand {
@@ -135,7 +135,7 @@ button:hover .arrow,
   box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.8);
 }
 .btn-brand.lift:hover {
-  box-shadow: 0 12px 32px -10px rgba(46, 230, 184, 0.6);
+  box-shadow: 0 12px 32px -10px rgba(77, 80, 249, 0.65);
 }
 .lift:active {
   transform: translateY(0);
@@ -402,7 +402,7 @@ body[data-menu="open"] .mobile-book-bar {
 }
 
 /* Cards (Cascadia's panels): a soft top sheen over the card colour and a faint white edge.
-   On hover the edge turns teal with a soft teal glow (see .lift below). */
+   On hover the edge turns purple with a soft glow (see .lift below). */
 :is(.tone-white, .bg-mist)
   :is(.rounded-2xl, .rounded-3xl):is(.bg-surface, .border, .ring-1):not(
     [class*="bg-brand-soft"],
@@ -412,8 +412,8 @@ body[data-menu="open"] .mobile-book-bar {
 }
 @media (hover: hover) {
   .lift:is(.rounded-2xl, .rounded-3xl):hover {
-    border-color: rgb(46 230 184 / 0.35);
-    box-shadow: 0 16px 48px -20px rgb(46 230 184 / 0.28);
+    border-color: rgb(139 124 255 / 0.4);
+    box-shadow: 0 16px 48px -20px rgb(122 47 245 / 0.35);
   }
 }
 
@@ -835,7 +835,7 @@ body[data-menu="open"] .mobile-book-bar {
 }
 
 /*
- * Cascadia theme: the hero's line grid and teal glow, the terminal box and the reading progress bar.
+ * Cascadia theme: the hero's line grid and purple-blue glow, the terminal box and the reading progress bar.
  */
 .line-grid {
   background-image:
@@ -846,8 +846,10 @@ body[data-menu="open"] .mobile-book-bar {
   mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 30%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 30%, transparent 100%);
 }
-.teal-glow {
-  background: radial-gradient(ellipse 65% 60% at 50% 0%, rgb(46 230 184 / 0.2), transparent 70%);
+.brand-glow {
+  background:
+    radial-gradient(ellipse 45% 55% at 35% 0%, rgb(122 47 245 / 0.22), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 65% 0%, rgb(13 110 253 / 0.2), transparent 70%);
 }
 
 /* Hero terminal (HeroTerminal.tsx): the text scales with the box so the longest line always fits, up to 14px */
@@ -898,7 +900,7 @@ body[data-menu="open"] .mobile-book-bar {
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: var(--color-brand);
+  background: linear-gradient(90deg, var(--color-violet), var(--color-blue));
   transform: scaleX(0);
   transform-origin: left;
 }

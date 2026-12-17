@@ -14,7 +14,7 @@ type ButtonProps = {
 const buttonStyles = {
   primary: "bg-ink text-night hover:bg-ink/85",
   secondary: "border-2 border-ink/80 bg-transparent text-ink hover:bg-ink hover:text-night", // see-through with a light outline; fills light with dark text on hover
-  light: "bg-brand text-night hover:bg-brand/85",
+  light: "btn-brand",
   brand: "btn-brand", // logo gradient, used for every "Book a call" button
 };
 

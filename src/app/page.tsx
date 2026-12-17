@@ -89,10 +89,10 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      {/* Background: Cascadia's look, a faint line grid that fades out downwards with a soft teal glow on top */}
+      {/* Background: Cascadia's look, a faint line grid that fades out downwards with a soft purple and blue glow on top */}
       <section className="relative overflow-hidden border-b border-line">
         <div aria-hidden="true" className="line-grid absolute inset-0" />
-        <div aria-hidden="true" className="teal-glow absolute inset-0" />
+        <div aria-hidden="true" className="brand-glow absolute inset-0" />
         <Container className="relative grid items-center gap-8 pt-6 pb-5 sm:gap-12 sm:pt-20 sm:pb-24 lg:grid-cols-[1.15fr_1fr]">
           {/* Phones: this column fills the visible screen (below the header), so the two buttons sit right
               above the browser's bottom bar on first load. svh = the screen height with the browser bars showing */}

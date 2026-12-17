@@ -31,8 +31,8 @@ export function Footer() {
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#5ff0cc" />
-            <stop offset="1" stopColor="#14b8a6" />
+            <stop offset="0" stopColor="#7a2ff5" />
+            <stop offset="1" stopColor="#0d6efd" />
           </linearGradient>
         </defs>
       </svg>

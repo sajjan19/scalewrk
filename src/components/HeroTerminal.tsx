@@ -114,7 +114,7 @@ export function HeroTerminal({ className = "" }: { className?: string }) {
   return (
     <div
       className={cx(
-        "terminal-box min-w-0 overflow-hidden border text-left shadow-[0_0_90px_-24px_rgb(46_230_184/0.45)]",
+        "terminal-box min-w-0 overflow-hidden border text-left shadow-[0_0_90px_-24px_rgb(122_47_245/0.45)]",
         platform === "windows" && "rounded-lg border-white/10 bg-[#0c0c0c] text-[#cccccc]",
         platform === "linux" && "rounded-xl border-white/10 bg-[#1e1e1e] text-[#eeeeec]",
         platform === "mac" && "rounded-xl border-brand/20 bg-[#0b0c0e] text-ink",

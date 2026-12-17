@@ -28,7 +28,7 @@ export async function ogImage({ eyebrow, title }: { eyebrow: string; title: stri
           padding: "64px 72px",
           backgroundColor: "#09090b",
           backgroundImage:
-            "radial-gradient(circle at 92% 0%, rgba(46,230,184,0.35), rgba(9,9,11,0) 45%), radial-gradient(circle at 100% 100%, rgba(46,230,184,0.12), rgba(9,9,11,0) 40%)",
+            "radial-gradient(circle at 92% 0%, rgba(122,47,245,0.55), rgba(9,9,11,0) 45%), radial-gradient(circle at 100% 100%, rgba(13,110,253,0.35), rgba(9,9,11,0) 40%)",
           color: "white",
           fontFamily: "Geist",
         }}
@@ -43,7 +43,7 @@ export async function ogImage({ eyebrow, title }: { eyebrow: string; title: stri
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 30, fontWeight: 500, color: "#2ee6b8", marginBottom: 20 }}>{eyebrow}</div>
+          <div style={{ fontSize: 30, fontWeight: 500, color: "#a5b4fc", marginBottom: 20 }}>{eyebrow}</div>
           <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2.5, maxWidth: 1056, whiteSpace: "pre-wrap" }}>{title}</div>
         </div>
 
@@ -52,7 +52,7 @@ export async function ogImage({ eyebrow, title }: { eyebrow: string; title: stri
           <span
             style={{
               display: "flex",
-              backgroundColor: "#2ee6b8",
+              backgroundColor: "#a5b4fc",
               color: "#04130f",
               borderRadius: 14,
               padding: "14px 26px",
