@@ -12,7 +12,7 @@ When you finish an item, tick it here (`[x]`) and update PROJECT_NOTES.md.
 
 Order (and which card pays):
 1. Buy `scalewrk.ai` on Cloudflare now: ~$220, personal card (so nobody takes it).
-2. Incorporate in BC: ~$380, personal card.
+2. ~~Incorporate in BC: ~$380, personal card.~~ Done (Dec 2026).
 3. Start the Google Workspace 14-day free trial: $0.
 4. Open the business bank account with the incorporation papers: ~$0–6/month.
 5. Once the business card arrives, put Google Workspace (~$20–24/month) and every later cost on it. The company pays back the personal-card costs (keep receipts).
@@ -30,9 +30,13 @@ Order (and which card pays):
 
 ### Register the business
 - [ ] **Talk to an accountant** who knows Canada–US (cross-border) work. Punit is in Vancouver, Mandeep in Vancouver and Seattle, and clients will be in both countries, so the structure matters for tax.
-- [ ] **Choose a structure**: BC partnership or sole proprietorship (quick, cheap), or a BC corporation (protects personal assets, can save tax as you grow). Maybe a Washington LLC later if much of the revenue is from the US.
-- [ ] **Register with BC Registries** (name approval, then registration or incorporation).
-- [ ] **CRA Business Number**.
+- [x] **Choose a structure** (chose a BC corporation): BC partnership or sole proprietorship (quick, cheap), or a BC corporation (protects personal assets, can save tax as you grow). Maybe a Washington LLC later if much of the revenue is from the US.
+- [x] **Register with BC Registries**: incorporated in BC (Dec 2026).
+- [ ] **Company records**: save the Certificate of Incorporation, Notice of Articles and Articles. Set up the minute book, the share register (who owns which shares) and the transparency register (required for BC private companies).
+- [ ] **Issue shares** to Punit and Mandeep, matching the co-founder agreement.
+- [ ] **BC annual report** every year, within 2 months of the incorporation anniversary (~$43). Missing it can get the company dissolved.
+- [ ] **Corporate tax return (T2)** every year, even with no revenue.
+- [ ] **CRA Business Number**: BC incorporation usually issues one automatically. Find it on the incorporation papers or in CRA My Business Account.
 - [ ] **GST/HST**: register once revenue passes $30K over four quarters (or earlier by choice).
 - [ ] If you set up in Washington: **EIN**, **WA business license** and **B&O tax** registration.
 - [ ] **Co-founder agreement**: ownership %, roles, how money is split and what happens if someone leaves. Do this before money comes in.
