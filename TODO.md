@@ -67,7 +67,7 @@ Order (and which card pays):
 - [ ] **Formspree: Contact form**: create the form at formspree.io, send it to info@scalewrk.ai, and paste the URL into `site.ts` → `forms.contact`.
 - [ ] **Formspree: Testimonials form**: same steps, `forms.testimonials`.
 - [ ] **Formspree: Engineers form**: same steps, `forms.engineers`. See "Resume uploads" below.
-- [x] **LinkedIn company page**: https://www.linkedin.com/company/scalewrk (Mandeep is super admin; add Punit once he follows the page).
+- [x] **LinkedIn company page**: https://www.linkedin.com/company/scalewrk (page name "scalewrk", lowercase; Mandeep and Punit are both super admins).
 - [ ] **X (Twitter) URL**: `site.ts` → `social.x`. Used in the footer.
 - [ ] **Instagram URL**: `site.ts` → `social.instagram`. Used in the footer.
 - [ ] **Facebook URL**: `site.ts` → `social.facebook`. Used in the footer.
