@@ -52,8 +52,9 @@ Order (and which card pays):
 - [ ] **Email on the domain** (Google Workspace Business Starter): create punit@ and mandeep@scalewrk.ai, and add info@ as a free alias. The site already shows these addresses, so mail to them bounces until this is done.
 - [x] **Connect the domain**: done, now served by Cloudflare.
 - [x] **Move hosting to Cloudflare**: live on Cloudflare Workers (project `scalewrk` in Punit's account, builds on every push to main). www redirects to scalewrk.ai with a Cloudflare Redirect Rule. Test address: scalewrk.punitsingh95.workers.dev
-- [ ] **Delete the old Vercel project** (`scalewrk` on vercel.com). It still rebuilds on every push but no longer serves the domain.
-- [ ] **Turn on Cloudflare Web Analytics** for scalewrk.ai (replaces Vercel Analytics).
+- [x] **Delete the old Vercel project**: deleted (Dec 2026).
+- [x] **Cloudflare Web Analytics**: on for scalewrk.ai (automatic setup, no code). See Cloudflare → Analytics → Web analytics.
+- [ ] **Limit Cloudflare's GitHub access** to just the scalewrk repo: GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure → Only select repositories.
 
 ### Before the first client pays
 - [ ] **Client agreement**: fee (usually a % of first-year salary), payment terms and a replacement guarantee if a hire leaves early.
