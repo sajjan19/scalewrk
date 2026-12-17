@@ -45,6 +45,8 @@ Every "Book a call" button links to `/book-a-call` (`bookingHref` in site.ts). O
 
 ## 3. Design direction: A, "Signal" (light)
 
+> **Replaced on 2026-12-17 by the Cascadia theme:** dark only (page #09090b, cards #0f1012, every other section #15161a), one electric teal accent (#2ee6b8, gradient to #8ff5dc), Geist. Hero: faint line grid with a teal glow and the terminal box (HeroTerminal.tsx) instead of the night sky and bridge. Teal S logo, wordmark "scalewrk.ai", teal reading-progress line under the header. Token names in globals.css were kept (`text-ink` is now the light text colour). The table below is the old light theme, kept for reference.
+
 Light, crisp, startup-feel; matches the logo. The logo gradient is used sparingly (mark, one headline word, glows).
 
 | Token | Hex | Use |
@@ -151,6 +153,7 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 ---
 
 ## 8. Change log
+- **2026-12-17:** Cascadia theme live (dark, electric teal, terminal hero; bridge, stars and purple removed). Logo wordmark now "scalewrk.ai". TikTok logo wordmark made white for the dark background.
 - **2026-10-10:** Initial build: all pages, components, SEO, social images, forms, and notes. Pushed to GitHub.
 - **2026-10-10:** Dummy `PLACEHOLDER` links for Calendly and forms (with `isSet()` fallback); added TODO.md reminders list.
 - **2026-10-10:** Added founder headshots in `public/founders/`; larger photo layout on About; avatars on Home.
