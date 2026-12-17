@@ -22,6 +22,9 @@ import { pageMetadata } from "@/lib/metadata";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  // Static export needs at least one page. With no open jobs, build a placeholder
+  // that shows the 404 page (Cloudflare serves the real 404 for every other slug).
+  if (visibleJobs.length === 0) return [{ slug: "none" }];
   return visibleJobs.map((job) => ({ slug: job.slug }));
 }
 

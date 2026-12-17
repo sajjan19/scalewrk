@@ -15,7 +15,7 @@ Marketing site for **Scalewrk** (legal name **Scalewrk Talent**, domain **scalew
 2. Referral partners: VC platform/talent teams, accelerators, startup lawyers, fractional CFOs.
 3. Engineers looking for startup roles.
 
-**Tech:** Next.js 16 (App Router) + Tailwind CSS v4 + TypeScript. All pages are static. Deployed on Vercel. No backend: forms go to a form service (Formspree) and booking goes to Calendly.
+**Tech:** Next.js 16 (App Router) + Tailwind CSS v4 + TypeScript. All pages are static, exported as plain files (`output: "export"`) and hosted on Cloudflare. No backend: forms go to a form service (Formspree) and booking goes to Calendly.
 
 ---
 
@@ -79,9 +79,9 @@ Light, crisp, startup-feel; matches the logo. The logo gradient is used sparingl
 | Bios avoid pronouns | Pronouns not confirmed; safe default |
 | Founder photos shown as supplied (no filter) | User asked to keep Mandeep's photo in color. Punit's original is black and white. Photos are 4:3 on About, served at quality 90 (`images.qualities` in `next.config.ts`) |
 | Cache Components turned off in `next.config.ts` | Site is fully static; the classic model is simpler to edit |
-| Vercel Web Analytics | Cookie-free, so no consent banner needed |
+| Cloudflare Web Analytics (Vercel Analytics removed in the Cloudflare move) | Cookie-free, so no consent banner needed |
 | One social preview image per page (`opengraph-image.tsx`) | Strong, page-specific link cards on LinkedIn, X, and Slack. Generated at build time with Geist fonts from `src/assets/fonts/` |
-| `site.url` comes from Vercel's production domain | Link previews and canonical URLs work on scalewrk.vercel.app now and switch to scalewrk.ai automatically once the domain is added |
+| `site.url` is fixed to https://scalewrk.ai | Link previews, canonical URLs and the sitemap always use the live domain |
 | "Why Scalewrk" (Home) built on 3 pillars: engineers only with an AI/ML edge, co-founder runs every search, in-person long-term partner | Strongest, hardest-to-copy differentiators. Fee per hire kept as a supporting line because it's standard for contingency recruiting. No speed promises until confirmed |
 | No comma before "and" anywhere on the site (e.g. "A, B and C") | User's style preference. Keep it for all new copy |
 | Plain, simple English with short sentences | User preference. Easier to read fast on a phone |
@@ -502,3 +502,5 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - **2026-12-09:** Added Systems Engineer to the Hero bridge only (Series A–D, only with hardware-heavy industries: robotics, defense, space, energy, humanoids, autonomy, AI chips, nuclear, climate tech).
 - **2026-12-09:** Hero bridge cards float slowly (±5px up and down, drifting 3px towards the S, 6–9 s each, out of step) via .bridge-float + floatStyle(); uses transform so it does not clash with the translate centring or the lit scale. Cards have a very faint glass fill and no border; the lit pair shows through a glowing planet icon. Off with reduced motion.
 - **2026-12-09:** Hero bridge pairings are random: pairAt(seed, step) builds the sequence from a seed picked once per visit in the browser (server uses 0, first match is always [0, 0]); the next pair never reuses the card rows just lit, so a card never changes while lit. Stage and industry rules still apply.
+
+- **2026-12-17:** Connected scalewrk.ai (DNS in Cloudflare, in Punit's account; Mandeep is an Administrator). Then moved hosting from Vercel to Cloudflare, because Vercel's free plan is non-commercial. The site is now a static export (`output: "export"`, `images.unoptimized`), served by Cloudflare Workers static assets (`wrangler.jsonc`). Static export has no image optimization, so city photos were shrunk to 1600px wide (~300 KB each). Redirects moved to `public/_redirects`; `public/_headers` serves the extension-less OG images as PNG. Metadata image routes need `export const dynamic = "force-static"`. With no open jobs, `/jobs/[slug]` builds one placeholder page (`/jobs/none`) that shows the 404.

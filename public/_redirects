@@ -1,0 +1,3 @@
+# Cloudflare redirects (static export can't use next.config redirects)
+# Mission & Vision moved onto the About page
+/mission /about#mission 301

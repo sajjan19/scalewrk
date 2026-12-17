@@ -36,4 +36,4 @@ npm run build
 
 ## Deploy
 
-Import the GitHub repo at vercel.com/new (no settings to change), then add the `scalewrk.ai` domain under Project → Settings → Domains.
+Hosted on Cloudflare (Workers static assets, free). `npm run build` exports the site as plain files to `out/`, and `wrangler.jsonc` tells Cloudflare to serve that folder. Cloudflare builds and deploys every push to `main` (build command `npm run build`, deploy command `npx wrangler deploy`). Redirects live in `public/_redirects`, extra headers in `public/_headers`.

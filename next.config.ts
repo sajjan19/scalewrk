@@ -1,14 +1,12 @@
 import type { NextConfig } from "next";
 
-// Every page on this site is static (built once, served from Vercel's CDN),
-// so we use the classic static rendering model without Cache Components.
+// Every page on this site is static, so `next build` exports plain files to /out
+// and Cloudflare serves them (see wrangler.jsonc). Static export means:
+// - no image optimization: images are served as-is, so keep them small (city photos are 1600px wide)
+// - no redirects here: they live in public/_redirects
 const nextConfig: NextConfig = {
-  // Allow higher-quality images for founder headshots (default is 75 only)
-  images: { qualities: [75, 90] },
-  // Mission & Vision moved onto the About page
-  async redirects() {
-    return [{ source: "/mission", destination: "/about#mission", permanent: true }];
-  },
+  output: "export",
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {

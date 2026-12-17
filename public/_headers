@@ -1,0 +1,8 @@
+# Cloudflare headers. Static export writes link-preview images and the iPhone icon
+# without a file extension, so tell browsers and social sites they are PNGs.
+/opengraph-image
+  Content-Type: image/png
+/*/opengraph-image
+  Content-Type: image/png
+/apple-icon
+  Content-Type: image/png

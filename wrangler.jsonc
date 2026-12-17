@@ -1,0 +1,11 @@
+// Cloudflare Workers config: serves the static export in /out.
+// Cloudflare builds this on every push to main (build: npm run build, deploy: npx wrangler deploy).
+{
+  "name": "scalewrk",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

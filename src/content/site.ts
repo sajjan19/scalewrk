@@ -13,11 +13,8 @@ export const site = {
   legalName: "Scalewrk Talent Inc.", // incorporated in BC, Dec 2026
   founded: 2026,
   basedIn: "Vancouver",
-  // On Vercel this is the live production domain (scalewrk.vercel.app now,
-  // scalewrk.ai once the domain is connected). Locally it falls back to scalewrk.ai.
-  url: process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://scalewrk.ai",
+  // Live domain: used for link previews, canonical URLs and the sitemap
+  url: "https://scalewrk.ai",
   email: "info@scalewrk.ai",
   // PLACEHOLDER: fake number (555-01xx numbers are reserved for fiction). Replace with your real one.
   phone: "(555) 555-0123",

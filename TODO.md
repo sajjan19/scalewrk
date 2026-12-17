@@ -11,7 +11,7 @@ When you finish an item, tick it here (`[x]`) and update PROJECT_NOTES.md.
 ## Business setup (do first: the rest depends on it)
 
 Order (and which card pays):
-1. Buy `scalewrk.ai` on Cloudflare now: ~$220, personal card (so nobody takes it).
+1. ~~Buy `scalewrk.ai` on Cloudflare now: ~$220, personal card.~~ Done (Dec 2026), in Punit's Cloudflare account.
 2. ~~Incorporate in BC: ~$380, personal card.~~ Done (Dec 2026).
 3. Start the Google Workspace 14-day free trial: $0.
 4. Open the business bank account with the incorporation papers: ~$0–6/month.
@@ -48,10 +48,11 @@ Order (and which card pays):
 - [ ] **Bookkeeping**: keep business and personal spending separate from day one.
 
 ### Domain and email
-- [ ] **Buy scalewrk.ai** (Namecheap, Cloudflare or Porkbun). .ai costs more than .com and some registrars ask for 2 years upfront.
+- [x] **Buy scalewrk.ai**: bought on Cloudflare (Punit's account; Mandeep added as Administrator).
 - [ ] **Email on the domain** (Google Workspace Business Starter): create punit@ and mandeep@scalewrk.ai, and add info@ as a free alias. The site already shows these addresses, so mail to them bounces until this is done.
-- [ ] **Connect the domain to Vercel** (see "Connect domain" below).
-- [ ] **Move hosting to Cloudflare** (free, commercial use allowed) instead of paying for Vercel Pro.
+- [x] **Connect the domain**: done, now served by Cloudflare.
+- [ ] **Move hosting to Cloudflare** (free, commercial use allowed): code is ready (static export + `wrangler.jsonc`). Finish: Cloudflare project connected to GitHub, point scalewrk.ai at it, then delete the Vercel project.
+- [ ] **Turn on Cloudflare Web Analytics** for scalewrk.ai (replaces Vercel Analytics).
 
 ### Before the first client pays
 - [ ] **Client agreement**: fee (usually a % of first-year salary), payment terms and a replacement guarantee if a hire leaves early.
@@ -70,7 +71,7 @@ Order (and which card pays):
 - [ ] **Facebook URL**: `site.ts` → `social.facebook`. Used in the footer.
 - [ ] **Phone number**: replace the fake `(555) 555-0123` in `site.ts` → `phone`. Used in the footer and on the Contact page. Once it's real, it can also go in the /meet contact card (`public/scalewrk.vcf`).
 - [x] **Deploy to Vercel**: live at https://scalewrk.vercel.app
-- [ ] **Connect domain**: add `scalewrk.ai` under Vercel → Project → Settings → Domains, then update DNS at your registrar
+- [x] **Connect domain**: scalewrk.ai is live
 
 ## Founder info (`src/content/founders.ts`)
 

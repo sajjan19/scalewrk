@@ -4,6 +4,8 @@ import { site } from "@/content/site";
 import { hasOpenJobs, jobs } from "@/content/jobs";
 import { showRolesPage } from "@/content/roles";
 
+export const dynamic = "force-static";
+
 // /meet is left out on purpose: it's the event QR-code page, not for search.
 const routes = ["", "/startups", ...(hasOpenJobs ? ["/jobs"] : []), ...(showRolesPage ? ["/roles"] : []), "/engineers", "/share-profile", "/about", ...cities.map((c) => `/tech-recruiter-${c.slug}`), "/book-a-call", "/contact", "/privacy"];
 
