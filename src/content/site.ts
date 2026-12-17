@@ -28,7 +28,7 @@ export const site = {
 
   // PLACEHOLDER: replace with your real profile links
   social: {
-    linkedin: "https://www.linkedin.com/company/PLACEHOLDER",
+    linkedin: "https://www.linkedin.com/company/scalewrk",
     x: "https://x.com/PLACEHOLDER",
     instagram: "https://www.instagram.com/PLACEHOLDER",
     facebook: "https://www.facebook.com/PLACEHOLDER",
