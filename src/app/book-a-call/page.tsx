@@ -59,7 +59,7 @@ export default function BookACallPage() {
               },
             ].map((c) => (
               // Same card style as "What we do" on the Home page
-              <div key={c.title} className={`flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-8 ${c.theme}`}>
+              <div key={c.title} className={`flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-8 ${c.theme}`}>
                 <div className="flex items-center gap-4">
                   <IconBadge icon={c.icon} size="lg" />
                   <div>

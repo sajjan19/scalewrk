@@ -26,13 +26,13 @@ const showCities = false;
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-ink pb-24 text-white/70 lg:pb-0">
+    <footer className="border-t border-line bg-night pb-24 text-white/70 lg:pb-0">
       {/* Logo gradient for icons on hover (see .link-gradient in globals.css) */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#7a2ff5" />
-            <stop offset="1" stopColor="#0d6efd" />
+            <stop offset="0" stopColor="#5ff0cc" />
+            <stop offset="1" stopColor="#14b8a6" />
           </linearGradient>
         </defs>
       </svg>

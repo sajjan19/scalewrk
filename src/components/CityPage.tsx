@@ -34,7 +34,7 @@ export function CityPage({ city, jobsLocation, intro, photo, help, engineerTitle
   return (
     <div className="theme-startup">
       {/* Hero: photo with the text on top (dark brand background until there's a photo) */}
-      <section className="relative isolate overflow-hidden bg-ink">
+      <section className="relative isolate overflow-hidden bg-night">
         {/* Scroll effect: the photo drifts down and zooms in a little as you scroll, the text fades out (HeroScroll.tsx) */}
         <HeroScroll />
         {photo && (
@@ -55,7 +55,7 @@ export function CityPage({ city, jobsLocation, intro, photo, help, engineerTitle
         )}
         {/* Dark layer so the white text is easy to read: even on phones, darker on the left on bigger screens */}
         <div
-          className="absolute inset-0 -z-10 bg-ink/70 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink/90 sm:via-ink/65 sm:to-ink/25"
+          className="absolute inset-0 -z-10 bg-night/70 sm:bg-transparent sm:bg-gradient-to-r sm:from-night/90 sm:via-night/65 sm:to-night/25"
           aria-hidden="true"
         />
         {!photo && (
@@ -135,7 +135,7 @@ export function CityPage({ city, jobsLocation, intro, photo, help, engineerTitle
 
       {/* For engineers: grey unless the section right before it (roles preview) is grey */}
       <Section tone={cityJobs.length === 0 && showRolePreview ? "white" : "mist"} className="theme-engineer">
-        <div className="grid items-center gap-8 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-10 lg:grid-cols-[1fr_auto]">
+        <div className="grid items-center gap-8 rounded-3xl bg-surface p-6 ring-1 ring-line sm:p-10 lg:grid-cols-[1fr_auto]">
           <div className="flex items-start gap-5">
             <IconBadge icon={MapPin} size="lg" />
             <div>

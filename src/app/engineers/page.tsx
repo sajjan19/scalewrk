@@ -69,7 +69,7 @@ export default function EngineersPage() {
         <SectionHeading eyebrow="What you can count on" title="Recruiting that respects your time" />
         <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {promises.map((item) => (
-            <li key={item.text} className="flex items-start gap-3 rounded-2xl bg-white p-5 ring-1 ring-line">
+            <li key={item.text} className="flex items-start gap-3 rounded-2xl bg-surface p-5 ring-1 ring-line">
               <IconBadge icon={item.icon} size="sm" />
               <span className="text-[15px] leading-relaxed text-body">{item.text}</span>
             </li>

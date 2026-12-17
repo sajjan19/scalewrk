@@ -81,7 +81,7 @@ export function HeroTracker({ className = "" }: { className?: string }) {
 
         {/* Hidden on phones to keep the card short, so the hero buttons stay on screen */}
         <div className="mt-2 hidden items-center gap-3 rounded-xl bg-white/5 p-3 text-sm text-white/70 ring-1 ring-white/10 sm:flex">
-          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white">
+          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-surface">
             <LogoMark className="h-4 w-auto" />
           </span>
           One recruiting partner for every tech and sales role.

@@ -51,7 +51,7 @@ export default function ContactPage() {
               .
             </p>
           </div>
-          <div className="rounded-2xl bg-white p-6 ring-1 ring-line sm:p-8">
+          <div className="rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-8">
             <Form
               endpoint={site.forms.contact}
               subject="New contact form message (scalewrk.ai)"

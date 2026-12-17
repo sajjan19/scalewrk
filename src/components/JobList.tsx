@@ -72,11 +72,11 @@ export function JobList() {
       </div>
 
       {shown.length === 0 && (
-        <div className="mt-6 rounded-2xl border border-dashed border-brand/30 bg-white p-8 text-center">
+        <div className="mt-6 rounded-2xl border border-dashed border-brand/30 bg-surface p-8 text-center">
           <p className="text-lg font-semibold">No jobs match those filters</p>
           <p className="mt-1 text-body">Try fewer filters, or share your profile and we&apos;ll reach out when one fits.</p>
           <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
-            <button type="button" onClick={clear} className="lift rounded-xl bg-white px-5 py-2.5 font-medium ring-1 ring-line hover:ring-ink/30">
+            <button type="button" onClick={clear} className="lift rounded-xl bg-surface px-5 py-2.5 font-medium ring-1 ring-line hover:ring-ink/30">
               Clear filters
             </button>
             <Link href="/share-profile" className="btn btn-brand lift inline-block rounded-xl px-5 py-2.5 font-medium">
@@ -97,7 +97,7 @@ export function JobList() {
       </ul>
 
       {shown.length > 0 && (
-        <div className="mt-10 rounded-2xl bg-white p-6 ring-1 ring-line sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div className="mt-10 rounded-2xl bg-surface p-6 ring-1 ring-line sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div>
             <p className="font-semibold">Don&apos;t see the right role?</p>
             <p className="mt-1 text-body">Share your profile. We&apos;ll reach out when a startup fits what you want.</p>
@@ -135,7 +135,7 @@ function FilterSelect({
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={`w-full cursor-pointer appearance-none rounded-xl border bg-white py-2.5 pr-10 pl-4 text-[15px] font-medium shadow-sm transition focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none ${
+          className={`w-full cursor-pointer appearance-none rounded-xl border bg-surface py-2.5 pr-10 pl-4 text-[15px] font-medium shadow-sm transition focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none ${
             active ? "border-brand/50 text-brand-dark ring-1 ring-brand/20" : "border-line text-ink hover:border-brand/40"
           }`}
         >

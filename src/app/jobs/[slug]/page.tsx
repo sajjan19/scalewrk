@@ -61,8 +61,8 @@ export default async function JobPage({ params }: PageProps<"/jobs/[slug]">) {
   return (
     <div className="theme-engineer">
       {job.example && (
-        <div className="border-b border-amber-200 bg-amber-50">
-          <Container className="py-3 text-sm text-amber-900">
+        <div className="border-b border-amber-400/30 bg-amber-400/10">
+          <Container className="py-3 text-sm text-amber-200">
             <span className="font-semibold">Example listing.</span> This shows how our job posts will look. It isn&apos;t a real
             opening yet.
           </Container>

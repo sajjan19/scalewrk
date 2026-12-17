@@ -50,7 +50,7 @@ export function Header() {
 
   return (
     // No blur while the menu is open: blur would trap the full-screen menu inside the header
-    <header className={`sticky top-0 z-40 border-b ${open ? "border-transparent bg-white" : "border-line/70 bg-white/90 backdrop-blur"}`}>
+    <header className={`sticky top-0 z-40 border-b ${open ? "border-transparent bg-surface" : "border-line bg-night/80 backdrop-blur"}`}>
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
         {/* Already on Home: the logo glides back to the top (a link to the same page would do nothing) */}
         <Link
@@ -112,7 +112,7 @@ export function Header() {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className={`menu-sheet ${closing ? "menu-closing" : ""} fixed inset-x-0 top-16 bottom-0 flex flex-col overflow-y-auto overscroll-contain bg-white px-8 pt-4 pb-10 lg:hidden`}
+          className={`menu-sheet ${closing ? "menu-closing" : ""} fixed inset-x-0 top-16 bottom-0 flex flex-col overflow-y-auto overscroll-contain bg-surface px-8 pt-4 pb-10 lg:hidden`}
         >
           {/* Links spread evenly over the screen height */}
           <ul className="flex flex-1 flex-col justify-evenly">
@@ -143,6 +143,8 @@ export function Header() {
           </div>
         </nav>
       )}
+      {/* Reading progress: a teal line along the bottom of the bar (.scroll-progress in globals.css) */}
+      <div aria-hidden="true" className="scroll-progress" />
     </header>
   );
 }
@@ -199,7 +201,7 @@ function DropdownMenu({ item, pathname, active }: { item: NavItem; pathname: str
           open ? "visible opacity-100" : "invisible opacity-0 group-hover:visible group-hover:opacity-100"
         }`}
       >
-        <ul className="rounded-xl bg-white p-1.5 shadow-lg ring-1 ring-line">
+        <ul className="rounded-xl bg-surface p-1.5 shadow-lg ring-1 ring-line">
           {item.children?.map((child) => (
             <li key={child.href}>
               <Link

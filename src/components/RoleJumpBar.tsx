@@ -64,7 +64,7 @@ export function RoleJumpBar() {
   };
 
   return (
-    <div className="sticky top-16 z-30 border-b border-line bg-white/95 backdrop-blur">
+    <div className="sticky top-16 z-30 border-b border-line bg-night/90 backdrop-blur">
       <div className="relative mx-auto w-full max-w-6xl">
         <div ref={scroller} className="no-scrollbar overflow-x-auto scroll-smooth">
           <nav aria-label="Roles" className="flex w-max gap-2 px-5 py-3 sm:px-8">
@@ -92,24 +92,24 @@ export function RoleJumpBar() {
 
         {/* Faded edges + arrows, only on the side that has more */}
         {canLeft && (
-          <div className="pointer-events-none absolute inset-y-0 left-0 flex w-20 items-center bg-gradient-to-r from-white via-white/90 to-transparent pl-2">
+          <div className="pointer-events-none absolute inset-y-0 left-0 flex w-20 items-center bg-gradient-to-r from-night via-night/90 to-transparent pl-2">
             <button
               type="button"
               onClick={() => nudge(-1)}
               aria-label="Scroll roles left"
-              className="lift pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand shadow-md ring-1 ring-line hover:text-brand-dark"
+              className="lift pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-surface text-brand shadow-md ring-1 ring-line hover:text-brand-dark"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         )}
         {canRight && (
-          <div className="pointer-events-none absolute inset-y-0 right-0 flex w-20 items-center justify-end bg-gradient-to-l from-white via-white/90 to-transparent pr-2">
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex w-20 items-center justify-end bg-gradient-to-l from-night via-night/90 to-transparent pr-2">
             <button
               type="button"
               onClick={() => nudge(1)}
               aria-label="Scroll roles right"
-              className="lift pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand shadow-md ring-1 ring-line hover:text-brand-dark"
+              className="lift pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-surface text-brand shadow-md ring-1 ring-line hover:text-brand-dark"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

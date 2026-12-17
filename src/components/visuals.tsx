@@ -37,7 +37,7 @@ export function StepTimeline({ steps }: { steps: Step[] }) {
       />
       {steps.map((step, i) => (
         <li key={step.title} className="relative flex gap-5 lg:flex-col lg:items-center lg:text-center">
-          <span className="relative flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-white text-brand shadow-sm ring-1 ring-line">
+          <span className="relative flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-surface text-brand shadow-sm ring-1 ring-line">
             <step.icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
             <span className="btn-brand absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold">
               {i + 1}
@@ -69,7 +69,7 @@ export function YesNo({ yes, children }: { yes: boolean; children: React.ReactNo
   return (
     <span className="flex items-start gap-2.5">
       {yes ? (
-        <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+        <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
           <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-label="Yes" />
         </span>
       ) : (

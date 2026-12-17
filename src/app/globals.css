@@ -5,48 +5,46 @@
   Change a color here and it updates everywhere, e.g. `bg-brand`, `text-ink`.
 */
 @theme {
-  --color-ink: #0b1020; /* headlines, dark sections, primary buttons */
-  --color-body: #475569; /* paragraph text */
-  --color-muted: #64748b; /* captions, labels */
-  --color-line: #e6e8f0; /* borders, dividers */
-  --color-mist: #f5f7fb; /* light section background */
-  --color-brand: #4f46e5; /* links, highlights, focus rings */
-  --color-brand-dark: #4338ca;
-  --color-brand-soft: #eef0ff;
-  --color-violet: #7a2ff5; /* logo gradient start */
-  --color-blue: #0d6efd; /* logo gradient end */
+  /* Cascadia theme: one dark look (near-black) with a single electric teal accent.
+     The names are kept from the old light theme, so `text-ink` is now the light headline colour. */
+  --color-ink: #ededef; /* headlines and main text */
+  --color-body: #b4b4bd; /* paragraph text, 9:1 on the page */
+  --color-muted: #a1a1aa; /* captions, labels, 7.5:1 on the page */
+  --color-line: rgb(255 255 255 / 0.09); /* borders, dividers */
+  --color-mist: #15161a; /* every other section, a shade lighter than the page */
+  --color-surface: #0f1012; /* cards */
+  --color-night: #09090b; /* the page, footer and dark text on teal buttons */
+  --color-brand: #2ee6b8; /* electric teal: links, highlights, focus rings. 13:1 on the page */
+  --color-brand-dark: #6ff0cf; /* lighter teal for hover and small text */
+  --color-brand-soft: rgb(46 230 184 / 0.1);
+  --color-violet: #2ee6b8; /* gradient start (name kept from the old purple) */
+  --color-blue: #8ff5dc; /* gradient end */
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-night);
   color: var(--color-ink);
 }
 
-/*
-  Audience colors. Wrap anything for startups in .theme-startup (blue) and anything for
-  engineers in .theme-engineer (purple). Inside, every brand color (links, icons, labels,
-  gradient text and gradient buttons) switches to that audience's color.
-*/
-.theme-startup {
-  --color-brand: #2563eb;
-  --color-brand-dark: #1d4ed8;
-  --color-brand-soft: #eaf1ff;
-  --color-violet: #4f46e5; /* gradient start: indigo */
-  --color-blue: #0d6efd; /* gradient end: blue */
-}
+/* Audience colours: the Cascadia theme uses one teal for everyone. */
+.theme-startup,
 .theme-engineer {
-  --color-brand: #7a2ff5;
-  --color-brand-dark: #6321d1;
-  --color-brand-soft: #f3edff;
-  --color-violet: #6d28d9; /* gradient start: deep purple */
-  --color-blue: #a855f7; /* gradient end: light purple */
+  --color-brand: #2ee6b8;
+  --color-brand-dark: #6ff0cf;
+  --color-brand-soft: rgb(46 230 184 / 0.1);
+  --color-violet: #2ee6b8;
+  --color-blue: #8ff5dc;
+}
+
+::selection {
+  background: rgb(46 230 184 / 0.3);
 }
 
 /* Gradient text that matches the logo mark */
@@ -65,23 +63,22 @@ body {
 
 /* Lighter version of the gradient for text on dark photos (e.g. the New York hero) */
 .text-gradient-light {
-  background-image: linear-gradient(90deg, #b48cff, #6aa8ff);
+  background-image: linear-gradient(90deg, #2ee6b8, #8ff5dc);
 }
 
-/* "Book a call" buttons: same purple-to-blue gradient as the logo */
-/* On hover the gradient slides to the reverse (blue to purple) */
+/* "Book a call" buttons: teal with dark text. On hover the gradient slides to its lighter end */
 .btn-brand {
   background-image: linear-gradient(90deg, var(--color-violet), var(--color-blue), var(--color-violet));
   background-size: 200% 100%;
   background-position: 0% 0;
-  color: #ffffff;
+  color: #04130f;
   transition:
     background-position 400ms ease,
     box-shadow 150ms;
 }
 .btn-brand:hover {
   background-position: 100% 0;
-  box-shadow: 0 8px 24px -8px rgba(77, 80, 249, 0.6);
+  box-shadow: 0 8px 28px -8px rgba(46, 230, 184, 0.55);
 }
 @media (prefers-reduced-motion: reduce) {
   .btn-brand {
@@ -135,10 +132,10 @@ button:hover .arrow,
 /* Buttons with an arrow lift like every other button (the arrow inside still nudges right) */
 .lift:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -10px rgba(11, 16, 32, 0.45);
+  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.8);
 }
 .btn-brand.lift:hover {
-  box-shadow: 0 12px 28px -10px rgba(77, 80, 249, 0.65);
+  box-shadow: 0 12px 32px -10px rgba(46, 230, 184, 0.6);
 }
 .lift:active {
   transform: translateY(0);
@@ -212,8 +209,8 @@ button:hover .arrow,
 
 /* Visible marker for content we still need to fill in. Search the code for "PLACEHOLDER". */
 .placeholder {
-  background: #fff7e6;
-  color: #92400e;
+  background: rgba(245, 158, 11, 0.1);
+  color: #fcd34d;
   border: 1px dashed #f59e0b;
   border-radius: 6px;
   padding: 0 6px;
@@ -393,42 +390,31 @@ body[data-menu="open"] .mobile-book-bar {
   }
 }
 
-/* Cards on white sections are light grey so they stand out; on grey sections they stay white.
+/* Cards are a shade lighter than the page; on the lighter "mist" bands they flip to the page colour.
    `tone-white` is added by <Section> (and the Recent placements strip). Covers the site's card styles:
    rounded-2xl/3xl boxes with a white fill, a border or a ring. Tinted cards (brand, amber, dark) are left alone. */
 .tone-white
-  :is(.rounded-2xl, .rounded-3xl):is(.bg-white, .border, .ring-1):not(
+  :is(.rounded-2xl, .rounded-3xl):is(.bg-surface, .border, .ring-1):not(
     [class*="bg-brand-soft"],
-    [class*="bg-amber"],
-    .bg-ink
+    [class*="bg-amber"]
   ) {
-  background-color: var(--color-mist);
+  background-color: var(--color-surface);
 }
 
-/* Liquid glass cards: the same white or grey cards, now see-through with a frosted blur, a bright top edge
-   and a soft sheen from the top left. White and grey sections get a very faint purple and blue wash
-   behind them so the glass has some colour to pick up. */
-:is(.tone-white, .bg-mist) {
-  background-image:
-    radial-gradient(40rem 24rem at 10% 0%, rgba(122, 47, 245, 0.05), transparent 70%),
-    radial-gradient(40rem 24rem at 90% 100%, rgba(13, 110, 253, 0.05), transparent 70%);
-}
+/* Cards (Cascadia's panels): a soft top sheen over the card colour and a faint white edge.
+   On hover the edge turns teal with a soft teal glow (see .lift below). */
 :is(.tone-white, .bg-mist)
-  :is(.rounded-2xl, .rounded-3xl):is(.bg-white, .border, .ring-1):not(
+  :is(.rounded-2xl, .rounded-3xl):is(.bg-surface, .border, .ring-1):not(
     [class*="bg-brand-soft"],
-    [class*="bg-amber"],
-    .bg-ink
+    [class*="bg-amber"]
   ) {
-  background-color: rgba(255, 255, 255, 0.55);
-  background-image: linear-gradient(140deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35) 45%, rgba(245, 243, 255, 0.45));
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  backdrop-filter: blur(16px) saturate(170%);
-  border-color: rgba(255, 255, 255, 0.8);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.04),
-    0 0 0 1px rgba(15, 23, 42, 0.06),
-    0 12px 32px -16px rgba(30, 27, 75, 0.25);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 42%);
+}
+@media (hover: hover) {
+  .lift:is(.rounded-2xl, .rounded-3xl):hover {
+    border-color: rgb(46 230 184 / 0.35);
+    box-shadow: 0 16px 48px -20px rgb(46 230 184 / 0.28);
+  }
 }
 
 /* Apple TV remote-style buttons (TvButtons.tsx sets --tx/--ty from -1 to 1 and --sx/--sy for the shine).
@@ -842,4 +828,86 @@ body[data-menu="open"] .mobile-book-bar {
 }
 @media (prefers-reduced-motion: reduce) {
   .bridge-swap { animation: none; }
+}
+
+.bg-mist :is(.rounded-2xl, .rounded-3xl):is(.bg-surface, .border, .ring-1):not([class*="bg-brand-soft"], [class*="bg-amber"]) {
+  background-color: var(--color-night);
+}
+
+/*
+ * Cascadia theme: the hero's line grid and teal glow, the terminal box and the reading progress bar.
+ */
+.line-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 30%, transparent 100%);
+}
+.teal-glow {
+  background: radial-gradient(ellipse 65% 60% at 50% 0%, rgb(46 230 184 / 0.2), transparent 70%);
+}
+
+/* Hero terminal (HeroTerminal.tsx): the text scales with the box so the longest line always fits, up to 14px */
+.terminal-box {
+  container-type: inline-size;
+}
+.terminal-text {
+  font-size: min(0.875rem, calc((100cqw - 2rem) / 28.5));
+  line-height: 1.85;
+}
+@media (min-width: 40rem) {
+  .terminal-text {
+    font-size: min(0.875rem, calc((100cqw - 2.5rem) / 28.5));
+  }
+}
+@keyframes terminal-typing {
+  from { width: 0; }
+  to { width: 16ch; }
+}
+@keyframes terminal-show {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes terminal-blink {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The command types itself, then the answer appears and the cursor blinks */
+  .typing {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: nowrap;
+    animation: terminal-typing 0.9s steps(16) 0.9s both;
+  }
+  .terminal-output {
+    animation: terminal-show 0.01s linear 1.9s both;
+  }
+  .cursor {
+    animation: terminal-blink 1.1s steps(1) infinite;
+  }
+}
+
+/* Reading progress along the bottom edge of the top bar (Header.tsx). No JavaScript. */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@keyframes scroll-progress {
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
 }

@@ -14,7 +14,7 @@ export function CompanyLogo({ name, logo, size = "md" }: { name: string; logo?: 
   }[size];
   if (logo) {
     return (
-      <span className={`flex flex-none items-center justify-center overflow-hidden border border-line bg-white ${box}`}>
+      <span className={`flex flex-none items-center justify-center overflow-hidden border border-line bg-surface ${box}`}>
         <Image src={logo} alt={`${name} logo`} width={128} height={128} className="h-full w-full object-contain p-2" />
       </span>
     );
@@ -23,7 +23,7 @@ export function CompanyLogo({ name, logo, size = "md" }: { name: string; logo?: 
   const initial = name.replace(/^company\s+/i, "").charAt(0).toUpperCase() || "?";
   return (
     <span
-      className={`flex flex-none items-center justify-center border border-dashed border-brand/30 bg-gradient-to-br from-brand-soft to-white font-semibold text-brand ${box}`}
+      className={`flex flex-none items-center justify-center border border-dashed border-brand/30 bg-gradient-to-br from-brand-soft to-surface font-semibold text-brand ${box}`}
       title="Placeholder logo"
       aria-hidden="true"
     >

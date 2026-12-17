@@ -42,7 +42,7 @@ export function ScrollDots({ targetId, count, className = "" }: { targetId: stri
   }
 
   const arrow =
-    "lift flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand shadow-sm ring-1 ring-line hover:ring-brand/40 disabled:pointer-events-none disabled:opacity-40";
+    "lift flex h-11 w-11 items-center justify-center rounded-full bg-surface text-brand shadow-sm ring-1 ring-line hover:ring-brand/40 disabled:pointer-events-none disabled:opacity-40";
 
   return (
     <div className={`mt-6 flex items-center justify-center gap-4 ${className}`}>

@@ -14,7 +14,7 @@ export function StatsSection() {
       <Container className="relative">
         <p className="text-center text-sm font-medium text-brand">By the numbers</p>
         {preview && filled.length < stats.length && (
-          <p className="mx-auto mt-2 w-fit rounded-full bg-amber-50 px-3 py-1 text-center text-xs font-medium text-amber-900 ring-1 ring-amber-200">
+          <p className="mx-auto mt-2 w-fit rounded-full bg-amber-400/10 px-3 py-1 text-center text-xs font-medium text-amber-200 ring-1 ring-amber-400/30">
             Placeholder: these are example numbers, not real results yet
           </p>
         )}
@@ -25,7 +25,7 @@ export function StatsSection() {
               <dd>
                 <CountUp value={s.value || s.example} className="text-gradient text-4xl font-semibold tracking-tight sm:text-5xl" />
                 {!s.value && (
-                  <span className="mx-auto mt-1 block w-fit rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 ring-1 ring-amber-200">
+                  <span className="mx-auto mt-1 block w-fit rounded-full bg-amber-400/10 px-2 py-0.5 text-[11px] font-medium text-amber-200 ring-1 ring-amber-400/30">
                     Example
                   </span>
                 )}

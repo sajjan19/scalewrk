@@ -70,7 +70,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
             key={i}
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${items.length}`}
-            className="flex w-[85%] flex-none snap-start flex-col rounded-2xl bg-white p-6 ring-1 ring-line sm:p-8 md:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
+            className="flex w-[85%] flex-none snap-start flex-col rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-8 md:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
           >
             <div className="flex items-center justify-between">
               <Quote className="h-7 w-7 text-brand" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
                 </p>
               </div>
               {t.example && (
-                <span className="ml-auto self-start rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+                <span className="ml-auto self-start rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[11px] font-medium text-amber-300">
                   Example
                 </span>
               )}
@@ -110,7 +110,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
           onClick={() => move(-1)}
           disabled={!canPrev}
           aria-label="Previous testimonial"
-          className="lift flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand shadow-sm ring-1 ring-line hover:ring-brand/40 disabled:pointer-events-none disabled:opacity-40"
+          className="lift flex h-11 w-11 items-center justify-center rounded-full bg-surface text-brand shadow-sm ring-1 ring-line hover:ring-brand/40 disabled:pointer-events-none disabled:opacity-40"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -131,7 +131,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
           onClick={() => move(1)}
           disabled={!canNext}
           aria-label="Next testimonial"
-          className="lift flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand shadow-sm ring-1 ring-line hover:ring-brand/40 disabled:pointer-events-none disabled:opacity-40"
+          className="lift flex h-11 w-11 items-center justify-center rounded-full bg-surface text-brand shadow-sm ring-1 ring-line hover:ring-brand/40 disabled:pointer-events-none disabled:opacity-40"
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>

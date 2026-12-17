@@ -24,7 +24,7 @@ export function RoleTiles() {
               </span>
             </>
           );
-          const box = "flex h-full items-center gap-4 rounded-2xl border border-line bg-white p-4 sm:p-5";
+          const box = "flex h-full items-center gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-5";
           return (
             <li key={role.slug}>
               {showRolesPage ? (

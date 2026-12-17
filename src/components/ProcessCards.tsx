@@ -28,7 +28,7 @@ export function ProcessCards({ steps, cols = 3, ongoingLast = false }: { steps: 
           <li
             key={step.title}
             className={`relative w-[82%] shrink-0 snap-start rounded-2xl border p-5 transition sm:w-[60%] sm:p-6 md:w-auto hover:shadow-[0_10px_30px_-15px_rgba(79,70,229,0.35)] ${
-              ongoing ? "border-brand/20 bg-brand-soft/60" : "border-line bg-white hover:border-brand/30"
+              ongoing ? "border-brand/20 bg-brand-soft/60" : "border-line bg-surface hover:border-brand/30"
             }`}
           >
             {/* Soft icon badge (with the step number) and the title beside it */}
@@ -41,7 +41,7 @@ export function ProcessCards({ steps, cols = 3, ongoingLast = false }: { steps: 
               </span>
               <p className="text-xl leading-tight font-semibold tracking-tight">{step.title}</p>
               {ongoing && (
-                <span className="ml-auto rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-brand-dark ring-1 ring-brand/20">
+                <span className="ml-auto rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-brand-dark ring-1 ring-brand/20">
                   Ongoing
                 </span>
               )}

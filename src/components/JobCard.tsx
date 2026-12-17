@@ -8,14 +8,14 @@ export function JobCard({ job }: { job: Job }) {
   return (
     <Link
       href={`/jobs/${job.slug}`}
-      className="lift group flex items-stretch gap-4 rounded-2xl border border-line bg-white p-5 hover:border-brand/30 hover:shadow-[0_10px_30px_-15px_rgba(79,70,229,0.35)] sm:gap-5 sm:p-6"
+      className="lift group flex items-stretch gap-4 rounded-2xl border border-line bg-surface p-5 hover:border-brand/30 hover:shadow-[0_10px_30px_-15px_rgba(79,70,229,0.35)] sm:gap-5 sm:p-6"
     >
       <CompanyLogo name={job.companyName} logo={job.companyLogo} size="fill" />
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-2">
           <span className="text-lg font-semibold group-hover:text-brand">{job.title}</span>
           {job.example && (
-            <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+            <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[11px] font-medium text-amber-300">
               Example listing
             </span>
           )}

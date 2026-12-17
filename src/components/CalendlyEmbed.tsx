@@ -32,9 +32,9 @@ export function CalendlyEmbed({ height = 700 }: { height?: number }) {
 
   if (!isSet(url)) {
     return (
-      <div className="flex min-h-80 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 p-8 text-center">
-        <p className="font-medium text-amber-900">PLACEHOLDER: Calendly scheduler</p>
-        <p className="mt-2 max-w-sm text-sm text-amber-800">
+      <div className="flex min-h-80 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-amber-400 bg-amber-400/10 p-8 text-center">
+        <p className="font-medium text-amber-200">PLACEHOLDER: Calendly scheduler</p>
+        <p className="mt-2 max-w-sm text-sm text-amber-300">
           Add your Calendly link in <code>src/content/site.ts</code> and the booking calendar will appear here.
         </p>
         <a href={`mailto:${site.email}?subject=Intro%20call`} className="rise mt-5 inline-block font-medium text-brand underline">
@@ -46,7 +46,7 @@ export function CalendlyEmbed({ height = 700 }: { height?: number }) {
 
   return (
     <>
-      <div ref={ref} className="overflow-hidden rounded-2xl border border-line bg-white" style={{ minWidth: 300, height }} />
+      <div ref={ref} className="overflow-hidden rounded-2xl border border-line bg-surface" style={{ minWidth: 300, height }} />
       <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" onLoad={init} />
       <noscript>
         <a href={url}>Open the booking calendar</a>

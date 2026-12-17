@@ -121,7 +121,7 @@ export default function StartupsPage() {
         {/* Phones: one card per option */}
         <div className="mt-10 space-y-4 md:hidden">
           {columns.map((col, c) => (
-            <div key={col} className={`rounded-2xl bg-white p-6 ${c === 2 ? "ring-2 ring-brand" : "ring-1 ring-line"}`}>
+            <div key={col} className={`rounded-2xl bg-surface p-6 ${c === 2 ? "ring-2 ring-brand" : "ring-1 ring-line"}`}>
               <p className="text-lg font-semibold">{col}</p>
               <ul className="mt-4 space-y-3 text-body">
                 {comparison.map((row) => (
@@ -135,7 +135,7 @@ export default function StartupsPage() {
         </div>
 
         {/* Tablet and up: grid */}
-        <div className="mt-12 hidden overflow-hidden rounded-2xl bg-white ring-1 ring-line md:block">
+        <div className="mt-12 hidden overflow-hidden rounded-2xl bg-surface ring-1 ring-line md:block">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-line">
@@ -168,7 +168,7 @@ export default function StartupsPage() {
       {/* FAQ */}
       <Section tone="mist">
         <SectionHeading eyebrow="FAQ" title="Questions founders ask us" />
-        <div className="mt-10 divide-y divide-line rounded-2xl bg-white ring-1 ring-line">
+        <div className="mt-10 divide-y divide-line rounded-2xl bg-surface ring-1 ring-line">
           {faqs.map((f) => (
             <details key={f.q} className="group p-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">

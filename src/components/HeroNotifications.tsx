@@ -49,7 +49,7 @@ export function HeroNotifications({ className = "" }: { className?: string }) {
               className={`hero-note glass-dark absolute inset-x-0 flex items-center gap-3 rounded-2xl p-3 text-white sm:p-3.5 ${slot === 0 ? "is-new" : ""} ${slot >= SHOWN ? "is-leaving" : ""}`}
               style={{ "--slot": slot } as React.CSSProperties}
             >
-              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-white shadow-sm">
+              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-surface shadow-sm">
                 <LogoMark className="h-5 w-auto" />
               </span>
               <span className="min-w-0 flex-1">

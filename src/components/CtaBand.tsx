@@ -15,7 +15,7 @@ export function CtaBand({
   return (
     <section className="py-16 sm:py-20">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-12 text-white sm:px-12 sm:py-16">
           <div
             aria-hidden="true"
             className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gradient-to-br from-violet to-blue opacity-40 blur-3xl"

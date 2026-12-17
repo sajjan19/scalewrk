@@ -3,7 +3,6 @@
 */
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { StarField } from "./StarField";
 
 type ButtonProps = {
   href: string;
@@ -13,9 +12,9 @@ type ButtonProps = {
 };
 
 const buttonStyles = {
-  primary: "bg-ink text-white hover:bg-ink/85",
-  secondary: "border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white", // see-through with a black outline; fills black with white text on hover
-  light: "bg-white text-ink hover:bg-white/90",
+  primary: "bg-ink text-night hover:bg-ink/85",
+  secondary: "border-2 border-ink/80 bg-transparent text-ink hover:bg-ink hover:text-night", // see-through with a light outline; fills light with dark text on hover
+  light: "bg-brand text-night hover:bg-brand/85",
   brand: "btn-brand", // logo gradient, used for every "Book a call" button
 };
 
@@ -63,22 +62,20 @@ export function Section({
   className = "",
   tone = "white",
   id,
-  stars,
 }: {
   children: ReactNode;
   className?: string;
   tone?: "white" | "mist";
   id?: string;
-  stars?: number; // add a light sprinkle of twinkling stars behind the content (the number picks the pattern)
+  stars?: number; // no longer drawn: the Cascadia theme has no stars (kept so pages that pass it still work)
 }) {
   return (
     <section
       id={id}
-      className={`py-12 sm:py-24 ${tone === "mist" ? "bg-mist" : "tone-white"} ${stars ? "relative overflow-hidden" : ""} ${className}`}
+      className={`py-12 sm:py-24 ${tone === "mist" ? "bg-mist" : "tone-white"} ${className}`}
     >
-      {stars ? <StarField seed={stars} /> : null}
       {/* reveal-group: content fades and slides in as it scrolls into view (see globals.css) */}
-      <Container className={`reveal-group ${stars ? "relative" : ""}`}>{children}</Container>
+      <Container className="reveal-group">{children}</Container>
     </section>
   );
 }

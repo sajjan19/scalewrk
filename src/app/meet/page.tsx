@@ -51,7 +51,7 @@ export default function MeetPage() {
         <div className="mt-3 grid grid-cols-2 gap-3">
           <a
             href="/scalewrk.vcf"
-            className="lift flex min-h-12 items-center justify-center rounded-xl bg-white text-[15px] font-medium ring-1 ring-line hover:ring-brand/30"
+            className="lift flex min-h-12 items-center justify-center rounded-xl bg-surface text-[15px] font-medium ring-1 ring-line hover:ring-brand/30"
           >
             Save our contact
           </a>
@@ -59,7 +59,7 @@ export default function MeetPage() {
             href={site.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="lift flex min-h-12 items-center justify-center rounded-xl bg-white text-[15px] font-medium ring-1 ring-line hover:ring-brand/30"
+            className="lift flex min-h-12 items-center justify-center rounded-xl bg-surface text-[15px] font-medium ring-1 ring-line hover:ring-brand/30"
           >
             LinkedIn
           </a>
@@ -70,7 +70,7 @@ export default function MeetPage() {
         </div>
 
         <div className="mt-10 text-[15px]">
-          <Link href="/share-profile" className="lift block rounded-xl bg-mist p-4 hover:bg-white hover:ring-1 hover:ring-brand/30">
+          <Link href="/share-profile" className="lift block rounded-xl bg-mist p-4 hover:bg-surface hover:ring-1 hover:ring-brand/30">
             <span className="font-medium">Engineer?</span>
             <span className="flex items-center gap-1.5 text-body">Share your profile <Arrow /></span>
           </Link>

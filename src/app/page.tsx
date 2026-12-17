@@ -13,13 +13,7 @@ import {
 import { FounderExperienceStrip } from "@/components/Credibility";
 import { StatsSection } from "@/components/StatsSection";
 import { CtaBand } from "@/components/CtaBand";
-import { HeroVisual } from "@/components/HeroVisual";
-import { StarField } from "@/components/StarField";
-import { StarGuard } from "@/components/StarGuard";
-import { ScrollDepth } from "@/components/ScrollDepth";
-import { ShootingStars } from "@/components/ShootingStars";
-import { Comet } from "@/components/Comet";
-import { StarFlares } from "@/components/StarFlares";
+import { HeroTerminal } from "@/components/HeroTerminal";
 import { RoleTiles, SeeAllRolesLink } from "@/components/RoleTiles";
 import { quickRoles, showQuickRoles, showRolePreview } from "@/content/roles";
 import { JobCard } from "@/components/JobCard";
@@ -95,41 +89,22 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      {/* Background: dark night sky (deep navy to indigo). .hero-night in globals.css brightens the stars
-          and swaps the white glow behind the S for a soft indigo one */}
-      <section
-        className="hero-night relative overflow-hidden border-b border-white/10"
-        style={{ background: "linear-gradient(160deg, #0b1020 0%, #141a3a 55%, #1e1b4b 100%)" }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-gradient-to-br from-violet/20 to-blue/20 blur-3xl"
-        />
-        {/* Twinkling stars across the hero, plus extra ones over the headline side (left half on desktop).
-            StarGuard hides any that land behind the subheading (marked data-no-stars) */}
-        <StarField seed={3} count={60} />
-        <StarField seed={5} count={45} className="lg:right-1/2" />
-        <StarGuard />
-        {/* Stars move at different speeds as you scroll (near ones faster, far ones slower) */}
-        <ScrollDepth />
-        {/* Now and then a shooting star crosses the hero */}
-        <ShootingStars />
-        {/* A rare comet with a long tail drifts across on a gentle curve */}
-        <Comet />
-        {/* Now and then a star flares into a sparkle */}
-        <StarFlares />
+      {/* Background: Cascadia's look, a faint line grid that fades out downwards with a soft teal glow on top */}
+      <section className="relative overflow-hidden border-b border-line">
+        <div aria-hidden="true" className="line-grid absolute inset-0" />
+        <div aria-hidden="true" className="teal-glow absolute inset-0" />
         <Container className="relative grid items-center gap-8 pt-6 pb-5 sm:gap-12 sm:pt-20 sm:pb-24 lg:grid-cols-[1.15fr_1fr]">
           {/* Phones: this column fills the visible screen (below the header), so the two buttons sit right
               above the browser's bottom bar on first load. svh = the screen height with the browser bars showing */}
           <div className="flex min-h-[calc(100svh-4rem-2.75rem)] flex-col sm:block sm:min-h-0">
-            <p style={{ "--d": "0ms" } as React.CSSProperties} className="glass-dark hero-pop inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm text-slate-100">
+            <p style={{ "--d": "0ms" } as React.CSSProperties} className="hero-pop inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3 py-1 text-sm text-ink">
               <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet to-blue" aria-hidden="true" />
               <span className="sm:hidden">Seed to Series C+ · US and Canada</span>
               <span className="hidden sm:inline">Seed to Series C+ startups across the US and Canada</span>
             </p>
             {/* Hero text pops up one piece at a time on page load (.hero-pop in globals.css; --d = delay) */}
             {/* One sentence per line, never wrapping (the size shrinks on small phones so it fits) */}
-            <h1 className="mt-5 text-white text-[clamp(1.75rem,9vw,2.75rem)] leading-[1.08] font-semibold tracking-tight sm:mt-6 sm:text-6xl">
+            <h1 className="mt-5 text-ink text-[clamp(1.75rem,9vw,2.75rem)] leading-[1.08] font-semibold tracking-tight sm:mt-6 sm:text-6xl">
               <span style={{ "--d": "120ms" } as React.CSSProperties} className="hero-pop block whitespace-nowrap">
                 Built to <span className="text-gradient">Scale</span>.
               </span>
@@ -137,14 +112,13 @@ export default function Home() {
                 Powered by <span className="text-gradient">Talent</span>.
               </span>
             </h1>
-            <p data-no-stars style={{ "--d": "380ms" } as React.CSSProperties} className="hero-pop mt-3 max-w-xl text-lg leading-relaxed text-slate-300 text-pretty sm:text-xl">
+            <p style={{ "--d": "380ms" } as React.CSSProperties} className="hero-pop mt-3 max-w-xl text-lg leading-relaxed text-body text-pretty sm:text-xl">
               AI-powered sourcing. Human expertise.
             </p>
-            {/* Phones: the illustration sits between the subheading and the buttons, using the space left over
-                (up to 290px; smaller on short phones so the buttons still fit on screen) */}
-            <div className="flex flex-1 items-center justify-center py-2 sm:hidden">
-              <div style={{ "--d": "450ms", "--s": "0.85" } as React.CSSProperties} className="hero-pop w-full">
-                <HeroVisual phone className="!max-w-[min(290px,calc(100svh-25rem))]" />
+            {/* Phones: the terminal sits between the subheading and the buttons */}
+            <div className="flex flex-1 items-center justify-center py-4 sm:hidden">
+              <div style={{ "--d": "450ms", "--s": "0.96" } as React.CSSProperties} className="hero-pop w-full">
+                <HeroTerminal />
               </div>
             </div>
             {/* One button per audience: startups book a call, candidates go to For Candidates.
@@ -153,17 +127,16 @@ export default function Home() {
               <Button href={bookingHref} variant="brand" className="flex-1 sm:flex-none">
                 <CalendarIcon /> Book a call
               </Button>
-              <Button href="/engineers" variant="secondary" className="glass-dark flex-1 !border-transparent !text-white sm:flex-none">
+              <Button href="/engineers" variant="secondary" className="flex-1 sm:flex-none">
                 <span className="sm:hidden">Find a role</span>
                 <span className="hidden sm:inline">Find your next role</span> <Arrow />
               </Button>
             </div>
           </div>
 
-          {/* Tablets and desktop: the hero picture sits beside the text (HeroVisual.tsx picks which one).
-              It pops up too, a little after the headline */}
-          <div style={{ "--d": "300ms", "--s": "0.85" } as React.CSSProperties} className="hero-pop hidden sm:block">
-            <HeroVisual />
+          {/* Tablets and desktop: the terminal sits beside the text. It pops up too, a little after the headline */}
+          <div style={{ "--d": "300ms", "--s": "0.96" } as React.CSSProperties} className="hero-pop hidden sm:block">
+            <HeroTerminal />
           </div>
         </Container>
       </section>
@@ -183,7 +156,7 @@ export default function Home() {
             <Link
               key={item.title}
               href={item.href}
-              className={`lift group flex flex-col rounded-2xl border border-line bg-white p-4 hover:border-brand/30 sm:p-8 ${item.theme}`}
+              className={`lift group flex flex-col rounded-2xl border border-line bg-surface p-4 hover:border-brand/30 sm:p-8 ${item.theme}`}
             >
               <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
                 <IconBadge icon={item.icon} size="lg" />
@@ -206,7 +179,7 @@ export default function Home() {
           <p className="shrink-0 text-sm font-medium text-muted">Roles we often hire:</p>
           <ul className="flex flex-wrap gap-2">
             {quickRoles.map((r) => (
-              <li key={r} className="rounded-full bg-white px-3 py-1 text-sm font-medium text-body ring-1 ring-line">
+              <li key={r} className="rounded-full bg-surface px-3 py-1 text-sm font-medium text-body ring-1 ring-line">
                 {r}
               </li>
             ))}
@@ -243,7 +216,7 @@ export default function Home() {
         {/* Phones and tablets: swipeable row. Desktop: 3 across */}
         <div id="why-cards" className="reveal-row no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-12 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
           {reasons.map((r) => (
-            <div key={r.title} className="flex w-[82%] shrink-0 snap-start flex-col rounded-2xl bg-white p-5 ring-1 ring-line sm:w-[60%] sm:p-8 lg:w-auto">
+            <div key={r.title} className="flex w-[82%] shrink-0 snap-start flex-col rounded-2xl bg-surface p-5 ring-1 ring-line sm:w-[60%] sm:p-8 lg:w-auto">
               <div className="flex items-center gap-4">
                 <IconBadge icon={r.icon} size="lg" />
                 <p className="text-xl leading-tight font-semibold tracking-tight">{r.title}</p>

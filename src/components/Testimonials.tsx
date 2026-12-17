@@ -11,7 +11,7 @@ export function Testimonials({ tone = "white", stars }: { tone?: "white" | "mist
     <Section tone={tone} stars={stars}>
       <SectionHeading eyebrow="Testimonials" title="What founders and candidates say" />
       {hasExamples && (
-        <p className="mt-4 w-fit rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-900 ring-1 ring-amber-200">
+        <p className="mt-4 w-fit rounded-full bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-200 ring-1 ring-amber-400/30">
           Example testimonials: real ones coming soon
         </p>
       )}
