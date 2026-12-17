@@ -17,7 +17,7 @@ const rows: [string, string[]][] = [
   ["stages", ["seed → Series C+"]],
   ["clients", ["venture-backed startups"]],
   ["covers", ["US", "Canada"]],
-  ["based", ["Vancouver, Canada"]],
+  ["based", ["Seattle, USA", "Vancouver, Canada"]],
 ];
 
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(" ");
@@ -144,7 +144,7 @@ export function HeroTerminal({ className = "" }: { className?: string }) {
                   <Fragment key={value}>
                     {index > 0 ? (
                       <span aria-hidden="true" className="text-muted">
-                        {key === "covers" ? " · " : ", "}
+                        {key === "covers" || key === "based" ? " · " : ", "}
                       </span>
                     ) : null}
                     {value}
