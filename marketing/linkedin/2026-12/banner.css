@@ -1,0 +1,35 @@
+/* LinkedIn banners, December 2026 look: navy, faint line grid, green glow, Schibsted Grotesk and the site's terminal */
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; src: url(schibsted-latin.woff2) format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 400; src: url(plexmono-400.woff2) format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 500; src: url(plexmono-500.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; background: #0b1433; }
+body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+.banner { position: relative; width: var(--w); height: var(--h); overflow: hidden; background: #0b1433; }
+.grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  mask-image: radial-gradient(ellipse 80% 120% at 70% 0%, #000 25%, transparent 95%);
+}
+.glow { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 80% at 78% 0%, rgb(0 166 147 / 0.2), transparent 70%); }
+.logo { display: inline-flex; align-items: center; gap: 0.45em; letter-spacing: -0.01em; }
+.logo svg { height: 1.15em; width: auto; }
+.logo b { font-weight: 700; } .logo span { font-weight: 300; }
+h1 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; }
+.sub { color: #c7cde0; line-height: 1.4; }
+.code { font-family: "Plex Mono", monospace; color: #00a693; }
+/* Terminal, like the one on the Home page */
+.term {
+  position: absolute; border-radius: 12px; background: #0b0c0e;
+  border: 1px solid rgb(106 134 245 / 0.28); box-shadow: 0 20px 60px -20px rgb(0 0 0 / 0.7);
+  font-family: "Plex Mono", monospace; overflow: hidden;
+}
+.term .bar { display: flex; align-items: center; gap: 0.45em; padding: 0.7em 0.9em; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+.term .bar i { width: 0.75em; height: 0.75em; border-radius: 50%; display: block; }
+.term .bar em { flex: 1; text-align: center; font-style: normal; color: rgb(255 255 255 / 0.4); font-size: 0.85em; margin-right: 3em; }
+.term .body { padding: 0.9em 1.1em 1em; line-height: 1.75; color: #e6e8ee; white-space: nowrap; }
+.term .p { color: #00a693; } .term .k { color: #8199f7; display: inline-block; width: 6.2em; } .term .m { color: rgb(255 255 255 / 0.45); }
+.cursor { display: inline-block; width: 0.55em; height: 1.05em; background: #00a693; vertical-align: -0.15em; margin-left: 0.2em; }
