@@ -14,7 +14,7 @@ const footerLinks = [
   ...(hasOpenJobs ? [{ href: "/jobs", label: "Jobs" }] : []), // only while there are jobs
   { href: "/share-profile", label: "Share your profile" },
   { href: "/about", label: "About" },
-  { href: "/about#mission", label: "Mission and vision" },
+  { href: "/about#mission", label: "Mission & Vision" },
   { href: "/contact", label: "Contact" },
   { href: "/testimonial", label: "Leave a testimonial" },
 ];

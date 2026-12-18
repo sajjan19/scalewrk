@@ -86,7 +86,7 @@ export default function AboutPage() {
       {/* Sections alternate white and grey: facts (grey), mission (white), team (grey), how we work (white) */}
       {/* Mission and vision */}
       <Section id="mission" className="scroll-mt-16">
-        <SectionHeading eyebrow="Mission and vision" title="Why Scalewrk exists" />
+        <SectionHeading eyebrow="Mission & Vision" title="Why Scalewrk exists" />
         <div className="mt-10 grid gap-4 sm:mt-12 lg:grid-cols-2">
           {statements.map((s) => (
             <div key={s.label} className="flex flex-col rounded-2xl bg-surface p-5 ring-1 ring-line sm:p-8">

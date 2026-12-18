@@ -58,7 +58,7 @@ export default function RolesPage() {
       <RoleJumpBar />
 
       <Section>
-        {/* Compact cards, grouped into Engineering and Sales and go-to-market: name, one line, key skills
+        {/* Compact cards, grouped into Engineering and Sales & go-to-market: name, one line, key skills
             and two actions (common titles and "what we look for" stay in roles.ts but aren't shown) */}
         <div className="grid gap-4 md:grid-cols-2">
           {roles.map((role, i) => {
@@ -71,7 +71,7 @@ export default function RolesPage() {
               <Fragment key={role.slug}>
                 {newGroup && (
                   <p className={`text-sm font-semibold tracking-wide text-muted uppercase md:col-span-2 ${i === 0 ? "" : "pt-6"}`}>
-                    {role.group === "gtm" ? "Sales and go-to-market" : "Engineering"}
+                    {role.group === "gtm" ? "Sales & go-to-market" : "Engineering"}
                   </p>
                 )}
                 <article id={role.slug} className="flex scroll-mt-36 flex-col rounded-2xl border border-line p-6">
