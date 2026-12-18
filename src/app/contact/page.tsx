@@ -25,14 +25,14 @@ export default function ContactPage() {
             </p>
             <div className="mt-6 space-y-2 text-lg">
               <a href={`mailto:${site.email}`} className="rise flex w-fit items-center gap-3 font-medium text-brand hover:text-brand-dark">
-                <MailIcon />
+                <MailIcon stroke="#1c39bb" />
                 {site.email}
               </a>
               <a
                 href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}
                 className="rise flex w-fit items-center gap-3 font-medium text-brand hover:text-brand-dark"
               >
-                <PhoneIcon />
+                <PhoneIcon stroke="#00a693" />
                 {site.phone}
               </a>
             </div>
