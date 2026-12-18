@@ -1,11 +1,12 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { UserCheck, type LucideIcon } from "lucide-react";
+import { MapPin, UserCheck, type LucideIcon } from "lucide-react";
 import { CtaBand } from "@/components/CtaBand";
 import { RoleTiles, SeeAllRolesLink } from "@/components/RoleTiles";
 import { showRolePreview } from "@/content/roles";
 import { JobCard } from "@/components/JobCard";
 import { Arrow, Button, CalendarIcon, CheckList, Container, Section, SectionHeading } from "@/components/ui";
+import { IconBadge } from "@/components/visuals";
 import { HeroScroll } from "@/components/HeroScroll";
 import { bookingHref } from "@/content/site";
 import { visibleJobs } from "@/content/jobs";
@@ -89,11 +90,14 @@ export function CityPage({ city, jobsLocation, intro, photo, help, engineerTitle
       {/* How we help */}
       <Section>
         <SectionHeading eyebrow="How we help" title={`Hiring for ${city} teams`} />
-        <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-12">
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {help.map((h) => (
-            <div key={h.title} className="border-l-2 border-brand pl-6">
-              <h3 className="text-xl leading-tight font-semibold tracking-tight">{h.title}</h3>
-              <CheckList items={h.body} className="mt-4" />
+            <div key={h.title} className="rounded-2xl border border-line p-6 sm:p-8">
+              <div className="flex items-center gap-4">
+                <IconBadge icon={h.icon} size="lg" />
+                <p className="text-xl leading-tight font-semibold tracking-tight">{h.title}</p>
+              </div>
+              <CheckList items={h.body} className="mt-5" />
             </div>
           ))}
         </div>
@@ -131,10 +135,13 @@ export function CityPage({ city, jobsLocation, intro, photo, help, engineerTitle
 
       {/* For engineers: grey unless the section right before it (roles preview) is grey */}
       <Section tone={cityJobs.length === 0 && showRolePreview ? "white" : "mist"} className="theme-engineer">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
-          <div>
-            <p className="text-2xl font-semibold tracking-tight sm:text-3xl">{engineerTitle}</p>
-            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-body">{engineerBody}</p>
+        <div className="grid items-center gap-8 rounded-3xl bg-surface p-6 ring-1 ring-line sm:p-10 lg:grid-cols-[1fr_auto]">
+          <div className="flex items-start gap-5">
+            <IconBadge icon={MapPin} size="lg" />
+            <div>
+              <p className="text-2xl font-semibold tracking-tight">{engineerTitle}</p>
+              <p className="mt-2 max-w-2xl leading-relaxed text-body">{engineerBody}</p>
+            </div>
           </div>
           <Button href="/share-profile" variant="secondary">
             <UserCheck className="h-4 w-4" aria-hidden="true" /> Share your profile
@@ -145,9 +152,9 @@ export function CityPage({ city, jobsLocation, intro, photo, help, engineerTitle
       {/* FAQ: opposite background of the engineers section */}
       <Section tone={cityJobs.length === 0 && showRolePreview ? "mist" : "white"}>
         <SectionHeading eyebrow="FAQ" title={`Questions ${city} founders ask us`} />
-        <div className="mt-10 divide-y divide-line border-y border-line">
+        <div className="mt-10 divide-y divide-line rounded-2xl ring-1 ring-line">
           {faqs.map((f) => (
-            <details key={f.q} className="group py-6">
+            <details key={f.q} className="group p-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
                 {f.q}
                 <span className="text-2xl leading-none text-muted transition group-open:rotate-45" aria-hidden="true">

@@ -51,7 +51,7 @@ export default function RolesPage() {
       )}
 
       <Section className="!pb-0">
-        <SectionHeading eyebrow="Roles we hire" title="Who we hire" />
+        <SectionHeading eyebrow="Roles we hire" title="Who we hire" intro="Every role we recruit for." />
       </Section>
 
       {/* Jump links (scrollable, highlights the role you're reading) */}
@@ -70,11 +70,11 @@ export default function RolesPage() {
             return (
               <Fragment key={role.slug}>
                 {newGroup && (
-                  <p className={`font-medium text-muted md:col-span-2 ${i === 0 ? "" : "pt-6"}`}>
+                  <p className={`text-sm font-semibold tracking-wide text-muted uppercase md:col-span-2 ${i === 0 ? "" : "pt-6"}`}>
                     {role.group === "gtm" ? "Sales & go-to-market" : "Engineering"}
                   </p>
                 )}
-                <article id={role.slug} className="flex scroll-mt-36 flex-col border-t border-line pt-6">
+                <article id={role.slug} className="flex scroll-mt-36 flex-col rounded-2xl border border-line p-6">
                   <div className="flex items-center gap-3">
                     <IconBadge icon={role.icon} />
                     <h2 className="text-xl font-semibold tracking-tight">{role.name}</h2>
@@ -82,7 +82,7 @@ export default function RolesPage() {
                   <p className="mt-3 leading-relaxed text-body">{role.summary}</p>
                   <ul className="mt-4 flex flex-wrap gap-2" aria-label="Key skills">
                     {role.skills.map((skill) => (
-                      <li key={skill} className="rounded-md bg-mist px-2.5 py-1 text-sm text-body">
+                      <li key={skill} className="rounded-full bg-brand-soft px-3 py-1 text-sm font-medium text-brand-dark">
                         {skill}
                       </li>
                     ))}
@@ -95,7 +95,7 @@ export default function RolesPage() {
                     </Button>
                     <Link
                       href={hasJobs ? `/jobs?role=${role.slug}` : "/share-profile"}
-                      className="theme-engineer text-sm font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
+                      className="theme-engineer inline-flex items-center gap-1.5 nudge text-sm font-medium text-brand hover:text-brand-dark"
                     >
                       {hasJobs ? "See open jobs" : "Share your profile"} <Arrow />
                     </Link>

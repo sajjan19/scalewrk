@@ -87,10 +87,13 @@ export default function AboutPage() {
       {/* Mission and vision */}
       <Section id="mission" className="scroll-mt-16">
         <SectionHeading eyebrow="Mission & Vision" title="Why Scalewrk exists" />
-        <div className="mt-10 grid border-t border-line sm:mt-12 lg:grid-cols-2">
-          {statements.map((s, i) => (
-            <div key={s.label} className={`py-8 sm:py-10 ${i === 0 ? "lg:pr-10" : "border-t border-line lg:border-t-0 lg:border-l lg:pl-10"}`}>
-              <h3 className="text-2xl font-semibold tracking-tight">{s.label}</h3>
+        <div className="mt-10 grid gap-4 sm:mt-12 lg:grid-cols-2">
+          {statements.map((s) => (
+            <div key={s.label} className="flex flex-col rounded-2xl bg-surface p-5 ring-1 ring-line sm:p-8">
+              <div className="flex items-center gap-4">
+                <IconBadge icon={s.icon} size="lg" />
+                <p className="text-xl leading-tight font-semibold tracking-tight">{s.label}</p>
+              </div>
               <p className="mt-4 text-lg leading-relaxed text-body">{s.text}</p>
             </div>
           ))}
@@ -99,9 +102,9 @@ export default function AboutPage() {
 
       <Section tone="mist">
         <SectionHeading eyebrow="Our team" title="Who you'll work with" />
-        <div className="mt-12 grid gap-14 md:grid-cols-2 md:gap-12">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {founders.map((f) => (
-            <article key={f.name} id={founderId(f.name)} className="flex scroll-mt-24 flex-col">
+            <article key={f.name} id={founderId(f.name)} className="flex scroll-mt-24 flex-col rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-8">
               {f.photo ? (
                 <Image
                   src={f.photo}
@@ -110,7 +113,7 @@ export default function AboutPage() {
                   height={1200}
                   quality={90}
                   sizes="(min-width: 1152px) 520px, (min-width: 768px) 45vw, 100vw"
-                  className="aspect-square w-full rounded-lg bg-mist object-cover"
+                  className="aspect-square w-full rounded-xl bg-mist object-cover"
                   style={{ objectPosition: f.photoPosition ?? "50% 35%" }}
                 />
               ) : (
@@ -151,8 +154,10 @@ export default function AboutPage() {
                       ...(f.education ?? []).map((item) => ({ ...item, icon: GraduationCap })),
                     ].map((item) => (
                       <li key={item.name} className="flex items-start gap-3">
-                        <item.icon className="mt-0.5 h-4 w-4 flex-none text-brand" strokeWidth={1.75} aria-hidden="true" />
-                        <span className="min-w-0">
+                        <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-brand-soft text-brand">
+                          <item.icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 pt-0.5">
                           <span className="block text-sm leading-snug font-medium text-ink">{item.name}</span>
                           {item.detail && <span className="mt-0.5 block text-sm leading-snug text-muted">{item.detail}</span>}
                         </span>
@@ -165,9 +170,9 @@ export default function AboutPage() {
               {f.outsideWork.length > 0 && (
                 <div className="mt-6">
                   <p className="text-sm font-medium text-ink">Outside of work</p>
-                  <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+                  <ul className="mt-2 flex flex-wrap gap-2">
                     {f.outsideWork.map((item) => (
-                      <li key={item.label} className="inline-flex items-center gap-1.5 text-sm text-body">
+                      <li key={item.label} className="inline-flex cursor-default items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-sm text-brand-dark ring-1 ring-transparent transition duration-200 hover:-translate-y-0.5 hover:bg-surface hover:shadow-[0_6px_16px_-6px_rgba(79,70,229,0.45)] hover:ring-brand/30 motion-reduce:hover:translate-y-0">
                         <item.icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                         {item.label}
                       </li>
@@ -180,7 +185,7 @@ export default function AboutPage() {
               <div className="mt-auto grid grid-cols-2 gap-3 pt-6">
                 <a
                   href={`mailto:${isSet(f.email) ? f.email : site.email}`}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 font-medium text-ink hover:border-brand/40 hover:text-brand"
+                  className="lift inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 font-medium text-ink hover:border-brand/40 hover:text-brand"
                 >
                   <Mail className="h-5 w-5 text-brand" aria-hidden="true" />
                   Email
@@ -190,7 +195,7 @@ export default function AboutPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${f.name} on LinkedIn (opens in a new tab)`}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 font-medium text-ink hover:border-brand/40 hover:text-brand"
+                  className="lift inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 font-medium text-ink hover:border-brand/40 hover:text-brand"
                 >
                   {/* LinkedIn blue */}
                   <svg viewBox="0 0 24 24" className="h-5 w-5 text-[#0a66c2]" fill="currentColor" aria-hidden="true">
@@ -206,10 +211,13 @@ export default function AboutPage() {
 
       <Section>
         <SectionHeading eyebrow="How we work" title="What founders can count on" />
-        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
           {values.map((v) => (
-            <div key={v.title} className="border-l-2 border-brand pl-6">
-              <h3 className="text-xl leading-tight font-semibold tracking-tight">{v.title}</h3>
+            <div key={v.title} className="rounded-2xl bg-surface p-6 ring-1 ring-line">
+              <div className="flex items-center gap-4">
+                <IconBadge icon={v.icon} size="lg" />
+                <p className="text-xl leading-tight font-semibold tracking-tight">{v.title}</p>
+              </div>
               <CheckList items={v.body} className="mt-4" />
             </div>
           ))}

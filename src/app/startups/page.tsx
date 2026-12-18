@@ -115,13 +115,13 @@ export default function StartupsPage() {
 
       {/* Comparison */}
       <Section tone="mist" id="compare">
-        <SectionHeading eyebrow="How we compare" title="In-house, big agency or Scalewrk?" />
+        <SectionHeading eyebrow="How we compare" title="In-house, big agency or Scalewrk?" intro="Your three hiring options at a glance." />
 
         {/* Phones: one card per option */}
-        <div className="mt-10 space-y-8 md:hidden">
+        <div className="mt-10 space-y-4 md:hidden">
           {columns.map((col, c) => (
-            <div key={col} className={`border-t-2 pt-5 ${c === 2 ? "border-brand" : "border-line"}`}>
-              <p className={`text-lg font-semibold ${c === 2 ? "text-brand" : ""}`}>{col}</p>
+            <div key={col} className={`rounded-2xl bg-surface p-6 ${c === 2 ? "ring-2 ring-brand" : "ring-1 ring-line"}`}>
+              <p className="text-lg font-semibold">{col}</p>
               <ul className="mt-4 space-y-3 text-body">
                 {comparison.map((row) => (
                   <li key={row.label}>
@@ -134,13 +134,13 @@ export default function StartupsPage() {
         </div>
 
         {/* Tablet and up: grid */}
-        <div className="mt-12 hidden border-y border-line md:block">
+        <div className="mt-12 hidden overflow-hidden rounded-2xl bg-surface ring-1 ring-line md:block">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-line">
                 <th className="w-1/4 p-5" />
                 {columns.map((col, c) => (
-                  <th key={col} scope="col" className={`border-l border-line p-5 font-semibold ${c === 2 ? "text-brand" : ""}`}>
+                  <th key={col} scope="col" className={`border-l border-line p-5 font-semibold ${c === 2 ? "btn-brand" : ""}`}>
                     {col}
                   </th>
                 ))}
@@ -153,7 +153,7 @@ export default function StartupsPage() {
                     {row.label}
                   </th>
                   {row.values.map(([yes, text], c) => (
-                    <td key={c} className={`border-l border-line p-5 text-[15px] ${c === 2 ? "bg-brand-soft font-medium text-ink" : "text-body"}`}>
+                    <td key={c} className={`border-l border-line p-5 text-[15px] ${c === 2 ? "bg-brand-soft/60 font-medium text-ink" : "text-body"}`}>
                       <YesNo yes={yes}>{text}</YesNo>
                     </td>
                   ))}
@@ -167,9 +167,9 @@ export default function StartupsPage() {
       {/* FAQ */}
       <Section tone="mist">
         <SectionHeading eyebrow="FAQ" title="Questions founders ask us" />
-        <div className="mt-10 divide-y divide-line border-y border-line">
+        <div className="mt-10 divide-y divide-line rounded-2xl bg-surface ring-1 ring-line">
           {faqs.map((f) => (
-            <details key={f.q} className="group py-6">
+            <details key={f.q} className="group p-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
                 {f.q}
                 <span className="text-2xl leading-none text-muted transition group-open:rotate-45" aria-hidden="true">
