@@ -31,20 +31,24 @@ const crumbs: Record<string, string> = {
 
 function crumbFor(pathname: string) {
   const first = pathname.split("/").filter(Boolean)[0];
-  if (!first) return "home";
+  if (!first) return null; // Home shows the section being read instead (see useBehind)
   if (first.startsWith("tech-recruiter-")) return first.replace("tech-recruiter-", "").replace(/-/g, " ");
   return crumbs[first] ?? first.replace(/-/g, " ");
 }
 
-// True when the part of the page right under the nav bar is dark (the Home hero, a city photo or the footer)
-function useDarkBehind(pathname: string) {
+// What is right under the nav bar: whether it's dark (the Home hero, a city photo, the footer)
+// and, on Home, the name of the section being read (its "// label"), so the bar can show "/ what we do"
+function useBehind(pathname: string) {
   const [dark, setDark] = useState(true);
+  const [section, setSection] = useState<string | null>(null);
   useEffect(() => {
     let frame = 0;
     const check = () => {
       frame = 0;
       const el = document.elementFromPoint(window.innerWidth / 2, 72);
       setDark(!!el?.closest(".theme-dark, footer"));
+      const label = pathname === "/" ? el?.closest("section")?.querySelector(".eyebrow-code")?.textContent : null;
+      setSection(label ? label.trim().toLowerCase() : null);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -58,14 +62,15 @@ function useDarkBehind(pathname: string) {
       if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
-  return dark;
+  return { dark, section };
 }
 
 export function Header() {
   const pathname = usePathname();
-  const crumb = crumbFor(pathname);
   // See-through nav bar: dark glass over dark sections, white glass over white ones
-  const onDark = useDarkBehind(pathname);
+  const { dark: onDark, section } = useBehind(pathname);
+  // Where the visitor is: the page name, or on Home the section they've scrolled to (nothing at the top)
+  const crumb = crumbFor(pathname) ?? section;
   // The mobile menu remembers which page it was opened on, so it closes itself after navigating
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -119,7 +124,7 @@ export function Header() {
         >
           <Logo />
         </Link>
-          {/* Where the visitor is: "scalewrk.ai / for startups" ("/ home" on Home) */}
+          {/* Where the visitor is: "scalewrk.ai / for startups", or "/ what we do" while scrolling Home */}
           {crumb && (
             <span className="ml-2.5 truncate font-mono text-sm text-muted sm:text-base">
               <span aria-hidden="true">/ </span>
