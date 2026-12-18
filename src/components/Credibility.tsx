@@ -14,9 +14,9 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
   const oneSet = Array.from({ length: 6 }, () => companies).flat();
   return (
     <section className={`border-b border-line py-6 sm:py-8 ${className}`}>
-      {/* Small label centered above the logos, so they don't read as clients */}
+      {/* Small label above the names, left-aligned with the page content */}
       <Container>
-        <p className="eyebrow-code text-center">our team has recruited for</p>
+        <p className="eyebrow-code">our team has recruited for</p>
         {/* Screen readers get the plain list once; the moving logos are just for show */}
         <ul className="sr-only">
           {companies.map((c) => (
@@ -41,7 +41,7 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
         </div>
       </div>
       <Container>
-        <p className="mt-5 text-center font-mono text-sm text-muted sm:text-base">
+        <p className="mt-5 font-mono text-sm text-muted sm:text-base">
           Clients include <span className="text-ink">VC-backed startups</span>.
         </p>
       </Container>
