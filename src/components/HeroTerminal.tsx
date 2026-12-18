@@ -14,7 +14,7 @@ type Platform = "mac" | "windows" | "linux";
 
 const rows: [string, string[]][] = [
   ["hires", ["engineering", "AI/ML", "sales"]],
-  ["stages", ["seed → Series C+"]],
+  ["stages", ["pre-seed → Series C+"]],
   ["clients", ["venture-backed startups"]],
   ["covers", ["US", "Canada"]],
   ["based", ["Seattle, USA", "Vancouver, Canada"]],

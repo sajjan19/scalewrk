@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   return ogImage({
-    eyebrow: "Tech recruiting for seed to Series C+",
+    eyebrow: "Tech recruiting for pre-seed to Series C+",
     title: "Built to Scale.\nPowered by Talent.",
   });
 }

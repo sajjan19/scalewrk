@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Technical Recruiter for Growing Startups",
   description:
-    "An embedded technical recruiter for growing startups, seed to Series C+. We hire engineers and sales teams. Book a call to talk through your roles.",
+    "An embedded technical recruiter for growing startups, pre-seed to Series C+. We hire engineers and sales teams. Book a call to talk through your roles.",
   path: "/startups",
 });
 

@@ -14,8 +14,31 @@ function isActive(item: NavItem, pathname: string) {
   return hrefs.some((href) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)));
 }
 
+// The page name shown after the logo, lowercase like a file path
+const crumbs: Record<string, string> = {
+  startups: "for startups",
+  engineers: "for candidates",
+  roles: "roles",
+  jobs: "jobs",
+  about: "about",
+  contact: "contact",
+  "book-a-call": "book a call",
+  "share-profile": "share profile",
+  testimonial: "testimonial",
+  meet: "meet",
+  privacy: "privacy",
+};
+
+function crumbFor(pathname: string) {
+  const first = pathname.split("/").filter(Boolean)[0];
+  if (!first) return null;
+  if (first.startsWith("tech-recruiter-")) return first.replace("tech-recruiter-", "").replace(/-/g, " ");
+  return crumbs[first] ?? first.replace(/-/g, " ");
+}
+
 export function Header() {
   const pathname = usePathname();
+  const crumb = crumbFor(pathname);
   // The mobile menu remembers which page it was opened on, so it closes itself after navigating
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -52,8 +75,9 @@ export function Header() {
     // No blur while the menu is open: blur would trap the full-screen menu inside the header
     <header className={`sticky top-0 z-40 border-b ${open ? "border-transparent bg-surface" : "border-line bg-night/80 backdrop-blur"}`}>
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-        {/* Already on Home: the logo glides back to the top (a link to the same page would do nothing) */}
-        <Link
+        <div className="flex min-w-0 items-center">
+          {/* Already on Home: the logo glides back to the top (a link to the same page would do nothing) */}
+          <Link
           href="/"
           aria-label="Scalewrk home"
           className="rise -m-1 inline-block p-1"
@@ -66,6 +90,14 @@ export function Header() {
         >
           <Logo />
         </Link>
+          {/* Where the visitor is: "scalewrk.ai / for startups" (nothing on Home) */}
+          {crumb && (
+            <span className="ml-2.5 truncate font-mono text-sm text-muted sm:text-base">
+              <span aria-hidden="true">/ </span>
+              <span className="text-[#4ade80]">{crumb}</span>
+            </span>
+          )}
+        </div>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => {
