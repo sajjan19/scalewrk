@@ -31,7 +31,7 @@ export function Footer() {
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#3b82f6" />
+            <stop offset="0" stopColor="#1c39bb" />
             <stop offset="1" stopColor="#22c55e" />
           </linearGradient>
         </defs>
@@ -46,7 +46,7 @@ export function Footer() {
             href={`mailto:${site.email}`}
             className="rise mt-5 flex w-fit items-center gap-3 text-white link-gradient"
           >
-            <MailIcon className="h-4 w-4" stroke="#3b82f6" />
+            <MailIcon className="h-4 w-4" stroke="#1c39bb" />
             {site.email}
           </a>
           <a
