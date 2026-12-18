@@ -175,7 +175,7 @@ export function Header() {
           </div>
         </nav>
       )}
-      {/* Reading progress: a blue-to-green line along the bottom of the bar (.scroll-progress in globals.css) */}
+      {/* Reading progress: a solid green line along the bottom of the bar (.scroll-progress in globals.css) */}
       <div aria-hidden="true" className="scroll-progress" />
     </header>
   );

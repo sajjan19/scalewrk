@@ -911,7 +911,7 @@ body[data-menu="open"] .mobile-book-bar {
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: linear-gradient(90deg, var(--color-violet), var(--color-blue));
+  background: #4ade80; /* solid green, no gradient */
   transform: scaleX(0);
   transform-origin: left;
 }
