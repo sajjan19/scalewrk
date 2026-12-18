@@ -67,7 +67,7 @@ Order (and which card pays):
 - [ ] **Formspree: Contact form**: create the form at formspree.io, send it to info@scalewrk.ai, and paste the URL into `site.ts` → `forms.contact`.
 - [ ] **Formspree: Testimonials form**: same steps, `forms.testimonials`.
 - [ ] **Formspree: Engineers form**: same steps, `forms.engineers`. See "Resume uploads" below.
-- [x] **LinkedIn company page**: https://www.linkedin.com/company/scalewrk (page name "scalewrk.ai"; Mandeep and Punit are both super admins). Profile done: logo, banner, tagline, About, specialties, founded 2026, Vancouver BC (no street address).
+- [x] **LinkedIn company page**: https://www.linkedin.com/company/scalewrk (page name "scalewrk.ai"; Mandeep and Punit are both super admins). Profile done: logo, banner, tagline, About, specialties, founded 2026, Vancouver BC (no street address). Updated 2026-12-18 to the new look: logo and banner from marketing/linkedin/2026-12, tagline "US & Canada", About says "pre-seed to Series C+" and "Based in Seattle & Vancouver". Personal banners for Punit and Mandeep are in the same folder (not uploaded).
 - [ ] **X (Twitter) URL**: `site.ts` → `social.x`. Used in the footer.
 - [ ] **Instagram URL**: `site.ts` → `social.instagram`. Used in the footer.
 - [ ] **Facebook URL**: `site.ts` → `social.facebook`. Used in the footer.
