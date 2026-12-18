@@ -11,7 +11,6 @@ import {
   UserCheck,
 } from "lucide-react";
 import { FounderExperienceStrip } from "@/components/Credibility";
-import { StatsSection } from "@/components/StatsSection";
 import { CtaBand } from "@/components/CtaBand";
 import { HeroTerminal } from "@/components/HeroTerminal";
 import { RoleTiles, SeeAllRolesLink } from "@/components/RoleTiles";
@@ -143,9 +142,6 @@ export default function Home() {
 
       {/* "Where our team has recruited" right under the hero, so trust comes first */}
       <FounderExperienceStrip />
-
-      {/* Results numbers (src/content/stats.ts). Hidden on the live site until real numbers are filled in */}
-      <StatsSection />
 
       {/* What we do */}
       <Section tone="mist">
