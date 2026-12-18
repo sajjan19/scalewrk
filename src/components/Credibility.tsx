@@ -3,10 +3,10 @@ import { ArrowUpRight, Building2, CircleCheck, MapPin, Rocket } from "lucide-rea
 import { Container, Text } from "./ui";
 import { clients, showClients, type Client } from "@/content/clients";
 import { founders } from "@/content/founders";
-import { alsoRecruitedFor, companyLogos } from "@/content/companyLogos";
+import { alsoRecruitedFor } from "@/content/companyLogos";
 
-// "Our founders have recruited for" strip: past employers in brand colors (or official logo files).
-// The logos scroll right to left in a loop (see .marquee in globals.css).
+// "Our team has recruited for" strip: company names as text with green "/" between them.
+// The names scroll right to left in a loop (see .marquee in globals.css).
 export function FounderExperienceStrip({ className = "" }: { className?: string }) {
   const companies = [...new Set([...founders.flatMap((f) => f.experienceAt), ...alsoRecruitedFor])];
   if (companies.length === 0) return null;
@@ -28,36 +28,19 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
       <div className="marquee mt-5 w-full" aria-hidden="true">
         <div className="marquee-track">
           {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center gap-x-14 pr-14">
+            <div key={copy} className="flex shrink-0 items-center">
+              {/* Company names as plain grey text with a green "/" between them (Cascadia style) */}
               {oneSet.map((c, i) => (
-                <CompanyMark key={i} name={c} />
+                <span key={i} className="flex shrink-0 items-center">
+                  <span className="text-xl font-semibold tracking-tight whitespace-nowrap text-ink/75 sm:text-2xl">{c}</span>
+                  <span className="px-8 font-mono text-lg text-[#4ade80]/60 sm:px-10 sm:text-xl">/</span>
+                </span>
               ))}
             </div>
           ))}
         </div>
       </div>
     </section>
-  );
-}
-
-// One company: official logo file, or brand symbol + name, or a placeholder letter tile
-function CompanyMark({ name }: { name: string }) {
-  const logo = companyLogos[name] ?? {};
-  if (logo.image) {
-    return <Image src={logo.image} alt="" width={140} height={36} loading="eager" className="h-8 w-auto shrink-0 object-contain" />;
-  }
-  return (
-    <span className="flex shrink-0 items-center gap-2.5" style={logo.color ? { color: logo.color } : undefined}>
-      {logo.iconPath && (
-        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
-          <path d={logo.iconPath} />
-        </svg>
-      )}
-      {/* No logo file yet: just the company name */}
-      <span className={`text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl ${logo.color ? "" : "text-ink"}`}>
-        <Text>{name}</Text>
-      </span>
-    </span>
   );
 }
 
