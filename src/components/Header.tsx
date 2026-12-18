@@ -31,7 +31,7 @@ const crumbs: Record<string, string> = {
 
 function crumbFor(pathname: string) {
   const first = pathname.split("/").filter(Boolean)[0];
-  if (!first) return null;
+  if (!first) return "home";
   if (first.startsWith("tech-recruiter-")) return first.replace("tech-recruiter-", "").replace(/-/g, " ");
   return crumbs[first] ?? first.replace(/-/g, " ");
 }
@@ -119,7 +119,7 @@ export function Header() {
         >
           <Logo />
         </Link>
-          {/* Where the visitor is: "scalewrk.ai / for startups" (nothing on Home) */}
+          {/* Where the visitor is: "scalewrk.ai / for startups" ("/ home" on Home) */}
           {crumb && (
             <span className="ml-2.5 truncate font-mono text-sm text-muted sm:text-base">
               <span aria-hidden="true">/ </span>

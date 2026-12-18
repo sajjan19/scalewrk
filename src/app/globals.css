@@ -29,9 +29,14 @@
   color-scheme: dark;
 }
 
+/* The page colour behind the see-through nav bar matches the top of the page:
+   white on the white pages, dark when the page opens with a dark section (Home hero, city photo heroes) */
 body {
-  background: var(--color-night);
+  background: #ffffff;
   color: var(--color-ink);
+}
+body:has(main > .theme-dark:first-child, main > :first-child > .theme-dark:first-child) {
+  background: var(--color-night);
 }
 
 /* White pages: everything inside <main> is white with dark text, except sections marked .theme-dark
