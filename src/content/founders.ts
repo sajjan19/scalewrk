@@ -33,7 +33,7 @@ export type Founder = {
 export const founders: Founder[] = [
   {
     name: "Punit Singh",
-    title: "Co-Founder & Principal Recruiter",
+    title: "Co-Founder and Principal Recruiter",
     initials: "PS",
     photo: "/founders/punit.jpg",
     location: "Vancouver, BC",
@@ -58,7 +58,7 @@ export const founders: Founder[] = [
   },
   {
     name: "Mandeep Sajjan",
-    title: "Co-Founder & Head of AI",
+    title: "Co-Founder and Head of AI",
     initials: "MS",
     photo: "/founders/mandeep-sajjan-square.jpg",
     location: "Seattle, WA and Vancouver, BC",

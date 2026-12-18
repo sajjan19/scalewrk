@@ -1,5 +1,5 @@
 /*
-  Roles we hire for, in two groups: engineering (default) and sales & go-to-market (`group: "gtm"`).
+  Roles we hire for, in two groups: engineering (default) and sales and go-to-market (`group: "gtm"`).
   The Roles page shows all of them.
   The Home page shows the ones marked `featured: true`.
   Icons: pick any name from lucide.dev/icons and import it below.
@@ -61,7 +61,7 @@ export type Role = {
   name: string;
   icon: LucideIcon;
   summary: string;
-  group?: "gtm"; // "gtm" = sales & go-to-market. Leave out for engineering roles
+  group?: "gtm"; // "gtm" = sales and go-to-market. Leave out for engineering roles
   featured?: boolean; // shown on the Home page (keep to about 12)
   titles: string[]; // common job titles (top 3)
   skills: string[]; // key skills shown as tags
@@ -153,7 +153,7 @@ export const roles: Role[] = [
   },
   {
     slug: "devops-platform",
-    name: "DevOps & Platform Engineers",
+    name: "DevOps and Platform Engineers",
     icon: Cloud,
     featured: true,
     summary: "Cloud, deployments and uptime for teams that ship every day.",
@@ -209,7 +209,7 @@ export const roles: Role[] = [
   },
   {
     slug: "qa",
-    name: "QA & Test Engineers",
+    name: "QA and Test Engineers",
     icon: Bug,
     summary: "Engineers who catch bugs early with automated testing.",
     titles: ["QA Engineer", "Test Automation Engineer", "SDET"],
@@ -222,7 +222,7 @@ export const roles: Role[] = [
   },
   {
     slug: "embedded",
-    name: "Embedded & Firmware Engineers",
+    name: "Embedded and Firmware Engineers",
     icon: Cpu,
     summary: "Software that runs on devices and chips.",
     titles: ["Embedded Engineer", "Firmware Engineer", "Embedded Software Engineer"],
@@ -274,7 +274,7 @@ export const roles: Role[] = [
   },
   {
     slug: "blockchain",
-    name: "Blockchain & Web3 Engineers",
+    name: "Blockchain and Web3 Engineers",
     icon: Blocks,
     summary: "Smart contracts and crypto products that people can trust.",
     titles: ["Smart Contract Engineer", "Blockchain Engineer", "Protocol Engineer"],
@@ -300,7 +300,7 @@ export const roles: Role[] = [
   },
   {
     slug: "solutions",
-    name: "Solutions & Sales Engineers",
+    name: "Solutions and Sales Engineers",
     icon: BriefcaseBusiness,
     summary: "Technical experts who help customers buy and succeed.",
     titles: ["Solutions Engineer", "Sales Engineer", "Forward Deployed Engineer"],
@@ -338,7 +338,7 @@ export const roles: Role[] = [
       "Strong judgment on hiring and team culture",
     ],
   },
-  // ── Sales & go-to-market ──
+  // ── Sales and go-to-market ──
   {
     slug: "account-executive",
     name: "Account Executives",
@@ -399,7 +399,7 @@ export const roles: Role[] = [
   },
   {
     slug: "marketing",
-    name: "Growth & Marketing",
+    name: "Growth and Marketing",
     icon: TrendingUp,
     group: "gtm",
     summary: "Marketers who find customers and tell the product story well.",
