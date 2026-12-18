@@ -1,4 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
+import { notFound } from "next/navigation";
+import { showCityPages } from "@/content/cities";
 import Link from "next/link";
 import { MapPin, UserCheck, type LucideIcon } from "lucide-react";
 import { CtaBand } from "@/components/CtaBand";
@@ -30,6 +32,7 @@ export type CityPageProps = {
 };
 
 export function CityPage({ city, jobsLocation, intro, photo, help, engineerTitle, engineerBody, faqs }: CityPageProps) {
+  if (!showCityPages) notFound(); // city pages are off for now (see cities.ts)
   const cityJobs = visibleJobs.filter((j) => j.location === jobsLocation);
   return (
     <div className="theme-startup">

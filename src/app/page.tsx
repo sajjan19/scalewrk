@@ -98,7 +98,7 @@ export default function Home() {
               above the browser's bottom bar on first load. svh = the screen height with the browser bars showing */}
           <div className="flex min-h-[calc(100svh-4rem-2.75rem)] flex-col sm:block sm:min-h-0">
             <p style={{ "--d": "0ms" } as React.CSSProperties} className="hero-pop inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3 py-1 text-sm text-ink">
-              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet to-blue" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
               <span className="sm:hidden">Pre-seed to Series C+, US & Canada</span>
               <span className="hidden sm:inline">Pre-seed to Series C+ startups across the US & Canada</span>
             </p>

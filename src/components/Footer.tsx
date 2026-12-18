@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { hasOpenJobs } from "@/content/jobs";
 import { showRolesPage } from "@/content/roles";
-import { cities } from "@/content/cities";
+import { cities, showCityPages } from "@/content/cities";
 import { Logo } from "./Logo";
 import { MailIcon, PhoneIcon, SocialIcon, type SocialNetwork } from "./SocialIcons";
 
@@ -19,9 +19,8 @@ const footerLinks = [
   { href: "/testimonial", label: "Leave a testimonial" },
 ];
 
-// The Cities column is hidden for now. The city pages still exist (and stay in the sitemap); set this
-// to true to show the list in the footer again.
-const showCities = false;
+// The Cities column only shows while the city pages are on (showCityPages in cities.ts)
+const showCities = showCityPages;
 
 export function Footer() {
   const year = new Date().getFullYear();

@@ -49,7 +49,7 @@ export function ProcessCards({ steps, cols = 3, ongoingLast = false }: { steps: 
             <ul className="mt-4 space-y-1.5">
               {step.body.map((point) => (
                 <li key={point} className="flex gap-2 leading-snug text-body">
-                  <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-gradient-to-r from-violet to-blue" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-brand" aria-hidden="true" />
                   {point}
                 </li>
               ))}
@@ -57,7 +57,7 @@ export function ProcessCards({ steps, cols = 3, ongoingLast = false }: { steps: 
             {/* Connecting line across the gap, at the height of the icons */}
             <span
               aria-hidden="true"
-              className={`absolute top-[52px] -right-[41px] hidden h-0.5 w-10 bg-gradient-to-r from-violet/50 to-blue/50 ${lineMd} ${lineLg}`}
+              className={`absolute top-[52px] -right-[41px] hidden h-0.5 w-10 bg-brand/40 ${lineMd} ${lineLg}`}
             />
           </li>
         );

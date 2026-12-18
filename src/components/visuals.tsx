@@ -33,7 +33,7 @@ export function StepTimeline({ steps }: { steps: Step[] }) {
       {/* connecting line, from the first icon to the last */}
       <span
         aria-hidden="true"
-        className="absolute top-7 bottom-7 left-7 w-px bg-gradient-to-b from-violet/40 to-blue/40 lg:right-[var(--inset)] lg:bottom-auto lg:left-[var(--inset)] lg:h-px lg:w-auto lg:bg-gradient-to-r"
+        className="absolute top-7 bottom-7 left-7 w-px bg-brand/30 lg:right-[var(--inset)] lg:bottom-auto lg:left-[var(--inset)] lg:h-px lg:w-auto lg:bg-gradient-to-r"
       />
       {steps.map((step, i) => (
         <li key={step.title} className="relative flex gap-5 lg:flex-col lg:items-center lg:text-center">
@@ -49,7 +49,7 @@ export function StepTimeline({ steps }: { steps: Step[] }) {
               <ul className="mt-2 inline-block space-y-1.5 text-left">
                 {step.body.map((point) => (
                   <li key={point} className="flex gap-2 leading-snug text-body">
-                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-gradient-to-r from-violet to-blue" aria-hidden="true" />
+                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-brand" aria-hidden="true" />
                     {point}
                   </li>
                 ))}

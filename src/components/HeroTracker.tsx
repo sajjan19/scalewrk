@@ -68,7 +68,7 @@ export function HeroTracker({ className = "" }: { className?: string }) {
                   {steps.map((label, i) => (
                     <span key={label} className="h-1.5 overflow-hidden rounded-full bg-white/10">
                       <span
-                        className="block h-full rounded-full bg-gradient-to-r from-violet to-blue transition-[width] duration-700 ease-out"
+                        className="block h-full rounded-full bg-brand transition-[width] duration-700 ease-out"
                         style={{ width: i <= Math.min(stage, 3) ? "100%" : "0%" }}
                       />
                     </span>

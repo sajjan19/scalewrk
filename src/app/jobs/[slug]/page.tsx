@@ -184,7 +184,7 @@ function List({ items, muted = false }: { items: string[]; muted?: boolean }) {
     <ul className="space-y-2.5">
       {items.map((item) => (
         <li key={item} className="flex gap-3 leading-relaxed text-body">
-          <span className={`mt-2.5 h-1.5 w-1.5 flex-none rounded-full ${muted ? "bg-muted/50" : "bg-gradient-to-r from-violet to-blue"}`} />
+          <span className={`mt-2.5 h-1.5 w-1.5 flex-none rounded-full ${muted ? "bg-muted/50" : "bg-brand"}`} />
           {item}
         </li>
       ))}

@@ -235,7 +235,7 @@ export function Header() {
 
 // Gradient bar under the menu item for the page you're on
 function ActiveBar() {
-  return <span aria-hidden="true" className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-gradient-to-r from-violet to-blue" />;
+  return <span aria-hidden="true" className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-brand" />;
 }
 
 // A top-menu item with sub-pages (e.g. For Startups → How we work, Roles we hire).
