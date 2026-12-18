@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBookBar } from "@/components/MobileBookBar";
@@ -8,14 +8,17 @@ import { TvButtons } from "@/components/TvButtons";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Schibsted Grotesk: a sturdy newspaper grotesque for headings and text.
+// IBM Plex Mono: only for the hero terminal and the "// section" labels.
+const bodyFont = Schibsted_Grotesk({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const codeFont = IBM_Plex_Mono({
+  variable: "--font-code",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -38,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#0b1433",
   colorScheme: "dark",
 };
 
@@ -76,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-scroll-behavior: the site scrolls smoothly (globals.css), so Next.js turns that off for a moment
     // when you change page. Without it, a new page could open part-way down instead of at the very top.
-    <html lang="en-US" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en-US" data-scroll-behavior="smooth" className={`${bodyFont.variable} ${codeFont.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

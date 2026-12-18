@@ -45,12 +45,9 @@ export function CalendarIcon() {
   );
 }
 
+// Arrows after link and button text are switched off (they read as template). Kept so callers still work.
 export function Arrow() {
-  return (
-    <svg viewBox="0 0 16 16" className="arrow h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-      <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return null;
 }
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
