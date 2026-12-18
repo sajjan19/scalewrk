@@ -19,6 +19,7 @@
   --color-brand-soft: rgb(28 57 187 / 0.2);
   --color-violet: #6a86f5; /* gradient start: blue, the primary colour (names kept from the old purple and blue) */
   --color-blue: #00a693; /* gradient end: Persian green, the secondary colour */
+  --color-green: #00a693; /* Persian green for labels and small accents */
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -33,14 +34,55 @@ body {
   color: var(--color-ink);
 }
 
-/* Audience colours: blue primary, green secondary, for everyone. */
-.theme-startup,
-.theme-engineer {
+/* White pages: everything inside <main> is white with dark text, except sections marked .theme-dark
+   (the Home hero and the city page heroes). The header and footer stay dark.
+   Persian blue and a deeper Persian green are used as-is on white so text stays readable. */
+.theme-light {
+  color-scheme: light;
+  --color-ink: #0b0b0f;
+  --color-body: #3f3f46;
+  --color-muted: #52525b;
+  --color-line: rgb(0 0 0 / 0.09);
+  --color-mist: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-night: #ffffff;
+  --color-brand: #1c39bb;
+  --color-brand-dark: #162e96;
+  --color-brand-soft: rgb(28 57 187 / 0.08);
+  --color-violet: #1c39bb;
+  --color-green: #00796b;
+  background: var(--color-night);
+  color: var(--color-ink);
+}
+.theme-dark {
+  color-scheme: dark;
+  --color-ink: #ededef;
+  --color-body: #b4b4bd;
+  --color-muted: #a1a1aa;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-mist: #15161a;
+  --color-surface: #0f1012;
+  --color-night: #09090b;
   --color-brand: #6a86f5;
   --color-brand-dark: #8199f7;
   --color-brand-soft: rgb(28 57 187 / 0.2);
   --color-violet: #6a86f5;
-  --color-blue: #00a693;
+  --color-green: #00a693;
+  background-color: var(--color-night);
+  color: var(--color-ink);
+}
+/* Status colours made for dark backgrounds get deeper shades on white */
+.theme-light :is(.text-amber-100, .text-amber-200, .text-amber-300) {
+  color: #92400e;
+}
+.theme-light :is(.text-emerald-100, .text-emerald-200, .text-emerald-300) {
+  color: #047857;
+}
+.theme-light .placeholder {
+  color: #92400e;
+}
+.theme-light .lift:is(.rounded-2xl, .rounded-3xl):hover {
+  box-shadow: 0 16px 40px -20px rgb(28 57 187 / 0.3);
 }
 
 ::selection {
@@ -52,7 +94,7 @@ body {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   text-transform: lowercase;
-  color: #00a693; /* Persian green, like the terminal prompt */
+  color: var(--color-green); /* Persian green, like the terminal prompt (deeper on white pages) */
 }
 .eyebrow-code::before {
   content: "// ";

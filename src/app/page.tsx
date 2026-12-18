@@ -88,8 +88,9 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      {/* Background: Cascadia's look, a faint line grid that fades out downwards with a soft green glow on top */}
-      <section className="relative overflow-hidden border-b border-line">
+      {/* Background: Cascadia's look, a faint line grid that fades out downwards with a soft green glow on top.
+          The hero stays dark (theme-dark); the rest of the page is white. */}
+      <section className="theme-dark relative overflow-hidden border-b border-line">
         <div aria-hidden="true" className="line-grid absolute inset-0" />
         <div aria-hidden="true" className="brand-glow absolute inset-0" />
         <Container className="relative grid items-center gap-8 pt-6 pb-5 sm:gap-12 sm:pt-20 sm:pb-24 lg:grid-cols-[1.15fr_1fr]">

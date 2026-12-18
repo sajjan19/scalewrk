@@ -33,7 +33,7 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
               {oneSet.map((c, i) => (
                 <span key={i} className="flex shrink-0 items-center">
                   <span className="text-xl font-semibold tracking-tight whitespace-nowrap text-ink/75 sm:text-2xl">{c}</span>
-                  <span className="px-8 font-mono text-lg text-[#00a693]/60 sm:px-10 sm:text-xl">/</span>
+                  <span className="px-8 font-mono text-lg text-green/60 sm:px-10 sm:text-xl">/</span>
                 </span>
               ))}
             </div>

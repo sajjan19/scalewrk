@@ -34,7 +34,7 @@ export function CityPage({ city, jobsLocation, intro, photo, help, engineerTitle
   return (
     <div className="theme-startup">
       {/* Hero: photo with the text on top (dark brand background until there's a photo) */}
-      <section className="relative isolate overflow-hidden bg-night">
+      <section className="theme-dark relative isolate overflow-hidden bg-night">
         {/* Scroll effect: the photo drifts down and zooms in a little as you scroll, the text fades out (HeroScroll.tsx) */}
         <HeroScroll />
         {photo && (
