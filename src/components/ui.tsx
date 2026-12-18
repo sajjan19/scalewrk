@@ -102,15 +102,18 @@ export function SectionHeading({
 }
 
 // Page top: a "// label", then one title. No extra line under the title.
+// Navy like the Home hero, so every page opens the same way (theme-dark flips the colours inside)
 export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <section className="border-b border-line pt-12 pb-14 sm:pt-20 sm:pb-20">
-      <Container>
+    <section className="theme-dark relative overflow-hidden border-b border-line bg-night pt-12 pb-14 sm:pt-20 sm:pb-20">
+      <div aria-hidden="true" className="line-grid absolute inset-0" />
+      <div aria-hidden="true" className="brand-glow absolute inset-0" />
+      <Container className="relative">
         {/* Each piece pops up on page load, one after another (same .hero-pop animation as the Home hero) */}
         <div style={{ "--d": "0ms" } as React.CSSProperties} className="hero-pop">
           <Eyebrow>{eyebrow}</Eyebrow>
         </div>
-        <h1 style={{ "--d": "120ms" } as React.CSSProperties} className="hero-pop max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
+        <h1 style={{ "--d": "120ms" } as React.CSSProperties} className="hero-pop relative text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{title}</h1>
         {children && <div style={{ "--d": "260ms" } as React.CSSProperties} className="hero-pop mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </Container>
     </section>
