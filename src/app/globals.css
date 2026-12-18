@@ -51,8 +51,6 @@ body {
   --color-brand-soft: rgb(28 57 187 / 0.08);
   --color-violet: #1c39bb;
   --color-green: #00796b;
-  background: var(--color-night);
-  color: var(--color-ink);
 }
 .theme-dark {
   color-scheme: dark;
@@ -68,8 +66,14 @@ body {
   --color-brand-soft: rgb(28 57 187 / 0.2);
   --color-violet: #6a86f5;
   --color-green: #00a693;
-  background-color: var(--color-night);
-  color: var(--color-ink);
+}
+/* In the base layer so a bg-* class (like the see-through nav bar) still wins */
+@layer base {
+  .theme-light,
+  .theme-dark {
+    background-color: var(--color-night);
+    color: var(--color-ink);
+  }
 }
 /* Status colours made for dark backgrounds get deeper shades on white */
 .theme-light :is(.text-amber-100, .text-amber-200, .text-amber-300) {

@@ -36,9 +36,36 @@ function crumbFor(pathname: string) {
   return crumbs[first] ?? first.replace(/-/g, " ");
 }
 
+// True when the part of the page right under the nav bar is dark (the Home hero, a city photo or the footer)
+function useDarkBehind(pathname: string) {
+  const [dark, setDark] = useState(true);
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const el = document.elementFromPoint(window.innerWidth / 2, 72);
+      setDark(!!el?.closest(".theme-dark, footer"));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+  return dark;
+}
+
 export function Header() {
   const pathname = usePathname();
   const crumb = crumbFor(pathname);
+  // See-through nav bar: dark glass over dark sections, white glass over white ones
+  const onDark = useDarkBehind(pathname);
   // The mobile menu remembers which page it was opened on, so it closes itself after navigating
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -73,7 +100,9 @@ export function Header() {
 
   return (
     // No blur while the menu is open: blur would trap the full-screen menu inside the header
-    <header className={`sticky top-0 z-40 border-b ${open ? "border-transparent bg-surface" : "border-line bg-night/80 backdrop-blur"}`}>
+    <header
+      className={`sticky top-0 z-40 border-b transition-colors duration-300 ${onDark ? "theme-dark" : "theme-light"} ${open ? "border-transparent bg-surface" : "border-line bg-night/70 backdrop-blur-md"}`}
+    >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
         <div className="flex min-w-0 items-center">
           {/* Already on Home: the logo glides back to the top (a link to the same page would do nothing) */}
@@ -94,7 +123,7 @@ export function Header() {
           {crumb && (
             <span className="ml-2.5 truncate font-mono text-sm text-muted sm:text-base">
               <span aria-hidden="true">/ </span>
-              <span className="text-[#00a693]">{crumb}</span>
+              <span className="text-green">{crumb}</span>
             </span>
           )}
         </div>
