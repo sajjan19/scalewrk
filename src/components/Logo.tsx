@@ -12,7 +12,9 @@ export function LogoMark({ className = "h-7 w-auto", glow = false }: { className
     <svg viewBox={markViewBox} className={`overflow-visible ${className}`} aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+          {/* Mostly Persian blue, turning Persian green only on the last part */}
           <stop offset="0" stopColor="#1c39bb" />
+          <stop offset="0.6" stopColor="#1c39bb" />
           <stop offset="1" stopColor="#00a693" />
         </linearGradient>
         {glow && (
