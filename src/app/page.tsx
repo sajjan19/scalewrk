@@ -1,5 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
+import {
+  UserRound,
+  Handshake,
+  HeartHandshake,
+  ListChecks,
+  Phone,
+  Rocket,
+  Sparkles,
+  Target,
+  UserCheck,
+} from "lucide-react";
 import { FounderExperienceStrip } from "@/components/Credibility";
 import { CtaBand } from "@/components/CtaBand";
 import { HeroTerminal } from "@/components/HeroTerminal";
@@ -7,8 +17,10 @@ import { RoleTiles, SeeAllRolesLink } from "@/components/RoleTiles";
 import { quickRoles, showQuickRoles, showRolePreview } from "@/content/roles";
 import { JobCard } from "@/components/JobCard";
 import { Testimonials } from "@/components/Testimonials";
-import { Arrow, CalendarIcon, Button, Container, Section, SectionHeading } from "@/components/ui";
-import { founders } from "@/content/founders";
+import { Arrow, CalendarIcon, Button, CheckList, Container, Section, SectionHeading } from "@/components/ui";
+import { IconBadge } from "@/components/visuals";
+import { ProcessCards } from "@/components/ProcessCards";
+import { ScrollDots } from "@/components/ScrollDots";
 import { bookingHref } from "@/content/site";
 import { hasOpenJobs, latestJobs } from "@/content/jobs";
 import { pageMetadata } from "@/lib/metadata";
@@ -21,17 +33,21 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-// "What we do" section, right under the hero: one column per audience
+// "What we do" section, right under the hero: one card per audience
 const whatWeDo = [
   {
-    audience: "For startups",
+    icon: Rocket,
+    theme: "theme-startup",
+    audience: "For Startups",
     title: "We hire your team for you",
     body: ["Tech and sales roles, plus any other role", "We find and screen every candidate", "We help you close the offer"],
     href: "/startups",
     link: "How we work with startups",
   },
   {
-    audience: "For candidates",
+    icon: UserRound,
+    theme: "theme-engineer",
+    audience: "For Candidates",
     title: "We find your next startup",
     body: ["We learn what you want next", "We match you with startups that fit", "We guide you through every step"],
     href: "/engineers",
@@ -39,41 +55,34 @@ const whatWeDo = [
   },
 ];
 
-// A real sequence, so it gets step numbers. Same steps as the process on the For Startups page
 const steps = [
-  { title: "Kickoff call", body: "We learn what you're building and who you need first." },
-  { title: "Plan the role", body: "Skills, interview steps, pay and the pitch. You approve it before we start." },
-  { title: "Shortlist", body: "A few strong people, with notes on why each one fits." },
-  { title: "Interview and hire", body: "We handle scheduling and feedback, then help you make the offer." },
+  // Same wording as the process on the For Startups page
+  { icon: Phone, title: "Kickoff call", body: ["We learn what you're building", "Who you need first"] },
+  { icon: Target, title: "Plan the role", body: ["Skills and interview steps", "Pay and the pitch", "You approve it before we start"] },
+  { icon: ListChecks, title: "Shortlist", body: ["A few strong people", "Notes on why each one fits"] },
+  { icon: Handshake, title: "Interview and hire", body: ["We handle scheduling", "We collect feedback", "We help you make the offer"] },
 ];
 
 const reasons = [
   {
+    icon: Sparkles,
     title: "Tech and sales experts",
-    body: "Engineers and sales people are what we hire most. We can still hire for any role you need.",
+    body: ["Engineers and salespeople are our specialty", "We can still hire for any role you need"],
     versus: "Big agencies are spread thin.",
   },
   {
+    icon: UserCheck,
     title: "Hands-on from day one",
-    body: "Punit runs every search, from the first call to the signed offer.",
+    body: ["Punit runs every search", "With you from the first call to the signed offer"],
     versus: "Big agencies often pass you to a junior.",
   },
   {
+    icon: HeartHandshake,
     title: "Here for the long run",
-    body: "We get to know your team and keep hiring with you as it grows.",
+    body: ["We build a real relationship with your team", "We grow with you as your team keeps growing"],
     versus: "Many recruiters start from zero every time.",
   },
 ];
-
-// Start of a founder's bio for the short intro on Home: whole sentences until it's at least 100 characters
-const shortBio = (text: string) => {
-  let out = "";
-  for (const sentence of text.split(/(?<=\.)\s/)) {
-    if (out.length >= 100) break;
-    out = out ? `${out} ${sentence}` : sentence;
-  }
-  return out;
-};
 
 export default function Home() {
   return (
@@ -135,23 +144,29 @@ export default function Home() {
       {/* "Where our team has recruited" right under the hero, so trust comes first */}
       <FounderExperienceStrip />
 
-      {/* What we do: two columns split by a thin line (no cards) */}
+      {/* What we do */}
       <Section tone="mist">
-        <SectionHeading eyebrow="What we do" title="We hire for startups and help people join them" />
-        <div className="mt-10 grid border-t border-line sm:mt-12 sm:grid-cols-2">
-          {whatWeDo.map((item, i) => (
-            <div key={item.title} className={`py-8 sm:py-10 ${i === 0 ? "sm:pr-10" : "border-t border-line sm:border-t-0 sm:border-l sm:pl-10"}`}>
-              <p className="font-medium text-muted">{item.audience}</p>
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{item.title}</h3>
-              <ul className="mt-5 space-y-2 text-lg text-body">
-                {item.body.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              <Link href={item.href} className="mt-6 inline-block font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
-                {item.link}
-              </Link>
-            </div>
+        <SectionHeading eyebrow="What we do" title="We bring startups and great people together" />
+        {/* Side by side on every screen. Phones: icon above the title and smaller text so two cards fit */}
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4">
+          {whatWeDo.map((item) => (
+            <Link
+              key={item.title}
+              href={item.href}
+              className={`lift group flex flex-col rounded-2xl border border-line bg-surface p-4 hover:border-brand/30 sm:p-8 ${item.theme}`}
+            >
+              <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <IconBadge icon={item.icon} size="lg" />
+                <div>
+                  <p className="text-xs font-medium text-brand sm:text-sm">{item.audience}</p>
+                  <p className="text-base leading-tight font-semibold tracking-tight sm:text-xl">{item.title}</p>
+                </div>
+              </div>
+              <CheckList items={item.body} className="mt-4 text-sm max-sm:space-y-2 max-sm:[&_li]:gap-2 max-sm:[&_li]:leading-snug sm:mt-5 sm:text-base" />
+              <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-brand group-hover:text-brand-dark sm:pt-6 sm:text-base">
+                {item.link} <Arrow />
+              </span>
+            </Link>
           ))}
         </div>
 
@@ -170,86 +185,53 @@ export default function Home() {
         )}
       </Section>
 
-      {/* How it works: a numbered timeline, since it really is a sequence */}
-      <Section>
+      {/* How it works */}
+      <Section className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading eyebrow="How it works" title="From first call to signed offer" />
-          <Link href="/startups" className="shrink-0 font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
-            See the full process
+          <Link href="/startups" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
+            See the full process <Arrow />
           </Link>
         </div>
-        <ol className="mt-14 grid gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, i) => (
-            <li key={step.title} className="relative border-t-2 border-line pt-8 sm:pr-8">
-              <span className="absolute -top-[15px] left-0 flex h-7 w-7 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
-                {i + 1}
-              </span>
-              <h3 className="text-xl font-semibold tracking-tight">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-body">{step.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-12">
+          <ProcessCards steps={steps} cols={4} />
+        </div>
       </Section>
 
-      {/* Why Scalewrk: three short statements, no cards */}
-      <Section tone="mist">
+      {/* Why Scalewrk */}
+      <Section tone="mist" className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="Why Scalewrk"
             title="Recruiting that knows engineering"
           />
-          <Link href="/startups#compare" className="shrink-0 font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
-            See how we compare
+          <Link href="/startups#compare" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
+            See how we compare <Arrow />
           </Link>
         </div>
-        <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-12">
+        {/* Phones and tablets: swipeable row. Desktop: 3 across */}
+        <div id="why-cards" className="reveal-row no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-12 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
           {reasons.map((r) => (
-            <div key={r.title} className="border-l-2 border-brand pl-6">
-              <h3 className="text-xl font-semibold tracking-tight">{r.title}</h3>
-              <p className="mt-3 text-lg leading-relaxed text-body">{r.body}</p>
-              <p className="mt-4 text-muted">{r.versus}</p>
+            <div key={r.title} className="flex w-[82%] shrink-0 snap-start flex-col rounded-2xl bg-surface p-5 ring-1 ring-line sm:w-[60%] sm:p-8 lg:w-auto">
+              <div className="flex items-center gap-4">
+                <IconBadge icon={r.icon} size="lg" />
+                <p className="text-xl leading-tight font-semibold tracking-tight">{r.title}</p>
+              </div>
+              <CheckList items={r.body} className="mt-4" />
+              <div className="mt-auto pt-6">
+                <p className="border-t border-line pt-4 text-sm leading-relaxed text-muted">{r.versus}</p>
+              </div>
             </div>
           ))}
         </div>
-      </Section>
-
-      {/* The two people you work with: real faces are what sets a two-founder firm apart from an agency */}
-      <Section>
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="The team" title="You'll work with Punit and Mandeep" />
-          <Link href="/about" className="shrink-0 font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
-            More about us
-          </Link>
-        </div>
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:gap-16">
-          {founders.map((f) => (
-            <figure key={f.name} className="grid grid-cols-[7rem_1fr] items-start gap-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
-              {f.photo && (
-                <Image
-                  src={f.photo}
-                  alt={`${f.name}, ${f.title} at Scalewrk`}
-                  width={600}
-                  height={750}
-                  className="aspect-[4/5] w-full rounded-lg bg-mist object-cover grayscale"
-                  style={{ objectPosition: f.photoPosition ?? "50% 35%" }}
-                />
-              )}
-              <figcaption>
-                <p className="text-xl font-semibold tracking-tight">{f.name}</p>
-                <p className="text-muted">{f.title}</p>
-                <p className="text-muted">{f.location}</p>
-                <p className="mt-3 leading-relaxed text-body">{shortBio(f.bio[0])}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <ScrollDots targetId="why-cards" count={reasons.length} className="lg:hidden" />
       </Section>
 
       {/* Roles we hire (preview tiles). Hidden for now, see showRolePreview in roles.ts */}
       {showRolePreview && (
       <Section className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="Roles we hire" title="Engineering and sales roles" />
+          <SectionHeading eyebrow="Roles we hire" title="Engineering and sales roles" intro="From AI engineers to founding account executives. Need a different role? We can hire for that too." />
           <SeeAllRolesLink />
         </div>
         <RoleTiles />
@@ -260,7 +242,7 @@ export default function Home() {
       {hasOpenJobs && (
       <Section tone={showRolePreview ? "mist" : "white"} className="theme-engineer">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="Latest jobs" title="Startups hiring now" />
+          <SectionHeading eyebrow="Latest jobs" title="Startups hiring now" intro="The newest roles we're hiring for." />
           <Link href="/jobs" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
             View all jobs <Arrow />
           </Link>
