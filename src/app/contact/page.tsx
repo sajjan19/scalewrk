@@ -1,7 +1,7 @@
 import { ContactReason } from "@/components/ContactReason";
 import { Field, Form } from "@/components/Form";
 import { MailIcon, PhoneIcon } from "@/components/SocialIcons";
-import { Container } from "@/components/ui";
+import { Container, Eyebrow } from "@/components/ui";
 import { bookingHref, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -18,6 +18,7 @@ export default function ContactPage() {
       <section className="pt-12 pb-16 sm:pt-20 sm:pb-24">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div>
+            <Eyebrow>Contact</Eyebrow>
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Get in touch</h1>
             <p className="mt-4 text-lg leading-relaxed text-body">
               Reach us by email or phone, or send a quick message by filling out the form.

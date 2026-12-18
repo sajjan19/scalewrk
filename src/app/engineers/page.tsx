@@ -38,12 +38,12 @@ export default function EngineersPage() {
   return (
     <div className="theme-engineer">
       <PageHero
+        eyebrow="For candidates"
         title={
           <>
             Find your <span className="text-gradient">next startup role</span>.
           </>
         }
-        intro="We work with startups across the US and Canada that need great engineers and sales people. We'll match you with one where you can thrive."
       >
         <Button href="/share-profile" variant="brand">
           Share your profile <Arrow />

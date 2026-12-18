@@ -24,12 +24,12 @@ export default function RolesPage() {
   return (
     <div className="theme-startup">
       <PageHero
+        eyebrow="Roles we hire"
         title={
           <>
             The people who <span className="text-gradient">build</span> and <span className="text-gradient">sell</span> your product.
           </>
         }
-        intro="We hire engineers and sales teams for growing startups, from AI engineers to founding AEs."
       >
         <Button href={bookingHref} variant="brand">
           <CalendarIcon /> Hire for a role

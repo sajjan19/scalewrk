@@ -93,12 +93,12 @@ export default function StartupsPage() {
   return (
     <div className="theme-startup">
       <PageHero
+        eyebrow="For founders and CEOs"
         title={
           <>
             Your hiring partner from <span className="text-gradient">seed to scale</span>.
           </>
         }
-        intro="From your first engineer to your first sales team, we run the search so you can run the company."
       >
         <Button href={bookingHref} variant="brand">
           <CalendarIcon /> Book a call

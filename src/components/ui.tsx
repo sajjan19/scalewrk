@@ -104,15 +104,17 @@ export function SectionHeading({
   );
 }
 
-// One title per page, no label above it (the label only repeated the title)
-export function PageHero({ title, intro, children }: { title: ReactNode; intro: ReactNode; children?: ReactNode }) {
+// Page top: a "// label", then one title. No extra line under the title.
+export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
   return (
     <section className="border-b border-line pt-12 pb-14 sm:pt-20 sm:pb-20">
       <Container>
         {/* Each piece pops up on page load, one after another (same .hero-pop animation as the Home hero) */}
-        <h1 style={{ "--d": "0ms" } as React.CSSProperties} className="hero-pop max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
-        <p style={{ "--d": "140ms" } as React.CSSProperties} className="hero-pop mt-5 max-w-3xl text-lg leading-relaxed text-body text-pretty sm:text-xl">{intro}</p>
-        {children && <div style={{ "--d": "280ms" } as React.CSSProperties} className="hero-pop mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
+        <div style={{ "--d": "0ms" } as React.CSSProperties} className="hero-pop">
+          <Eyebrow>{eyebrow}</Eyebrow>
+        </div>
+        <h1 style={{ "--d": "120ms" } as React.CSSProperties} className="hero-pop max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
+        {children && <div style={{ "--d": "260ms" } as React.CSSProperties} className="hero-pop mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </Container>
     </section>
   );

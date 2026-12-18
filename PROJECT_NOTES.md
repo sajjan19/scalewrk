@@ -45,7 +45,7 @@ Every "Book a call" button links to `/book-a-call` (`bookingHref` in site.ts). O
 
 ## 3. Design direction: A, "Signal" (light)
 
-> **Colours since 2026-12-17 (later the same day):** blue is the main colour (#60a5fa for links and highlighted words; solid #2563eb "Book a call" buttons with white text) and green (#4ade80) is the second colour: the hero glow and terminal glow, the terminal prompt, and the section labels. Section labels look like code comments ("// what we do", green, monospace, lowercase; `.eyebrow-code`). No gradients in text; the S logo is #3b82f6 to #22c55e. Page tops have one title only (no label above it). Token names: `--color-violet` is the blue gradient start and `--color-blue` is the green gradient end.
+> **Colours since 2026-12-17 (later the same day):** blue is the main colour (#60a5fa for links and highlighted words; solid #2563eb "Book a call" buttons with white text) and green (#4ade80) is the second colour: the hero glow and terminal glow, the terminal prompt, and the section labels. Section labels look like code comments ("// what we do", green, monospace, lowercase; `.eyebrow-code`). No gradients in text; the S logo is #3b82f6 to #22c55e. Page tops (PageHero) show the "// label" and one title, with no line under the title. Token names: `--color-violet` is the blue gradient start and `--color-blue` is the green gradient end.
 >
 > **Replaced on 2026-12-17 by the Cascadia theme:** dark only (page #09090b, cards #0f1012, every other section #15161a), the purple-to-blue logo gradient as the accent (#8b4dff to #2f7dff; links #8b7cff), Geist. Hero: faint line grid with a purple and blue glow and the terminal box (HeroTerminal.tsx) instead of the night sky and bridge. Purple-to-blue S logo, wordmark "scalewrk.ai", purple-to-blue reading-progress line under the header. Token names in globals.css were kept (`text-ink` is now the light text colour). The table below is the old light theme, kept for reference.
 
@@ -155,7 +155,7 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 ---
 
 ## 8. Change log
-- **2026-12-17:** Blue main colour with green second colour (after trying black and white, green, cyan, terminal green, indigo and cyan, and single blue). Green terminal prompt, green "// code comment" section labels, solid blue headline words (no text gradients), green hero glow, label above page titles removed.
+- **2026-12-17:** Blue main colour with green second colour (after trying black and white, green, cyan, terminal green, indigo and cyan, and single blue). Green terminal prompt, green "// code comment" section labels, solid blue headline words (no text gradients), green hero glow, line under the main page titles removed (Startups, Candidates, Roles, About, Jobs).
 - **2026-12-17:** Cascadia layout kept, teal swapped back to scalewrk purple and blue; the S is a purple-to-blue gradient again.
 - **2026-12-17:** Cascadia theme live (dark, electric teal, terminal hero; bridge, stars and purple removed). Logo wordmark now "scalewrk.ai". TikTok logo wordmark made white for the dark background.
 - **2026-10-10:** Initial build: all pages, components, SEO, social images, forms, and notes. Pushed to GitHub.
