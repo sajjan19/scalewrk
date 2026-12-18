@@ -32,7 +32,7 @@ export function Footer() {
         <defs>
           <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#1c39bb" />
-            <stop offset="1" stopColor="#22c55e" />
+            <stop offset="1" stopColor="#00a693" />
           </linearGradient>
         </defs>
       </svg>
@@ -53,7 +53,7 @@ export function Footer() {
             href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}
             className="rise mt-3 flex w-fit items-center gap-3 text-white link-gradient"
           >
-            <PhoneIcon className="h-4 w-4" stroke="#22c55e" />
+            <PhoneIcon className="h-4 w-4" stroke="#00a693" />
             {site.phone}
           </a>
         </div>

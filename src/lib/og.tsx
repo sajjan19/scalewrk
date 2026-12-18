@@ -28,7 +28,7 @@ export async function ogImage({ eyebrow, title }: { eyebrow: string; title: stri
           padding: "64px 72px",
           backgroundColor: "#09090b",
           backgroundImage:
-            "radial-gradient(circle at 92% 0%, rgba(28,57,187,0.45), rgba(9,9,11,0) 45%), radial-gradient(circle at 100% 100%, rgba(34,197,94,0.2), rgba(9,9,11,0) 40%)",
+            "radial-gradient(circle at 92% 0%, rgba(28,57,187,0.45), rgba(9,9,11,0) 45%), radial-gradient(circle at 100% 100%, rgba(0,166,147,0.2), rgba(9,9,11,0) 40%)",
           color: "white",
           fontFamily: "Geist",
         }}

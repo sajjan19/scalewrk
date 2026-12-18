@@ -13,7 +13,7 @@ export function LogoMark({ className = "h-7 w-auto", glow = false }: { className
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#1c39bb" />
-          <stop offset="1" stopColor="#22c55e" />
+          <stop offset="1" stopColor="#00a693" />
         </linearGradient>
         {glow && (
           <>

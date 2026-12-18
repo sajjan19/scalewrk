@@ -94,7 +94,7 @@ export function Header() {
           {crumb && (
             <span className="ml-2.5 truncate font-mono text-sm text-muted sm:text-base">
               <span aria-hidden="true">/ </span>
-              <span className="text-[#4ade80]">{crumb}</span>
+              <span className="text-[#00a693]">{crumb}</span>
             </span>
           )}
         </div>

@@ -18,7 +18,7 @@
   --color-brand-dark: #8199f7; /* lighter Persian blue for hover and small text */
   --color-brand-soft: rgb(28 57 187 / 0.2);
   --color-violet: #6a86f5; /* gradient start: blue, the primary colour (names kept from the old purple and blue) */
-  --color-blue: #4ade80; /* gradient end: green, the secondary colour */
+  --color-blue: #00a693; /* gradient end: Persian green, the secondary colour */
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -40,7 +40,7 @@ body {
   --color-brand-dark: #8199f7;
   --color-brand-soft: rgb(28 57 187 / 0.2);
   --color-violet: #6a86f5;
-  --color-blue: #4ade80;
+  --color-blue: #00a693;
 }
 
 ::selection {
@@ -52,7 +52,7 @@ body {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   text-transform: lowercase;
-  color: #4ade80; /* green, like the terminal prompt */
+  color: #00a693; /* Persian green, like the terminal prompt */
 }
 .eyebrow-code::before {
   content: "// ";
@@ -860,7 +860,7 @@ body[data-menu="open"] .mobile-book-bar {
 }
 .brand-glow {
   background:
-    radial-gradient(ellipse 65% 60% at 50% 0%, rgb(34 197 94 / 0.18), transparent 70%);
+    radial-gradient(ellipse 65% 60% at 50% 0%, rgb(0 166 147 / 0.18), transparent 70%);
 }
 
 /* Hero terminal (HeroTerminal.tsx): the text scales with the box so the longest line always fits, up to 14px */
@@ -911,7 +911,7 @@ body[data-menu="open"] .mobile-book-bar {
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: #4ade80; /* solid green, no gradient */
+  background: #00a693; /* solid Persian green, no gradient */
   transform: scaleX(0);
   transform-origin: left;
 }
