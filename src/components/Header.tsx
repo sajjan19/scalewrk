@@ -37,7 +37,8 @@ function crumbFor(pathname: string) {
 }
 
 // What is right under the nav bar: whether it's dark (the Home hero, a city photo, the footer)
-// and, on Home, the name of the section being read (its "// label"), so the bar can show "/ what we do"
+// and the name of the section being read (its "// label"), so the bar can show "/ what we do".
+// The page's own top section (the one with the h1) doesn't count: there the page name is enough.
 function useBehind(pathname: string) {
   const [dark, setDark] = useState(true);
   const [section, setSection] = useState<string | null>(null);
@@ -47,7 +48,9 @@ function useBehind(pathname: string) {
       frame = 0;
       const el = document.elementFromPoint(window.innerWidth / 2, 72);
       setDark(!!el?.closest(".theme-dark, footer"));
-      const label = pathname === "/" ? el?.closest("section")?.querySelector(".eyebrow-code")?.textContent : null;
+      // The section being read is the one filling most of the screen: look 40% of the way down, not just under the bar
+      const sec = document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.4)?.closest("section");
+      const label = sec && !sec.querySelector("h1") ? sec.querySelector(".eyebrow-code")?.textContent : null;
       setSection(label ? label.trim().toLowerCase() : null);
     };
     const onScroll = () => {
@@ -69,8 +72,9 @@ export function Header() {
   const pathname = usePathname();
   // See-through nav bar: dark glass over dark sections, white glass over white ones
   const { dark: onDark, section } = useBehind(pathname);
-  // Where the visitor is: the page name, or on Home the section they've scrolled to (nothing at the top)
-  const crumb = crumbFor(pathname) ?? section;
+  // Where the visitor is: the page name, then the section they've scrolled to ("/ about / our team").
+  // Home has no page name, so it shows just the section (nothing at the top)
+  const page = crumbFor(pathname);
   // The mobile menu remembers which page it was opened on, so it closes itself after navigating
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -124,11 +128,25 @@ export function Header() {
         >
           <Logo />
         </Link>
-          {/* Where the visitor is: "scalewrk.ai / for startups", or "/ what we do" while scrolling Home */}
-          {crumb && (
+          {/* Where the visitor is: "scalewrk.ai / for startups / how we compare", or "/ what we do" while scrolling Home */}
+          {(page || section) && (
             <span className="ml-2.5 truncate font-mono text-sm text-muted sm:text-base">
-              <span aria-hidden="true">/ </span>
-              <span className="text-green">{crumb}</span>
+              {page && (
+                <>
+                  <span aria-hidden="true">/ </span>
+                  {/* Phones: only the section while scrolling, so it isn't cut off */}
+                  <span className={section ? "hidden sm:inline" : "text-green"}>{page}</span>
+                </>
+              )}
+              {section && (
+                <>
+                  <span aria-hidden="true">
+                    {page && <span className="hidden sm:inline"> /</span>}
+                    {page ? " " : "/ "}
+                  </span>
+                  <span className="text-green">{section}</span>
+                </>
+              )}
             </span>
           )}
         </div>

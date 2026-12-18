@@ -20,7 +20,7 @@ export type Testimonial = {
   example: boolean;
 };
 
-export const showExampleTestimonials = true;
+export const showExampleTestimonials = false; // hidden until there are real testimonials
 
 export const testimonials: Testimonial[] = [
   {
