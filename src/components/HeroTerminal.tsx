@@ -144,7 +144,7 @@ export function HeroTerminal({ className = "" }: { className?: string }) {
                   <Fragment key={value}>
                     {index > 0 ? (
                       <span aria-hidden="true" className="text-muted">
-                        {key === "covers" || key === "based" ? " and " : ", "}
+                        {key === "covers" || key === "based" ? " & " : ", "}
                       </span>
                     ) : null}
                     {value}
