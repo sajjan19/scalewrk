@@ -36,9 +36,9 @@ export default function ShareProfilePage() {
             Tell us about you and what you want next. It takes about two minutes.
           </p>
 
-          <ul className="mt-8 space-y-3">
+          <ul className="mt-8 divide-y divide-line border-y border-line">
             {next.map((item) => (
-              <li key={item.title} className="flex items-start gap-3 rounded-2xl border border-line p-4">
+              <li key={item.title} className="flex items-start gap-3 py-4">
                 <IconBadge icon={item.icon} size="sm" />
                 <span>
                   <span className="block font-semibold">{item.title}</span>

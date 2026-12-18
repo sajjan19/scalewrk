@@ -197,7 +197,6 @@ export default function Home() {
           <SectionHeading
             eyebrow="Why Scalewrk"
             title="Recruiting that knows engineering"
-            intro="Tech and sales roles. Startups only. Every search run by a co-founder."
           />
           <Link href="/startups#compare" className="shrink-0 font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
             See how we compare
@@ -250,7 +249,7 @@ export default function Home() {
       {showRolePreview && (
       <Section className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="Roles we hire" title="Engineering and sales roles" intro="From AI engineers to founding account executives. Need a different role? We can hire for that too." />
+          <SectionHeading eyebrow="Roles we hire" title="Engineering and sales roles" />
           <SeeAllRolesLink />
         </div>
         <RoleTiles />
@@ -261,7 +260,7 @@ export default function Home() {
       {hasOpenJobs && (
       <Section tone={showRolePreview ? "mist" : "white"} className="theme-engineer">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="Latest jobs" title="Startups hiring now" intro="The newest roles we're hiring for." />
+          <SectionHeading eyebrow="Latest jobs" title="Startups hiring now" />
           <Link href="/jobs" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
             View all jobs <Arrow />
           </Link>

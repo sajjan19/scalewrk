@@ -66,11 +66,11 @@ export default function EngineersPage() {
       {/* What you can count on */}
       <Section tone="mist">
         <SectionHeading eyebrow="What you can count on" title="Recruiting that respects your time" />
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
           {promises.map((item) => (
-            <li key={item.text} className="flex items-start gap-3 rounded-2xl bg-surface p-5 ring-1 ring-line">
+            <li key={item.text} className="flex items-start gap-3 border-t border-line py-5">
               <IconBadge icon={item.icon} size="sm" />
-              <span className="text-[15px] leading-relaxed text-body">{item.text}</span>
+              <span className="text-lg leading-relaxed text-body">{item.text}</span>
             </li>
           ))}
           {/* Shortcut to the jobs board (fills the last grid spot, only while there are jobs) */}
@@ -78,18 +78,11 @@ export default function EngineersPage() {
           <li>
             <Link
               href="/jobs"
-              className="lift group flex h-full items-start gap-3 rounded-2xl border border-brand/20 bg-brand-soft p-5 hover:border-brand/40 hover:shadow-[0_10px_30px_-15px_rgba(79,70,229,0.35)]"
+              className="group flex h-full items-start gap-3 border-t border-line py-5"
             >
-              <span className="btn-brand flex h-9 w-9 flex-none items-center justify-center rounded-lg">
-                <Briefcase className="h-4.5 w-4.5" aria-hidden="true" />
-              </span>
+              <Briefcase className="mt-1 h-5 w-5 flex-none text-brand" aria-hidden="true" />
               <span className="flex-1">
-                <span className="flex items-center justify-between gap-2 font-semibold text-ink">
-                  View all jobs
-                  <span className="text-brand">
-                    <Arrow />
-                  </span>
-                </span>
+                <span className="font-semibold text-brand underline decoration-brand/30 underline-offset-4 group-hover:decoration-brand">View all jobs</span>
                 <span className="mt-0.5 block text-sm leading-relaxed text-body">
                   {realJobs > 0
                     ? `${realJobs} open ${realJobs === 1 ? "role" : "roles"} at startups across the US and Canada`

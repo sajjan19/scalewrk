@@ -84,19 +84,16 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 export function SectionHeading({
   eyebrow,
   title,
-  intro,
   className = "",
 }: {
   eyebrow?: string;
   title: ReactNode;
-  intro?: ReactNode;
   className?: string;
 }) {
   return (
     <div className={`max-w-4xl ${className}`}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-      {intro && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-body text-pretty">{intro}</p>}
     </div>
   );
 }
@@ -148,11 +145,11 @@ export function CheckIcon() {
 
 export function CheckList({ items, className = "" }: { items: ReactNode[]; className?: string }) {
   return (
-    <ul className={`space-y-3 ${className}`}>
+    // Plain lines, no check marks
+    <ul className={`space-y-2 ${className}`}>
       {items.map((item, i) => (
-        <li key={i} className="flex gap-3 leading-relaxed text-body">
-          <CheckIcon />
-          <span>{item}</span>
+        <li key={i} className="leading-relaxed text-body">
+          {item}
         </li>
       ))}
     </ul>

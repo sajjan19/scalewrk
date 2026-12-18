@@ -1,7 +1,6 @@
 import { CalendlyEmbed } from "@/components/CalendlyEmbed";
 import { Rocket, UserRound } from "lucide-react";
 import { CheckList, Container, Eyebrow } from "@/components/ui";
-import { IconBadge } from "@/components/visuals";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -32,7 +31,7 @@ export default function BookACallPage() {
               {
                 icon: Rocket,
                 theme: "theme-startup",
-                audience: "For Startups",
+                audience: "For startups",
                 title: "Hiring engineers or sales?",
                 intro: "What helps us get started:",
                 points: [
@@ -46,7 +45,7 @@ export default function BookACallPage() {
               {
                 icon: UserRound,
                 theme: "theme-engineer",
-                audience: "For Candidates",
+                audience: "For candidates",
                 title: "Looking for your next role?",
                 intro: "What helps us find your fit:",
                 points: [
@@ -58,15 +57,10 @@ export default function BookACallPage() {
                 ],
               },
             ].map((c) => (
-              // Same card style as "What we do" on the Home page
-              <div key={c.title} className={`flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-8 ${c.theme}`}>
-                <div className="flex items-center gap-4">
-                  <IconBadge icon={c.icon} size="lg" />
-                  <div>
-                    <p className="text-sm font-medium text-brand">{c.audience}</p>
-                    <p className="text-xl leading-tight font-semibold tracking-tight">{c.title}</p>
-                  </div>
-                </div>
+              // Same plain style as "What we do" on the Home page: a line on top, no card
+              <div key={c.title} className={`flex flex-col border-t border-line pt-6 ${c.theme}`}>
+                <p className="font-medium text-muted">{c.audience}</p>
+                <p className="mt-1 text-xl leading-tight font-semibold tracking-tight">{c.title}</p>
                 <p className="mt-5 text-sm text-muted">{c.intro}</p>
                 <CheckList items={c.points} className="mt-3" />
               </div>
