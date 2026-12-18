@@ -1,5 +1,5 @@
 import { Checkbox, Field, Form, Select, TextArea } from "@/components/Form";
-import { Container, Eyebrow } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -18,7 +18,6 @@ export default function TestimonialPage() {
   return (
     <section className="pt-12 pb-20 sm:pt-20 sm:pb-28">
       <Container className="max-w-2xl">
-        <Eyebrow>Share your experience</Eyebrow>
         <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
           How was working with <span className="text-gradient">Scalewrk</span>?
         </h1>

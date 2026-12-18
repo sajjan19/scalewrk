@@ -4,7 +4,7 @@ export const markPoints = "192,0 192,60 80,105 192,145 192,205 0,274 0,212 107,1
 
 // Standalone SVG string, used by the favicon and social preview images.
 export const markSvg = (size = 274) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${markViewBox}" height="${size}" width="${Math.round((size * 192) / 274)}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a2ff5"/><stop offset="1" stop-color="#0d6efd"/></linearGradient></defs><polygon points="${markPoints}" fill="url(#g)"/></svg>`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${markViewBox}" height="${size}" width="${Math.round((size * 192) / 274)}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><polygon points="${markPoints}" fill="url(#g)"/></svg>`;
 
 export const markDataUri = (size?: number) =>
   `data:image/svg+xml;base64,${Buffer.from(markSvg(size)).toString("base64")}`;

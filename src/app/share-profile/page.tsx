@@ -4,7 +4,7 @@ import { Lock, MessageSquare, Phone } from "lucide-react";
 import { AppliedJob } from "@/components/AppliedJob";
 import { PrimaryRole } from "@/components/PrimaryRole";
 import { Field, FileField, Form, Select, TextArea } from "@/components/Form";
-import { Container, Eyebrow } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { IconBadge } from "@/components/visuals";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -28,7 +28,6 @@ export default function ShareProfilePage() {
     <section className="theme-engineer pt-12 pb-20 sm:pt-20 sm:pb-28">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
-          <Eyebrow>For candidates</Eyebrow>
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             Share your <span className="text-gradient">profile</span>.
           </h1>

@@ -93,7 +93,6 @@ export default function StartupsPage() {
   return (
     <div className="theme-startup">
       <PageHero
-        eyebrow="For founders and CEOs"
         title={
           <>
             Your hiring partner from <span className="text-gradient">seed to scale</span>.

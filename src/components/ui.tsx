@@ -81,7 +81,7 @@ export function Section({
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="mb-3 text-sm font-medium text-brand">{children}</p>;
+  return <p className="eyebrow-code mb-3">{children}</p>;
 }
 
 export function SectionHeading({
@@ -104,17 +104,15 @@ export function SectionHeading({
   );
 }
 
-export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: ReactNode; intro: ReactNode; children?: ReactNode }) {
+// One title per page, no label above it (the label only repeated the title)
+export function PageHero({ title, intro, children }: { title: ReactNode; intro: ReactNode; children?: ReactNode }) {
   return (
     <section className="border-b border-line pt-12 pb-14 sm:pt-20 sm:pb-20">
       <Container>
         {/* Each piece pops up on page load, one after another (same .hero-pop animation as the Home hero) */}
-        <div style={{ "--d": "0ms" } as React.CSSProperties} className="hero-pop">
-          <Eyebrow>{eyebrow}</Eyebrow>
-        </div>
-        <h1 style={{ "--d": "120ms" } as React.CSSProperties} className="hero-pop max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
-        <p style={{ "--d": "260ms" } as React.CSSProperties} className="hero-pop mt-5 max-w-3xl text-lg leading-relaxed text-body text-pretty sm:text-xl">{intro}</p>
-        {children && <div style={{ "--d": "400ms" } as React.CSSProperties} className="hero-pop mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
+        <h1 style={{ "--d": "0ms" } as React.CSSProperties} className="hero-pop max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
+        <p style={{ "--d": "140ms" } as React.CSSProperties} className="hero-pop mt-5 max-w-3xl text-lg leading-relaxed text-body text-pretty sm:text-xl">{intro}</p>
+        {children && <div style={{ "--d": "280ms" } as React.CSSProperties} className="hero-pop mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </Container>
     </section>
   );

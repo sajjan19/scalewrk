@@ -56,7 +56,7 @@ function Prompt({ platform }: { platform: Platform }) {
   }
   return (
     <span aria-hidden="true">
-      <span className="text-brand">visitor@scalewrk</span> <span className="text-[#7aa2f7]">~</span>{" "}
+      <span className="text-[#4ade80]">visitor@scalewrk</span> <span className="text-[#4ade80]">~</span>{" "}
       <span className="text-muted">%</span>{" "}
     </span>
   );
@@ -114,7 +114,7 @@ export function HeroTerminal({ className = "" }: { className?: string }) {
   return (
     <div
       className={cx(
-        "terminal-box min-w-0 overflow-hidden border text-left shadow-[0_0_90px_-24px_rgb(122_47_245/0.45)]",
+        "terminal-box min-w-0 overflow-hidden border text-left shadow-[0_0_90px_-24px_rgb(34_197_94/0.3)]",
         platform === "windows" && "rounded-lg border-white/10 bg-[#0c0c0c] text-[#cccccc]",
         platform === "linux" && "rounded-xl border-white/10 bg-[#1e1e1e] text-[#eeeeec]",
         platform === "mac" && "rounded-xl border-brand/20 bg-[#0b0c0e] text-ink",

@@ -12,7 +12,7 @@ export function StatsSection() {
   return (
     <section className="border-b border-line py-12 sm:py-16">
       <Container className="relative">
-        <p className="text-center text-sm font-medium text-brand">By the numbers</p>
+        <p className="eyebrow-code text-center">By the numbers</p>
         {preview && filled.length < stats.length && (
           <p className="mx-auto mt-2 w-fit rounded-full bg-amber-400/10 px-3 py-1 text-center text-xs font-medium text-amber-200 ring-1 ring-amber-400/30">
             Placeholder: these are example numbers, not real results yet

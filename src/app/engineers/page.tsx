@@ -38,7 +38,6 @@ export default function EngineersPage() {
   return (
     <div className="theme-engineer">
       <PageHero
-        eyebrow="For candidates"
         title={
           <>
             Find your <span className="text-gradient">next startup role</span>.

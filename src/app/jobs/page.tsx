@@ -16,7 +16,6 @@ export default function JobsPage() {
   return (
     <div className="theme-engineer">
       <PageHero
-        eyebrow="Jobs"
         title={
           <>
             Startups <span className="text-gradient">hiring now</span>.

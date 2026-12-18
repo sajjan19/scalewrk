@@ -58,7 +58,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Scalewrk"
         title={
           <>
             <span className="text-gradient">Meet the team</span> that matches startups with great people.

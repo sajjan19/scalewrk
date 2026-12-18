@@ -24,7 +24,6 @@ export default function RolesPage() {
   return (
     <div className="theme-startup">
       <PageHero
-        eyebrow="Roles we hire"
         title={
           <>
             The people who <span className="text-gradient">build</span> and <span className="text-gradient">sell</span> your product.

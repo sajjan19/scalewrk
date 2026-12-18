@@ -1,6 +1,6 @@
 import { CalendlyEmbed } from "@/components/CalendlyEmbed";
 import { Rocket, UserRound } from "lucide-react";
-import { CheckList, Container, Eyebrow } from "@/components/ui";
+import { CheckList, Container } from "@/components/ui";
 import { IconBadge } from "@/components/visuals";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -17,7 +17,6 @@ export default function BookACallPage() {
     <>
       <section id="book" className="scroll-mt-16 pt-12 pb-16 sm:pt-20">
         <Container>
-          <Eyebrow>Book a call</Eyebrow>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             Let&apos;s talk about <span className="text-gradient">your next hire</span> or{" "}
             <span className="text-gradient">your next role</span>.

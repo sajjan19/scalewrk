@@ -89,7 +89,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      {/* Background: Cascadia's look, a faint line grid that fades out downwards with a soft purple and blue glow on top */}
+      {/* Background: Cascadia's look, a faint line grid that fades out downwards with a soft green glow on top */}
       <section className="relative overflow-hidden border-b border-line">
         <div aria-hidden="true" className="line-grid absolute inset-0" />
         <div aria-hidden="true" className="brand-glow absolute inset-0" />

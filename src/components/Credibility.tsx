@@ -16,7 +16,7 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
     <section className={`border-b border-line py-6 sm:py-8 ${className}`}>
       {/* Small label centered above the logos, so they don't read as clients */}
       <Container>
-        <p className="text-center text-sm font-medium text-brand">Where our team has recruited</p>
+        <p className="eyebrow-code text-center">our team has recruited for</p>
         {/* Screen readers get the plain list once; the moving logos are just for show */}
         <ul className="sr-only">
           {companies.map((c) => (
