@@ -40,6 +40,11 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
           ))}
         </div>
       </div>
+      <Container>
+        <p className="mt-5 text-center font-mono text-sm text-muted sm:text-base">
+          Clients include <span className="text-ink">VC-backed startups</span>.
+        </p>
+      </Container>
     </section>
   );
 }
