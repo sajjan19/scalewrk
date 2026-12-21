@@ -12,12 +12,11 @@ export const site = {
   name: "Scalewrk",
   legalName: "Scalewrk Talent Inc.", // incorporated in BC, Dec 2026
   founded: 2026,
-  basedIn: "Vancouver",
+  basedIn: "Seattle & Vancouver",
   // Live domain: used for link previews, canonical URLs and the sitemap
   url: "https://scalewrk.ai",
   email: "info@scalewrk.ai",
-  // PLACEHOLDER: fake number (555-01xx numbers are reserved for fiction). Replace with your real one.
-  phone: "(555) 555-0123",
+  phone: "(604) 614-4275",
   tagline: "Built to Scale. Powered by Talent.",
   description:
     "Scalewrk is a startup tech recruiter for growing companies across the US and Canada. We hire engineers and sales teams, from AI/ML and backend to account executives, from pre-seed to Series C and beyond.",
@@ -26,7 +25,7 @@ export const site = {
   // e.g. "https://calendly.com/scalewrk/intro-call"
   calendlyUrl: "https://calendly.com/PLACEHOLDER",
 
-  // PLACEHOLDER: replace with your real profile links
+  // PLACEHOLDER: replace with your real profile links.
   social: {
     linkedin: "https://www.linkedin.com/company/scalewrk",
     x: "https://x.com/PLACEHOLDER",

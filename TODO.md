@@ -71,7 +71,7 @@ Order (and which card pays):
 - [ ] **X (Twitter) URL**: `site.ts` → `social.x`. Used in the footer.
 - [ ] **Instagram URL**: `site.ts` → `social.instagram`. Used in the footer.
 - [ ] **Facebook URL**: `site.ts` → `social.facebook`. Used in the footer.
-- [ ] **Phone number**: replace the fake `(555) 555-0123` in `site.ts` → `phone`. Used in the footer and on the Contact page. Once it's real, it can also go in the /meet contact card (`public/scalewrk.vcf`).
+- [x] **Phone number**: (604) 614-4275 in `site.ts` → `phone`, used in the footer and on Contact. Optional: add it to the /meet contact card (`public/scalewrk.vcf`).
 - [x] **Deploy to Vercel**: live at https://scalewrk.vercel.app
 - [x] **Connect domain**: scalewrk.ai is live
 
@@ -89,11 +89,12 @@ Nothing on the site explains it yet. Copy to add once the two questions below ar
 - [ ] **Question 2:** how does the AI search LinkedIn? LinkedIn bans scraping and most automated tools. If it isn't an approved tool, write "AI searches for people who match" instead.
 
 ### Quick fixes
-- [ ] Hide the fake phone number and the X, Instagram and Facebook links until they're real.
+- [x] Real phone number added, (604) 614-4275.
+- [ ] Hide the X, Instagram and Facebook links until they're real.
 - [ ] Privacy page says the site runs on Vercel. It's Cloudflare now, with Cloudflare Web Analytics.
-- [ ] Use the same location everywhere: About says "Vancouver", the Home terminal says "Seattle & Vancouver".
+- [x] About now says "Seattle & Vancouver", like the Home terminal.
 - [ ] Trim each founder's interests to 3 or 4.
-- [ ] Add security headers (the live site sends none).
+- [x] Security headers added in `public/_headers` (check them on the live site after the next push).
 
 ### Decide with Punit
 - [ ] **Focus:** lead with AI and engineering for venture-backed startups, with sales second, and stop advertising "any other role"?

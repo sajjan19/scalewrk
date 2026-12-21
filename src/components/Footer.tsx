@@ -49,7 +49,7 @@ export function Footer() {
             {site.email}
           </a>
           <a
-            href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}
+            href={`tel:+1${site.phone.replace(/\D/g, "")}`}
             className="rise mt-3 flex w-fit items-center gap-3 text-white link-gradient"
           >
             <PhoneIcon className="h-4 w-4" stroke="#00a693" />

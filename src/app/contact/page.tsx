@@ -29,7 +29,7 @@ export default function ContactPage() {
                 {site.email}
               </a>
               <a
-                href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}
+                href={`tel:+1${site.phone.replace(/\D/g, "")}`}
                 className="rise flex w-fit items-center gap-3 font-medium text-brand hover:text-brand-dark"
               >
                 <PhoneIcon stroke="#00a693" />
