@@ -39,19 +39,19 @@ const whatWeDo = [
     icon: Rocket,
     theme: "theme-startup",
     audience: "For Startups",
-    title: "We hire your team for you",
-    body: ["AI and engineering roles first, then sales", "We find and screen every candidate", "We help you close the offer"],
+    title: "Build your next great team.",
+    body: ["Specialized engineering, AI and go-to-market recruitment", "AI-powered sourcing and personalized screening", "End-to-end recruitment, from kickoff to signed offer"],
     href: "/startups",
-    link: "How we work with startups",
+    link: "Partner with us",
   },
   {
     icon: UserRound,
     theme: "theme-engineer",
     audience: "For Candidates",
-    title: "We find your next startup",
-    body: ["We learn what you want next", "We match you with startups that fit", "We guide you through every step"],
+    title: "Make your next career move count.",
+    body: ["Access opportunities at venture-backed startups", "Personalized matching based on your career goals", "Dedicated support throughout your interview journey"],
     href: "/engineers",
-    link: "How we work with candidates",
+    link: "Explore opportunities",
   },
 ];
 
@@ -146,7 +146,7 @@ export default function Home() {
 
       {/* What we do */}
       <Section tone="mist">
-        <SectionHeading eyebrow="What we do" title="We bring startups and great people together" />
+        <SectionHeading eyebrow="What we do" title="Connecting ambitious startups with exceptional talent." />
         {/* Side by side on every screen. Phones: icon above the title and smaller text so two cards fit */}
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4">
           {whatWeDo.map((item) => (
