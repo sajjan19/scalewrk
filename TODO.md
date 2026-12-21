@@ -75,6 +75,37 @@ Order (and which card pays):
 - [x] **Deploy to Vercel**: live at https://scalewrk.vercel.app
 - [x] **Connect domain**: scalewrk.ai is live
 
+## Website audit follow-ups (2026-12-21, from Claude's audit and ChatGPT's audit)
+
+Email, Calendly, Formspree, the phone number, the social links and the privacy page come first. They're listed under "Email on the domain", "Before launch" and "Legal".
+
+### Explain "AI-powered sourcing"
+Nothing on the site explains it yet. Copy to add once the two questions below are answered:
+- [ ] **For Startups, "Find people" step:** "AI searches LinkedIn and ranks the best matches" and "Punit screens every one before you see them".
+- [ ] **For Startups FAQ, "How do you use AI?":** "AI searches LinkedIn and ranks profiles against your role, so we find strong people faster. Punit then screens every candidate himself. AI never decides who makes your shortlist."
+- [ ] **Share profile:** replace "A real person reviews it. No bots." with "A real person reviews it. AI never turns you down."
+- [ ] **Privacy:** "We use AI to search public LinkedIn profiles and rank them against a role. A person makes every decision about who we contact or put forward."
+- [ ] **Question 1:** does a person look at the profiles AI ranks low, and does AI ever sort the ones people send in? If it filters anyone out by itself, soften the promises above.
+- [ ] **Question 2:** how does the AI search LinkedIn? LinkedIn bans scraping and most automated tools. If it isn't an approved tool, write "AI searches for people who match" instead.
+
+### Quick fixes
+- [ ] Hide the fake phone number and the X, Instagram and Facebook links until they're real.
+- [ ] Privacy page says the site runs on Vercel. It's Cloudflare now, with Cloudflare Web Analytics.
+- [ ] Use the same location everywhere: About says "Vancouver", the Home terminal says "Seattle & Vancouver".
+- [ ] Trim each founder's interests to 3 or 4.
+- [ ] Add security headers (the live site sends none).
+
+### Decide with Punit
+- [ ] **Focus:** lead with AI and engineering for venture-backed startups, with sales second, and stop advertising "any other role"?
+- [ ] **Recent placements:** bring back Equall and LoanCrate (removed 2026-12-03)? They came through Paraform, so check permission and label them as the team's experience, not Scalewrk clients.
+- [ ] **How clients pay:** upfront fee or not, replacement guarantee and exclusivity. Then add them to the FAQ.
+- [ ] Do candidates pay nothing? If so, say it on For Candidates.
+
+### Design
+- [ ] Add a founders section to Home.
+- [ ] Add a short "Roles we hire" section to Home.
+- [ ] Add one or two sentences under the For Startups headline.
+
 ## Founder info (`src/content/founders.ts`)
 
 - [x] Punit: other companies recruited for (TikTok, PayPal, Sully.ai)
