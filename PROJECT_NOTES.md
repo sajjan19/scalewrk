@@ -159,6 +159,7 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 ---
 
 ## 8. Change log
+- **2026-12-21:** The Home terminal now plays one example search (search and rank by AI, screening by Punit, then a shortlist) instead of listing facts. It must stay labelled "example search", with no real names, companies or result numbers. Mandeep confirmed what the AI does: it searches LinkedIn and ranks profiles. Phones skip the three-person list. Lines and timing are in `src/components/HeroTerminal.tsx`. The line under the slogan now adds "We hire engineers and sales teams for startups."
 - **2026-12-17:** Blue main colour with green second colour (after trying black and white, green, cyan, terminal green, indigo and cyan, and single blue). Green terminal prompt, green "// code comment" section labels, solid blue headline words (no text gradients), green hero glow, line under the main page titles removed (Startups, Candidates, Roles, About, Jobs).
 - **2026-12-17:** Cascadia layout kept, teal swapped back to scalewrk purple and blue; the S is a purple-to-blue gradient again.
 - **2026-12-17:** Cascadia theme live (dark, electric teal, terminal hero; bridge, stars and purple removed). Logo wordmark now "scalewrk.ai". TikTok logo wordmark made white for the dark background.
