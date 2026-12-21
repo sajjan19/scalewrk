@@ -1,3 +1,4 @@
+import { CircleCheck, MapPin } from "lucide-react";
 import { Container, Section, SectionHeading } from "./ui";
 import { placements, showPlacements } from "@/content/clients";
 import { founders } from "@/content/founders";
@@ -53,12 +54,21 @@ export function PlacementsSection() {
   return (
     <Section>
       <SectionHeading eyebrow="Past placements" title="Roles our team has filled" />
-      <ul className="mt-10 divide-y divide-line border-y border-line">
+      {/* One panel split into columns (stacked on phones): role first, then the kind of company and where */}
+      <ul className="mt-10 grid overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-3">
         {placements.map((p) => (
-          <li key={p.role} className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-6">
-            <p className="text-lg font-semibold tracking-tight text-ink sm:text-2xl">{p.role}</p>
-            {(p.company || p.location) && (
-              <p className="text-body sm:text-right">{[p.company, p.location].filter(Boolean).join(", ")}</p>
+          <li key={p.role} className="flex flex-col border-line p-6 not-first:border-t sm:p-8 sm:not-first:border-t-0 sm:not-first:border-l">
+            <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
+              <CircleCheck className="h-4 w-4" aria-hidden="true" />
+              Filled
+            </p>
+            <p className="mt-3 text-xl leading-snug font-semibold tracking-tight text-ink sm:text-2xl">{p.role}</p>
+            {p.company && <p className="mt-3 text-body">{p.company}</p>}
+            {p.location && (
+              <p className="mt-1 inline-flex items-center gap-1.5 text-muted">
+                <MapPin className="h-4 w-4 text-brand" aria-hidden="true" />
+                {p.location}
+              </p>
             )}
           </li>
         ))}
