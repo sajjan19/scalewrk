@@ -96,7 +96,7 @@ Nothing on the site explains it yet. Copy to add once the two questions below ar
 - [x] Security headers added in `public/_headers` (check them on the live site after the next push).
 
 ### Decide with Punit
-- [ ] **Focus:** lead with AI and engineering for venture-backed startups, with sales second, and stop advertising "any other role"?
+- [x] **Focus:** decided 2026-12-21. Lead with AI and engineering, sales second, no "any other role". Main markets: Bay Area and New York (still hiring across the US and Canada).
 - [ ] **Recent placements:** bring back Equall and LoanCrate (removed 2026-12-03)? They came through Paraform, so check permission and label them as the team's experience, not Scalewrk clients.
 - [ ] **How clients pay:** upfront fee or not, replacement guarantee and exclusivity. Then add them to the FAQ.
 - [ ] Do candidates pay nothing? If so, say it on For Candidates.

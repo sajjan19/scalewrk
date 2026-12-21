@@ -28,7 +28,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Scalewrk | Startup Tech Recruiter for Growing Companies",
   description:
-    "Scalewrk is a startup tech recruiter for growing companies across the US and Canada. We hire engineers and sales teams, from AI/ML and backend to account executives, from pre-seed to Series C+.",
+    "Scalewrk is a startup recruiter for AI and engineering teams. We hire AI/ML, backend and founding engineers, plus sales teams, from pre-seed to Series C+. Focused on the San Francisco Bay Area and New York, hiring across the US and Canada.",
   path: "/",
   absoluteTitle: true,
 });
@@ -40,7 +40,7 @@ const whatWeDo = [
     theme: "theme-startup",
     audience: "For Startups",
     title: "We hire your team for you",
-    body: ["Tech and sales roles, plus any other role", "We find and screen every candidate", "We help you close the offer"],
+    body: ["AI and engineering roles first, then sales", "We find and screen every candidate", "We help you close the offer"],
     href: "/startups",
     link: "How we work with startups",
   },
@@ -66,8 +66,8 @@ const steps = [
 const reasons = [
   {
     icon: Sparkles,
-    title: "Tech and sales experts",
-    body: ["Engineers and salespeople are our specialty", "We can still hire for any role you need"],
+    title: "AI and engineering first",
+    body: ["AI and software engineers are our main focus", "We also hire sales teams for startups"],
     versus: "Big agencies are spread thin.",
   },
   {
@@ -231,7 +231,7 @@ export default function Home() {
       {showRolePreview && (
       <Section className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="Roles we hire" title="Engineering and sales roles" intro="From AI engineers to founding account executives. Need a different role? We can hire for that too." />
+          <SectionHeading eyebrow="Roles we hire" title="Engineering and sales roles" intro="From AI engineers to founding account executives." />
           <SeeAllRolesLink />
         </div>
         <RoleTiles />

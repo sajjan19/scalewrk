@@ -13,7 +13,7 @@ import { SquareTerminal } from "lucide-react";
 type Platform = "mac" | "windows" | "linux";
 
 const rows: [string, string[]][] = [
-  ["hires", ["engineering", "AI/ML", "sales"]],
+  ["hires", ["AI/ML", "engineering", "sales"]],
   ["stages", ["pre-seed → Series C+"]],
   ["clients", ["venture-backed startups"]],
   ["covers", ["US", "Canada"]],

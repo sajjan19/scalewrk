@@ -39,7 +39,7 @@ export function Footer() {
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs leading-relaxed">
-            Tech recruiting for growing startups across the US and Canada, from pre-seed through Series C and beyond.
+            AI and engineering recruiting for startups in the Bay Area, New York and across the US and Canada.
           </p>
           <a
             href={`mailto:${site.email}`}

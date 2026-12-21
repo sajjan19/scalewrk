@@ -19,7 +19,7 @@ export const site = {
   phone: "(604) 614-4275",
   tagline: "Built to Scale. Powered by Talent.",
   description:
-    "Scalewrk is a startup tech recruiter for growing companies across the US and Canada. We hire engineers and sales teams, from AI/ML and backend to account executives, from pre-seed to Series C and beyond.",
+    "Scalewrk is a startup recruiter for AI and engineering teams. We hire AI/ML, backend and founding engineers, plus sales teams, from pre-seed to Series C+. Focused on the San Francisco Bay Area and New York, hiring across the US and Canada.",
 
   // PLACEHOLDER: replace with your real Calendly event link,
   // e.g. "https://calendly.com/scalewrk/intro-call"

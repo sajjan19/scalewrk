@@ -42,7 +42,7 @@ const values = [
   {
     icon: HeartHandshake,
     title: "Here for the long run",
-    body: ["We learn your company once", "We keep showing up", "Your recruiter for every tech and sales hire"],
+    body: ["We learn your company once", "We keep showing up", "Your recruiter for every AI, engineering and sales hire"],
   },
 ];
 
@@ -50,8 +50,8 @@ const values = [
 const facts = [
   { icon: Flag, label: "Founded", value: String(site.founded) },
   { icon: MapPin, label: "Based in", value: site.basedIn },
-  { icon: Globe, label: "Hiring across", value: "US and Canada" },
-  { icon: UserRound, label: "Focus", value: "Tech and sales" },
+  { icon: Globe, label: "Main markets", value: "Bay Area & New York" },
+  { icon: UserRound, label: "Focus", value: "AI & engineering" },
 ];
 
 export default function AboutPage() {

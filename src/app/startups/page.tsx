@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Technical Recruiter for Growing Startups",
   description:
-    "An embedded technical recruiter for growing startups, pre-seed to Series C+. We hire engineers and sales teams. Book a call to talk through your roles.",
+    "A technical recruiter for startups in the San Francisco Bay Area, New York and across the US and Canada. We hire AI and software engineers, plus sales teams, from pre-seed to Series C+.",
   path: "/startups",
 });
 
@@ -33,11 +33,11 @@ const columns = ["In-house only", "Big agency", "Scalewrk"];
 
 const comparison: { label: string; values: [boolean, string][] }[] = [
   {
-    label: "Specializes in startup tech and sales",
+    label: "Specializes in startup hiring",
     values: [
       [false, "Hires for every role"],
       [false, "Every industry"],
-      [true, "Tech and sales at startups only"],
+      [true, "AI, engineering and sales at startups"],
     ],
   },
   {
@@ -69,11 +69,11 @@ const comparison: { label: string; values: [boolean, string][] }[] = [
 const faqs = [
   {
     q: "What roles do you hire for?",
-    a: "Engineering and sales. On the tech side: AI/ML, backend, frontend, data, hardware and engineering leaders. On the sales side: account executives, SDRs, customer success, RevOps, marketing and sales leaders. Tech and sales are our specialty, but we can hire for any role you need, like operations, finance or people.",
+    a: "Mostly AI and engineering: AI/ML, founding engineers, backend, frontend, data, hardware and engineering leaders. We also hire sales teams: account executives, SDRs, customer success, RevOps, marketing and sales leaders.",
   },
   {
     q: "Where are the startups you work with?",
-    a: "Across the US and Canada. We hire for remote, hybrid and in-office roles.",
+    a: "Our main focus is the San Francisco Bay Area and New York. We also hire across the rest of the US and Canada, for remote, hybrid and in-office roles.",
   },
   {
     q: "How fast will we see candidates?",
