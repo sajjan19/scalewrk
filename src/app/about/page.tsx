@@ -61,7 +61,7 @@ export default function AboutPage() {
         eyebrow="About Scalewrk"
         title={
           <>
-            <span className="text-gradient">Meet the team</span> that matches startups with great people.
+            <span className="text-gradient">Meet the Scalewrk team</span>.
           </>
         }
       />

@@ -188,7 +188,7 @@ export default function Home() {
       {/* How it works */}
       <Section className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="How it works" title="From first call to signed offer" />
+          <SectionHeading eyebrow="How it works" title="What happens after you book a call" />
           <Link href="/startups" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
             See the full process <Arrow />
           </Link>
@@ -203,7 +203,7 @@ export default function Home() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="Why Scalewrk"
-            title="Recruiting that knows engineering"
+            title="Why startups work with us"
           />
           <Link href="/startups#compare" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
             See how we compare <Arrow />

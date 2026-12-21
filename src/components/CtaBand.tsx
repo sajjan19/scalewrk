@@ -4,7 +4,7 @@ import { Arrow, CalendarIcon, Button, Container } from "./ui";
 // Dark "Book a call" band used at the bottom of most pages (stays dark on the white pages).
 // Pass `action` to use a different button (e.g. "Share your profile" on candidate pages).
 export function CtaBand({
-  title = "Ready to grow your team?",
+  title = "Hiring? Let's talk.",
   body = "Tell us what you're building and we'll help you find the people to build and sell it.",
   action,
 }: {

@@ -57,7 +57,7 @@ export default function EngineersPage() {
 
       {/* How it works */}
       <Section>
-        <SectionHeading eyebrow="How we work" title="From profile to offer" />
+        <SectionHeading eyebrow="How we work" title="What happens after you share your profile" />
         <div className="mt-12">
           <ProcessCards steps={steps} cols={4} />
         </div>
@@ -65,7 +65,7 @@ export default function EngineersPage() {
 
       {/* What you can count on */}
       <Section tone="mist">
-        <SectionHeading eyebrow="What you can count on" title="Recruiting that respects your time" />
+        <SectionHeading eyebrow="What you can count on" title="What to expect from us" />
         <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {promises.map((item) => (
             <li key={item.text} className="flex items-start gap-3 rounded-2xl bg-surface p-5 ring-1 ring-line">
@@ -103,7 +103,7 @@ export default function EngineersPage() {
       </Section>
 
       <CtaBand
-        title="Ready for your next role?"
+        title="Looking for a new role?"
         body="Share your profile. It takes about two minutes."
         action={{ href: "/share-profile", label: "Share your profile" }}
       />
