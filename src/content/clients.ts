@@ -17,7 +17,7 @@ export type Placement = {
 export const showPlacements = true;
 
 export const placements: Placement[] = [
-  { role: "Founding Engineer", company: "Seed-stage AI startup", location: "New York" },
-  { role: "Staff Software Engineer, Platform", company: "Series B fintech", location: "Remote" },
-  { role: "Senior Engineering Manager", company: "Series B enterprise AI startup", location: "Remote" },
+  { role: "Founding Engineer", company: "Seed-stage AI startup", location: "New York, USA" },
+  { role: "Staff Software Engineer, Platform", company: "Series B fintech", location: "Remote, USA" },
+  { role: "Senior Engineering Manager", company: "Series B enterprise AI startup", location: "Remote, USA" },
 ];
