@@ -10,14 +10,15 @@
 
 export type Placement = {
   role: string;
-  company?: string; // broad description, e.g. "Series B fintech". Leave out if not confirmed
+  stage?: string; // e.g. "Series B". Leave out if not confirmed
+  industry?: string; // broad, e.g. "Fintech"
   location?: string; // e.g. "Remote"
 };
 
 export const showPlacements = true;
 
 export const placements: Placement[] = [
-  { role: "Founding Engineer", company: "Seed-stage AI startup", location: "New York, USA" },
-  { role: "Staff Software Engineer, Platform", company: "Series B fintech", location: "Remote, USA" },
-  { role: "Senior Engineering Manager", company: "Series B enterprise AI startup", location: "Remote, USA" },
+  { role: "Founding Engineer", stage: "Seed", industry: "AI", location: "New York, USA" },
+  { role: "Staff Software Engineer, Platform", stage: "Series B", industry: "Fintech", location: "Remote, USA" },
+  { role: "Senior Engineering Manager", stage: "Series B", industry: "Enterprise AI", location: "Remote, USA" },
 ];

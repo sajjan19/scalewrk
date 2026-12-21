@@ -1,4 +1,4 @@
-import { CircleCheck, MapPin } from "lucide-react";
+import { Building2, CircleCheck, MapPin, Rocket } from "lucide-react";
 import { Container, Section, SectionHeading } from "./ui";
 import { placements, showPlacements } from "@/content/clients";
 import { founders } from "@/content/founders";
@@ -63,13 +63,21 @@ export function PlacementsSection() {
               Filled
             </p>
             <p className="mt-3 text-xl leading-snug font-semibold tracking-tight text-ink sm:text-2xl">{p.role}</p>
-            {p.company && <p className="mt-3 text-body">{p.company}</p>}
-            {p.location && (
-              <p className="mt-1 inline-flex items-center gap-1.5 text-muted">
-                <MapPin className="h-4 w-4 text-brand" aria-hidden="true" />
-                {p.location}
-              </p>
-            )}
+            {/* Stage, industry and location, one per line, each with its own icon */}
+            <ul className="mt-4 space-y-1.5 text-body">
+              {[
+                { icon: Rocket, text: p.stage },
+                { icon: Building2, text: p.industry },
+                { icon: MapPin, text: p.location },
+              ]
+                .filter((f) => f.text)
+                .map((f) => (
+                  <li key={f.text} className="flex items-center gap-2">
+                    <f.icon className="h-4 w-4 flex-none text-brand" aria-hidden="true" />
+                    {f.text}
+                  </li>
+                ))}
+            </ul>
           </li>
         ))}
       </ul>
