@@ -931,7 +931,7 @@ body[data-menu="open"] .mobile-book-bar {
 }
 @keyframes terminal-typing {
   from { width: 0; }
-  to { width: 25ch; }
+  to { width: 16ch; }
 }
 @keyframes terminal-show {
   from { opacity: 0; }
@@ -941,16 +941,16 @@ body[data-menu="open"] .mobile-book-bar {
   50% { opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* The command types itself, then each line appears in turn (--t, set in HeroTerminal.tsx) and the cursor blinks */
+  /* The command types itself, then the answer appears and the cursor blinks */
   .typing {
     display: inline-block;
     overflow: hidden;
     vertical-align: bottom;
     white-space: nowrap;
-    animation: terminal-typing 1.1s steps(25) 0.9s both;
+    animation: terminal-typing 0.9s steps(16) 0.9s both;
   }
   .terminal-output {
-    animation: terminal-show 0.01s linear var(--t, 2.3s) both;
+    animation: terminal-show 0.01s linear 1.9s both;
   }
   .cursor {
     animation: terminal-blink 1.1s steps(1) infinite;

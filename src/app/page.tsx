@@ -113,7 +113,7 @@ export default function Home() {
               </span>
             </h1>
             <p style={{ "--d": "380ms" } as React.CSSProperties} className="hero-pop mt-3 max-w-xl text-lg leading-relaxed text-body text-pretty sm:text-xl">
-              AI-powered sourcing. Human expertise. We hire engineers and sales teams for startups.
+              AI-powered sourcing. Human expertise.
             </p>
             {/* Phones: the terminal sits between the subheading and the buttons */}
             <div className="flex flex-1 items-center justify-center py-4 sm:hidden">
