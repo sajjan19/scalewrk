@@ -50,8 +50,8 @@ const values = [
 const facts = [
   { icon: Flag, label: "Founded", value: String(site.founded) },
   { icon: MapPin, label: "Based in", value: site.basedIn },
-  { icon: Globe, label: "Main markets", value: "Bay Area & New York" },
-  { icon: UserRound, label: "Focus", value: "AI & engineering" },
+  { icon: Globe, label: "Hiring across", value: "US and Canada" },
+  { icon: UserRound, label: "Focus", value: "Tech and sales" },
 ];
 
 export default function AboutPage() {
