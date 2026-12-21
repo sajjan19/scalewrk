@@ -89,9 +89,8 @@ Nothing on the site explains it yet. Copy to add once the two questions below ar
 - [ ] **Question 2:** how does the AI search LinkedIn? LinkedIn bans scraping and most automated tools. If it isn't an approved tool, write "AI searches for people who match" instead.
 
 ### Quick fixes
-- [x] Real phone number added, (604) 614-4275.
-- [ ] Hide the X, Instagram and Facebook links until they're real.
-- [ ] Privacy page says the site runs on Vercel. It's Cloudflare now, with Cloudflare Web Analytics.
+- [x] Real phone number added, (604) 614-4275. X, Instagram and Facebook links are hidden until they're real.
+- [x] Privacy page now says the site runs on Cloudflare.
 - [x] About now says "Seattle & Vancouver", like the Home terminal.
 - [ ] Trim each founder's interests to 3 or 4.
 - [x] Security headers added in `public/_headers` (check them on the live site after the next push).

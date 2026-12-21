@@ -25,7 +25,7 @@ export const site = {
   // e.g. "https://calendly.com/scalewrk/intro-call"
   calendlyUrl: "https://calendly.com/PLACEHOLDER",
 
-  // PLACEHOLDER: replace with your real profile links.
+  // PLACEHOLDER: replace with your real profile links. The footer hides any link that still says PLACEHOLDER.
   social: {
     linkedin: "https://www.linkedin.com/company/scalewrk",
     x: "https://x.com/PLACEHOLDER",

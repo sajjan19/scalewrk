@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import { isSet, site } from "@/content/site";
 import { hasOpenJobs } from "@/content/jobs";
 import { showRolesPage } from "@/content/roles";
 import { cities, showCityPages } from "@/content/cities";
@@ -96,7 +96,7 @@ export function Footer() {
                 { network: "instagram", href: site.social.instagram, label: "Instagram" },
                 { network: "facebook", href: site.social.facebook, label: "Facebook" },
               ] as { network: SocialNetwork; href: string; label: string }[]
-            ).map((link) => (
+            ).filter((link) => isSet(link.href)).map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}

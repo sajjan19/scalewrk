@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           <div>
             <h2>Services we use</h2>
             <p>
-              Our site runs on Vercel, which gives us simple visitor stats without cookies. Formspree handles our forms. Calendly
+              Our site runs on Cloudflare, which gives us simple visitor stats without cookies. Formspree handles our forms. Calendly
               handles call booking. Each follows its own privacy policy.
             </p>
           </div>
