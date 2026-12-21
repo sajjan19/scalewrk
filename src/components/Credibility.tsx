@@ -1,7 +1,5 @@
-import Image from "next/image";
-import { ArrowUpRight, Building2, CircleCheck, MapPin, Rocket } from "lucide-react";
-import { Container, Text } from "./ui";
-import { clients, showClients, type Client } from "@/content/clients";
+import { Container, Section, SectionHeading } from "./ui";
+import { placements, showPlacements } from "@/content/clients";
 import { founders } from "@/content/founders";
 import { alsoRecruitedFor } from "@/content/companyLogos";
 
@@ -49,99 +47,22 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
   );
 }
 
-// "Recent placements" section: only real clients who agreed to be listed
-export function ClientsSection() {
-  const visible = showClients || process.env.NODE_ENV === "development";
-  if (!visible || clients.length === 0) return null;
+// "Past placements" on Home: roles our team has filled, without company names (src/content/clients.ts)
+export function PlacementsSection() {
+  if (!showPlacements || placements.length === 0) return null;
   return (
-    <section className="tone-white py-12 sm:py-16">
-      {/* Same small label as the logo strip, centered above the cards */}
-      <Container className="relative">
-        <p className="text-center text-sm font-medium text-brand">Recent placements</p>
-        {clients.some((c) => c.name.startsWith("[")) && (
-          <p className="mx-auto mt-2 w-fit rounded-full bg-amber-400/10 px-3 py-1 text-center text-xs font-medium text-amber-200 ring-1 ring-amber-400/30">
-            Placeholder: client names coming soon
-          </p>
-        )}
-        <ul className="mt-5 flex flex-wrap justify-center gap-4">
-          {clients.map((client, i) => (
-            <li key={i} className="w-full max-w-md">
-              <ClientCard client={client} />
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
-  );
-}
-
-// One "Recent placements" card: company, the role we filled and a few facts.
-// Only the company row links to their site (new tab) when `url` is set.
-function ClientCard({ client }: { client: Client }) {
-  // One fixed icon per kind of fact, so every card looks the same whatever the stage or industry:
-  // rocket = stage, building = industry, pin = location
-  const facts = [
-    { icon: Rocket, text: client.stage },
-    { icon: Building2, text: client.industry },
-    { icon: MapPin, text: client.location },
-  ].filter((f): f is { icon: typeof Rocket; text: string } => Boolean(f.text));
-  const domain = client.url?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-
-  return (
-    <div className="lift block h-full w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-left hover:border-brand/30">
-      {/* Company: logo, name and website. Only the website link is clickable (opens their site in a new tab) */}
-      <div className="flex items-start gap-4">
-        <div className="flex min-w-0 items-center gap-3">
-          {client.logo ? (
-            <Image src={client.logo} alt="" width={96} height={96} className="h-12 w-12 flex-none rounded-xl object-cover" />
-          ) : (
-            <span className="btn-brand flex h-12 w-12 flex-none items-center justify-center rounded-xl text-lg font-semibold" aria-hidden="true">
-              {client.name.charAt(0)}
-            </span>
-          )}
-          <div className="min-w-0">
-            <p className="text-lg leading-tight font-semibold tracking-tight text-ink">
-              <Text>{client.name}</Text>
-            </p>
-            {client.url && domain && (
-              <a
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${domain} (opens in a new tab)`}
-                className="group inline-flex items-center gap-0.5 text-sm text-muted transition-colors hover:text-brand"
-              >
-                {domain}
-                <ArrowUpRight className="h-3.5 w-3.5 flex-none transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
+    <Section>
+      <SectionHeading eyebrow="Past placements" title="Roles our team has filled" />
+      <ul className="mt-10 divide-y divide-line border-y border-line">
+        {placements.map((p) => (
+          <li key={p.role} className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-6">
+            <p className="text-lg font-semibold tracking-tight text-ink sm:text-2xl">{p.role}</p>
+            {(p.company || p.location) && (
+              <p className="text-body sm:text-right">{[p.company, p.location].filter(Boolean).join(", ")}</p>
             )}
-          </div>
-        </div>
-        {/* Green "Filled" stamp, top right (just the check on very small phones, so it doesn't crowd the name) */}
-        <span className="ml-auto inline-flex flex-none items-center gap-1 rounded-full bg-emerald-400/15 px-2.5 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30 max-[380px]:px-1.5">
-          <CircleCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="max-[380px]:sr-only">Filled</span>
-        </span>
-      </div>
-
-      {/* The role we filled, as the headline of the card */}
-      {client.role && (
-        <div className="mt-6 border-t border-line pt-5">
-          <p className="text-2xl font-semibold tracking-tight text-ink">{client.role}</p>
-        </div>
-      )}
-
-      {/* Stage, industry and location as small chips */}
-      {facts.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-1.5 sm:flex-nowrap">
-          {facts.map((f) => (
-            <li key={f.text} className="inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-[13px] whitespace-nowrap text-body ring-1 ring-line">
-              <f.icon className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-              <Text>{f.text}</Text>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

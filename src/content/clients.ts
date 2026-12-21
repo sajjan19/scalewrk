@@ -1,49 +1,23 @@
 /*
-  RECENT PLACEMENTS (client list on the Home page)
-  ────────────────────────────────────────────────
-  Only add real clients who have agreed to be listed.
+  PAST PLACEMENTS (list on the Home page)
+  ───────────────────────────────────────
+  Roles Scalewrk's team has filled, before and since starting Scalewrk.
+  Company names stay off the site (decided 2026-12-21). Keep the details broad too:
+  a stage, a niche and a city together can be enough to work out who it is.
 
-  `showClients`:
-    true  → shown on the site
-    false → hidden on the live site (still shows in the local preview)
-  While any name is still in [square brackets], visitors see a "placeholder" note.
-
-  `logo` is optional: a square icon in /public/clients/ (e.g. "/clients/acme.png"), shown next to the name.
+  `showPlacements`: false hides the whole section.
 */
 
-// `role`: the role we filled there, shown under the name.
-// `url`: their website. The card links there in a new tab.
-// `stage`, `industry`, `location`: small tags under the role. Use [square brackets] for anything not confirmed yet.
-export type Client = {
-  name: string;
-  role?: string;
-  logo?: string;
-  url?: string;
-  stage?: string;
-  industry?: string;
-  location?: string;
+export type Placement = {
+  role: string;
+  company?: string; // broad description, e.g. "Series B fintech". Leave out if not confirmed
+  location?: string; // e.g. "Remote"
 };
 
-export const showClients = true;
+export const showPlacements = true;
 
-// Newest first
-export const clients: Client[] = [
-  {
-    name: "LoanCrate",
-    role: "Staff Software Engineer – Platform",
-    logo: "/clients/loancrate.png",
-    url: "https://loancrate.com/",
-    stage: "Series B",
-    industry: "Mortgage AI / Fintech",
-    location: "Remote",
-  },
-  {
-    name: "Equall",
-    role: "Founding Engineer",
-    logo: "/clients/equall.png",
-    url: "https://equall.com/",
-    stage: "Seed",
-    industry: "Legal AI / LegalTech",
-    location: "On-site, New York",
-  },
+export const placements: Placement[] = [
+  { role: "Founding Engineer", company: "Seed-stage AI startup", location: "New York" },
+  { role: "Staff Software Engineer, Platform", company: "Series B fintech", location: "Remote" },
+  { role: "Senior Engineering Manager" },
 ];

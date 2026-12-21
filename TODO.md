@@ -97,7 +97,9 @@ Nothing on the site explains it yet. Copy to add once the two questions below ar
 
 ### Decide with Punit
 - [x] **Focus:** decided 2026-12-21. Lead with AI and engineering, sales second, no "any other role". Main markets: Bay Area and New York (still hiring across the US and Canada).
-- [ ] **Recent placements:** bring back Equall and LoanCrate (removed 2026-12-03)? They came through Paraform, so check permission and label them as the team's experience, not Scalewrk clients.
+- [x] **Past placements:** on Home without company names (decided 2026-12-21), in `src/content/clients.ts`. The title says "Roles our team has filled", so they read as the team's experience.
+- [ ] Senior Engineering Manager placement: add a broad company description and location once confirmed.
+- [ ] If any placement came through Paraform, check their terms allow mentioning it, even without names.
 - [ ] **How clients pay:** upfront fee or not, replacement guarantee and exclusivity. Then add them to the FAQ.
 - [ ] Do candidates pay nothing? If so, say it on For Candidates.
 
@@ -144,7 +146,7 @@ Nothing on the site explains it yet. Copy to add once the two questions below ar
 
 ## Clients
 
-- [ ] When you have clients who agree to be listed: replace `[Client 1]`… in `src/content/clients.ts` with real names (optional logo in `public/clients/`). The placeholder note disappears automatically
+- [ ] Add new placements to `src/content/clients.ts` as they happen (no company names unless the client agrees).
 
 ## Jobs board
 
@@ -179,5 +181,4 @@ Nothing on the site explains it yet. Copy to add once the two questions below ar
   - whether to offer partners hiring talks or office hours
   - a Formspree form for partners
   The old page, its form (`PartnerType.tsx`), the Home "For partners" card, the /meet card and 2 example testimonials can be restored from git: `git show 2bd2c24:src/app/partners/page.tsx`.
-- [ ] Confirm Equall agreed to be listed under "Recent placements" on the Home page (`src/content/clients.ts`).
 - [ ] Jobs are hidden until the first real job is added: add it in `src/content/jobs.ts` with `example: false` and every jobs section and link comes back automatically.

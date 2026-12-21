@@ -10,7 +10,7 @@ import {
   Target,
   UserCheck,
 } from "lucide-react";
-import { FounderExperienceStrip } from "@/components/Credibility";
+import { FounderExperienceStrip, PlacementsSection } from "@/components/Credibility";
 import { CtaBand } from "@/components/CtaBand";
 import { HeroTerminal } from "@/components/HeroTerminal";
 import { RoleTiles, SeeAllRolesLink } from "@/components/RoleTiles";
@@ -256,6 +256,9 @@ export default function Home() {
         </ul>
       </Section>
       )}
+
+      {/* Past placements, without company names (src/content/clients.ts) */}
+      <PlacementsSection />
 
       {/* Testimonials (src/content/testimonials.ts): the opposite background of whatever section sits right
           before it (Why us is grey, Roles white, Latest jobs grey or white) */}
