@@ -146,7 +146,7 @@ export default function Home() {
 
       {/* What we do */}
       <Section tone="mist">
-        <SectionHeading eyebrow="What we do" title="Connecting ambitious startups with exceptional talent." />
+        <SectionHeading eyebrow="What we do" title="For startups and candidates" />
         {/* Side by side on every screen. Phones: icon above the title and smaller text so two cards fit */}
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4">
           {whatWeDo.map((item) => (
