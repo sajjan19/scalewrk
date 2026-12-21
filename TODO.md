@@ -98,7 +98,7 @@ Nothing on the site explains it yet. Copy to add once the two questions below ar
 ### Decide with Punit
 - [x] **Focus:** decided 2026-12-21. Lead with AI and engineering, sales second, no "any other role". Main markets: Bay Area and New York (still hiring across the US and Canada).
 - [x] **Past placements:** on Home without company names (decided 2026-12-21), in `src/content/clients.ts`. The title says "Roles our team has filled", so they read as the team's experience.
-- [ ] Senior Engineering Manager placement: add a broad company description and location once confirmed.
+- [ ] Senior Engineering Manager placement: add the location once Punit confirms it.
 - [ ] If any placement came through Paraform, check their terms allow mentioning it, even without names.
 - [ ] **How clients pay:** upfront fee or not, replacement guarantee and exclusivity. Then add them to the FAQ.
 - [ ] Do candidates pay nothing? If so, say it on For Candidates.
