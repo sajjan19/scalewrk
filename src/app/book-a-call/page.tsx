@@ -20,7 +20,7 @@ export default function BookACallPage() {
           <Eyebrow>Book a call</Eyebrow>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             Let&apos;s talk about <span className="text-gradient">your next hire</span> or{" "}
-            <span className="text-gradient">your next role</span>.
+            <span className="text-gradient">your next role</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body sm:text-xl">
             Pick a time for a call with the Scalewrk team.

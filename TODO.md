@@ -79,14 +79,8 @@ Order (and which card pays):
 
 Email, Calendly, Formspree, the phone number, the social links and the privacy page come first. They're listed under "Email on the domain", "Before launch" and "Legal".
 
-### Explain "AI-powered sourcing"
-Nothing on the site explains it yet. Copy to add once the two questions below are answered:
-- [ ] **For Startups, "Find people" step:** "AI searches LinkedIn and ranks the best matches" and "Punit screens every one before you see them".
-- [ ] **For Startups FAQ, "How do you use AI?":** "AI searches LinkedIn and ranks profiles against your role, so we find strong people faster. Punit then screens every candidate himself. AI never decides who makes your shortlist."
-- [ ] **Share profile:** replace "A real person reviews it. No bots." with "A real person reviews it. AI never turns you down."
-- [ ] **Privacy:** "We use AI to search public LinkedIn profiles and rank them against a role. A person makes every decision about who we contact or put forward."
-- [ ] **Question 1:** does a person look at the profiles AI ranks low, and does AI ever sort the ones people send in? If it filters anyone out by itself, soften the promises above.
-- [ ] **Question 2:** how does the AI search LinkedIn? LinkedIn bans scraping and most automated tools. If it isn't an approved tool, write "AI searches for people who match" instead.
+### How we search (decided 2026-12-23)
+We don't tell visitors how we search. The site says "AI-powered sourcing" and "People who aren't on job boards" but no method (no LinkedIn, no ranking). Keep it that way.
 
 ### Quick fixes
 - [x] Real phone number added, (604) 614-4275. X, Instagram and Facebook links are hidden until they're real.

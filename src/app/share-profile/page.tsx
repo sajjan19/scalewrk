@@ -30,7 +30,7 @@ export default function ShareProfilePage() {
         <div>
           <Eyebrow>For candidates</Eyebrow>
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-            Share your <span className="text-gradient">profile</span>.
+            Share your <span className="text-gradient">profile</span>
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-body sm:text-xl">
             Tell us about you and what you want next. It takes about two minutes.
