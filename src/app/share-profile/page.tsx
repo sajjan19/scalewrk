@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 
 // What happens after someone sends the form
 const next = [
-  { icon: MessageSquare, title: "We read every profile", body: "A real person reviews it. No bots." },
+  { icon: MessageSquare, title: "We read every profile", body: "Punit reviews it himself." },
   { icon: Phone, title: "We reach out when a role fits", body: "Then we set up a short intro call." },
   { icon: Lock, title: "Your profile stays private", body: "We never share it without your OK." },
 ];

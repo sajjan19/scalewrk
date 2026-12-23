@@ -9,6 +9,7 @@ import {
   Sparkles,
   Target,
   UserCheck,
+  Workflow,
 } from "lucide-react";
 import { FounderExperienceStrip, PlacementsSection } from "@/components/Credibility";
 import { CtaBand } from "@/components/CtaBand";
@@ -58,9 +59,9 @@ const whatWeDo = [
 
 const steps = [
   // Same wording as the process on the For Startups page
-  { icon: Phone, title: "Kickoff call", body: ["We learn what you're building", "Who you need first"] },
+  { icon: Phone, title: "Kickoff call", body: ["We learn your product, team and customers", "Who you need first"] },
   { icon: Target, title: "Plan the role", body: ["Skills and interview steps", "Pay and the pitch", "You approve it before we start"] },
-  { icon: ListChecks, title: "Shortlist", body: ["A few strong people", "Notes on why each one fits"] },
+  { icon: ListChecks, title: "Shortlist", body: ["5 to 10 strong people", "Notes on why each one fits"] },
   { icon: Handshake, title: "Interview and hire", body: ["We handle scheduling", "We collect feedback", "We help you make the offer"] },
 ];
 
@@ -82,6 +83,12 @@ const reasons = [
     title: "Here for the long run",
     body: ["We build a real relationship with your team", "We grow with you as your team keeps growing"],
     versus: "Many recruiters start from zero every time.",
+  },
+  {
+    icon: Workflow,
+    title: "Our own AI recruiting process",
+    body: ["It helps us find and reach the right people faster"],
+    versus: "Punit decides who you meet.",
   },
 ];
 
@@ -205,13 +212,14 @@ export default function Home() {
           <SectionHeading
             eyebrow="Why Scalewrk"
             title="Why work with us"
+            intro="Punit has recruited for tech companies since 2018, including TikTok, PayPal and Sully.ai."
           />
           <Link href="/startups#compare" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
             See how we compare <Arrow />
           </Link>
         </div>
-        {/* Phones and tablets: swipeable row. Desktop: 3 across */}
-        <div id="why-cards" className="reveal-row no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-12 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
+        {/* Phones and tablets: swipeable row. Desktop: 2 by 2 */}
+        <div id="why-cards" className="reveal-row no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-12 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
           {reasons.map((r) => (
             <div key={r.title} className="flex w-[82%] shrink-0 snap-start flex-col rounded-2xl bg-surface p-5 ring-1 ring-line sm:w-[60%] sm:p-8 lg:w-auto">
               <div className="flex items-center gap-4">

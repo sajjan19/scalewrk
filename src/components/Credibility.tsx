@@ -82,6 +82,8 @@ export function PlacementsSection() {
                   </li>
                 ))}
             </ul>
+            {/* What the search needed */}
+            {p.note && <p className="mt-5 border-t border-line pt-4 text-[15px] leading-relaxed text-body">{p.note}</p>}
           </li>
         ))}
       </ul>

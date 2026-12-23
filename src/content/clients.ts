@@ -13,12 +13,13 @@ export type Placement = {
   stage?: string; // e.g. "Series B". Leave out if not confirmed
   industry?: string; // broad, e.g. "Fintech"
   location?: string; // e.g. "Remote"
+  note?: string; // one line on what the search needed
 };
 
 export const showPlacements = true;
 
 export const placements: Placement[] = [
-  { role: "Founding Engineer", stage: "Seed", industry: "Legal AI", location: "New York, USA" },
-  { role: "Staff Software Engineer, Platform", stage: "Series B", industry: "Mortgage AI", location: "Remote, USA" },
-  { role: "Senior Security Engineering Manager", stage: "Series B", industry: "Enterprise AI", location: "Remote, USA" },
+  { role: "Founding Engineer", stage: "Seed", industry: "Legal AI", location: "New York, USA", note: "First engineering hire, in person. Needed a past founding engineer who had helped a startup reach its next round." },
+  { role: "Staff Software Engineer, Platform", stage: "Series B", industry: "Mortgage AI", location: "Remote, USA", note: "Senior platform experience and an extremely high engineering bar." },
+  { role: "Senior Security Engineering Manager", stage: "Series B", industry: "Enterprise AI", location: "Remote, USA", note: "Security depth and team leadership in one person." },
 ];

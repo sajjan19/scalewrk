@@ -23,10 +23,10 @@ export const metadata = pageMetadata({
 });
 
 const process = [
-  { icon: Phone, title: "Kickoff call", body: ["We learn what you're building", "Who you need first"] },
+  { icon: Phone, title: "Kickoff call", body: ["We learn your product, team and customers", "Who you need first"] },
   { icon: Target, title: "Plan the role", body: ["Skills and interview steps", "Pay and the pitch", "You approve it before we start"] },
   { icon: Search, title: "Find people", body: ["People who aren't on job boards", "We screen every one first"] },
-  { icon: ListChecks, title: "Shortlist", body: ["A few strong people", "Notes on why each one fits"] },
+  { icon: ListChecks, title: "Shortlist", body: ["5 to 10 strong people", "Notes on why each one fits"] },
   { icon: Handshake, title: "Interview and hire", body: ["We handle scheduling", "We collect feedback", "We help you make the offer"] },
   { icon: Repeat, title: "Stay with you", body: ["We already know your team", "Every next hire starts faster"] },
 ];
@@ -51,11 +51,11 @@ const comparison: { label: string; values: [boolean, string][] }[] = [
     ],
   },
   {
-    label: "Small shortlist that fits",
+    label: "Shortlist that fits",
     values: [
       [false, "Whoever applies"],
       [false, "Lots of resumes"],
-      [true, "A few great matches"],
+      [true, "5 to 10 great matches"],
     ],
   },
   {
@@ -66,12 +66,20 @@ const comparison: { label: string; values: [boolean, string][] }[] = [
       [true, "Stage, equity and risk"],
     ],
   },
+  {
+    label: "Updates",
+    values: [
+      [false, "You track it yourself"],
+      [false, "Often long silences"],
+      [true, "Every week, even with no news"],
+    ],
+  },
 ];
 
 const faqs = [
   {
     q: "What roles do you hire for?",
-    a: "Mostly AI and engineering: AI/ML, founding engineers, backend, frontend, data, hardware and engineering leaders. We also hire sales teams: account executives, SDRs, customer success, RevOps, marketing and sales leaders.",
+    a: "Mostly AI and engineering: AI/ML, founding engineers, full stack, backend, frontend, data, hardware and engineering leaders. We also hire sales teams: account executives, SDRs, customer success, RevOps, marketing and sales leaders.",
   },
   {
     q: "Where are the startups you work with?",
@@ -79,7 +87,7 @@ const faqs = [
   },
   {
     q: "How fast will we see candidates?",
-    a: "It depends on the role. We'll give you an honest timeline on the first call. If a role will be hard to fill, we'll tell you up front.",
+    a: "Usually within a week of agreeing on the role. If it will be hard to fill, we'll tell you up front.",
   },
   {
     q: "Can you work with our in-house recruiter?",
@@ -87,7 +95,7 @@ const faqs = [
   },
   {
     q: "What does it cost?",
-    a: "It depends on the role. Book a call and we'll walk you through pricing and answer any other questions.",
+    a: "A percentage of the hire's first-year salary. You only pay when you hire someone.",
   },
 ];
 
@@ -109,7 +117,7 @@ export default function StartupsPage() {
 
       {/* Process */}
       <Section>
-        <SectionHeading eyebrow="Our process" title="How a search works" />
+        <SectionHeading eyebrow="Our process" title="How a search works" intro="Punit has recruited for tech companies since 2018, including TikTok, PayPal and Sully.ai." />
         <div className="mt-12">
           <ProcessCards steps={process} cols={3} ongoingLast />
         </div>

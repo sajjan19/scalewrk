@@ -79,6 +79,11 @@ Order (and which card pays):
 
 Email, Calendly, Formspree, the phone number, the social links and the privacy page come first. They're listed under "Email on the domain", "Before launch" and "Legal".
 
+### Copy waiting on something (2026-12-23)
+- [ ] **For Startups FAQ, "What if a hire leaves early?":** add once Punit agrees and it matches the client agreement.
+- [ ] **Share your profile, reply time:** add once the form is connected.
+- [ ] **Privacy page, AI use and how long we keep profiles:** add once a lawyer has checked the wording.
+
 ### How we search (decided 2026-12-23)
 We don't tell visitors how we search. The site says "AI-powered sourcing" and "People who aren't on job boards" but no method (no LinkedIn, no ranking). Keep it that way.
 
