@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /*
-  The site's two GSAP moments. Both play once, use one ease-out curve and are skipped for people
-  who turn off motion. The starting state (hidden) is set in globals.css under "GSAP motion",
+  The site's GSAP motion. Everything plays once (except the company strip loop), uses one ease-out curve
+  and is skipped for people who turn off motion. The starting state (hidden) is set in globals.css under "GSAP motion",
   only when scripts run, so the page never stays blank without JavaScript.
 */
 
@@ -119,25 +120,55 @@ export function DrawMotion({ targetId }: { targetId: string }) {
 }
 
 /* The scrolling company strip: GSAP runs the loop instead of CSS, so hovering can slow it right down
-   (and speed it back up) instead of stopping dead. */
-export function MarqueeMotion({ targetId }: { targetId: string }) {
+   (and speed it back up) instead of stopping dead. It also renders a small pause button, so anyone
+   (phones, keyboards) can stop the moving names. Hidden when the strip doesn't move (motion turned off). */
+export function MarqueeMotion({ targetId, className = "" }: { targetId: string; className?: string }) {
+  const [paused, setPaused] = useState(false);
+  const [moving, setMoving] = useState(false);
+  const loop = useRef<gsap.core.Tween | null>(null);
+  const pausedRef = useRef(false);
+
   useEffect(() => {
     const box = document.getElementById(targetId);
     const track = box?.querySelector<HTMLElement>(".marquee-track");
     if (!box || !track || reduced()) return;
     track.style.animation = "none"; // GSAP takes over from the CSS loop
-    const loop = gsap.fromTo(track, { xPercent: 0 }, { xPercent: -50, duration: 90, ease: "none", repeat: -1 });
-    const slow = () => gsap.to(loop, { timeScale: 0.15, duration: 0.6, ease });
-    const fast = () => gsap.to(loop, { timeScale: 1, duration: 0.6, ease });
+    loop.current = gsap.fromTo(track, { xPercent: 0 }, { xPercent: -50, duration: 90, ease: "none", repeat: -1 });
+    const to = (timeScale: number) => loop.current && gsap.to(loop.current, { timeScale, duration: 0.6, ease });
+    const slow = () => !pausedRef.current && to(0.15);
+    const fast = () => !pausedRef.current && to(1);
     box.addEventListener("mouseenter", slow);
     box.addEventListener("mouseleave", fast);
+    const show = requestAnimationFrame(() => setMoving(true)); // after mount, so server and first render match
     return () => {
+      cancelAnimationFrame(show);
       box.removeEventListener("mouseenter", slow);
       box.removeEventListener("mouseleave", fast);
-      loop.kill();
+      loop.current?.kill();
+      loop.current = null;
       track.style.animation = "";
       gsap.set(track, { clearProps: "transform" });
     };
   }, [targetId]);
-  return null;
+
+  function toggle() {
+    const next = !paused;
+    pausedRef.current = next;
+    setPaused(next);
+    if (loop.current) gsap.to(loop.current, { timeScale: next ? 0 : 1, duration: 0.4, ease });
+  }
+
+  if (!moving) return null;
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={paused}
+      aria-label={paused ? "Play the company names" : "Pause the company names"}
+      className={`inline-flex min-h-11 items-center gap-1.5 font-mono text-sm text-muted transition-colors hover:text-ink ${className}`}
+    >
+      {paused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
+      {paused ? "play" : "pause"}
+    </button>
+  );
 }
