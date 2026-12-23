@@ -57,41 +57,30 @@ export function PlacementsSection() {
   return (
     <Section>
       <SectionHeading eyebrow="Past placements" title="Roles our team has filled" />
-      {/* One panel, one row per role. Wide screens: the title on the left, then stage, industry and location in
-          fixed columns, so every title fits on one line, every row is the same height and the details line up.
-          Phones and tablets: each role stacked, details one per line */}
-      <ul id="placements" className="mt-10 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+      {/* One panel split into three columns on wide screens (stacked below that). Each column shares the panel's rows
+          (subgrid), so the details line up even when one title wraps onto more lines than another */}
+      <ul id="placements" className="mt-10 grid overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-3">
         {placements.map((p) => (
-          <li
-            key={p.role}
-            className="flex flex-col p-6 sm:p-8 lg:grid lg:grid-cols-[minmax(0,1fr)_7.5rem_10rem_9.5rem] lg:items-center lg:gap-x-8 lg:py-7"
-          >
-            <div className="min-w-0">
-              <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
-                <CircleCheck data-draw className="h-4 w-4" aria-hidden="true" />
-                Filled
-              </p>
-              <p className="mt-2 text-xl leading-snug font-semibold tracking-tight text-balance text-ink sm:text-2xl">{p.role}</p>
-            </div>
-            {/* Stage, industry and location, each with its own icon: one per line when stacked, columns on wide screens */}
-            <ul className="mt-4 space-y-1.5 text-body lg:contents">
+          <li key={p.role} className="flex flex-col border-line p-6 not-first:border-t sm:p-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-0 lg:not-first:border-t-0 lg:not-first:border-l">
+            <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
+              <CircleCheck data-draw className="h-4 w-4" aria-hidden="true" />
+              Filled
+            </p>
+            <p className="mt-3 text-xl leading-snug font-semibold tracking-tight text-ink sm:text-2xl">{p.role}</p>
+            {/* Stage, industry and location, one per line, each with its own icon */}
+            <ul className="mt-4 space-y-1.5 text-body">
               {[
-                { icon: Rocket, text: p.stage, label: "Stage" },
-                { icon: Building2, text: p.industry, label: "Industry" },
-                { icon: MapPin, text: p.location, label: "Location" },
-              ].map((f) => (
-                <li key={f.label} className="flex items-center gap-2">
-                  {f.text && (
-                    <>
-                      <f.icon className="h-4 w-4 flex-none text-brand" aria-hidden="true" />
-                      <span>
-                        <span className="sr-only">{f.label}: </span>
-                        {f.text}
-                      </span>
-                    </>
-                  )}
-                </li>
-              ))}
+                { icon: Rocket, text: p.stage },
+                { icon: Building2, text: p.industry },
+                { icon: MapPin, text: p.location },
+              ]
+                .filter((f) => f.text)
+                .map((f) => (
+                  <li key={f.text} className="flex items-center gap-2">
+                    <f.icon className="h-4 w-4 flex-none text-brand" aria-hidden="true" />
+                    {f.text}
+                  </li>
+                ))}
             </ul>
           </li>
         ))}
