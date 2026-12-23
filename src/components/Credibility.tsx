@@ -57,11 +57,11 @@ export function PlacementsSection() {
   return (
     <Section>
       <SectionHeading eyebrow="Past placements" title="Roles our team has filled" />
-      {/* One panel split into three columns on wide screens (stacked below that). Each column shares the panel's rows
-          (subgrid), so the details line up even when one title wraps onto more lines than another */}
+      {/* One panel split into three columns on wide screens (stacked below that). Each column's details sit right
+          under its own title, so a short title leaves no gap */}
       <ul id="placements" className="mt-10 grid overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-3">
         {placements.map((p) => (
-          <li key={p.role} className="flex flex-col border-line p-6 not-first:border-t sm:p-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-0 lg:not-first:border-t-0 lg:not-first:border-l">
+          <li key={p.role} className="flex flex-col border-line p-6 not-first:border-t sm:p-8 lg:not-first:border-t-0 lg:not-first:border-l">
             <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
               <CircleCheck data-draw className="h-4 w-4" aria-hidden="true" />
               Filled
