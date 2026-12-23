@@ -204,7 +204,7 @@ export default function Home() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="Why Scalewrk"
-            title="Why startups work with us"
+            title="Why work with us"
           />
           <Link href="/startups#compare" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
             See how we compare <Arrow />
