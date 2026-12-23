@@ -19,7 +19,7 @@ export default function JobsPage() {
         eyebrow="Jobs"
         title={
           <>
-            Startups <span className="text-gradient">hiring now</span>.
+            Startups <span className="text-gradient">hiring now</span>
           </>
         }
       />

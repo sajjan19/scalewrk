@@ -122,7 +122,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
               onClick={() => goTo(i)}
               aria-label={`Show testimonial ${i + 1}`}
               aria-current={active === i ? "true" : undefined}
-              className={`h-2.5 rounded-full transition-all ${active === i ? "btn-brand w-7" : "w-2.5 bg-line hover:bg-brand/40"}`}
+              className={`h-2.5 rounded-full transition-[width,background-color] ${active === i ? "btn-brand w-7" : "w-2.5 bg-line hover:bg-brand/40"}`}
             />
           ))}
         </div>

@@ -184,9 +184,9 @@ export function Header() {
         >
           {/* Three lines: the middle one fades out and the other two turn into an X */}
           <span className="relative block h-4 w-[18px]" aria-hidden="true">
-            <span className={`absolute left-0 h-[1.5px] w-full rounded-full bg-ink transition-all duration-300 ${iconOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-[2px]"}`} />
+            <span className={`absolute left-0 h-[1.5px] w-full rounded-full bg-ink transition-[top,transform] duration-300 ${iconOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-[2px]"}`} />
             <span className={`absolute top-1/2 left-0 h-[1.5px] w-full -translate-y-1/2 rounded-full bg-ink transition-opacity duration-200 ${iconOpen ? "opacity-0" : ""}`} />
-            <span className={`absolute left-0 h-[1.5px] w-full rounded-full bg-ink transition-all duration-300 ${iconOpen ? "top-1/2 -translate-y-1/2 -rotate-45" : "top-[13px]"}`} />
+            <span className={`absolute left-0 h-[1.5px] w-full rounded-full bg-ink transition-[top,transform] duration-300 ${iconOpen ? "top-1/2 -translate-y-1/2 -rotate-45" : "top-[13px]"}`} />
           </span>
         </button>
       </div>

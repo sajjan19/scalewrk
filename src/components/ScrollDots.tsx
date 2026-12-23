@@ -57,7 +57,7 @@ export function ScrollDots({ targetId, count, className = "" }: { targetId: stri
             onClick={() => goTo(i)}
             aria-label={`Show card ${i + 1} of ${count}`}
             aria-current={i === active ? "true" : undefined}
-            className={`h-2.5 rounded-full transition-all ${i === active ? "btn-brand w-7" : "w-2.5 bg-line hover:bg-brand/40"}`}
+            className={`h-2.5 rounded-full transition-[width,background-color] ${i === active ? "btn-brand w-7" : "w-2.5 bg-line hover:bg-brand/40"}`}
           />
         ))}
       </div>

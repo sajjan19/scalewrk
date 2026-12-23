@@ -41,7 +41,7 @@ export default function EngineersPage() {
         eyebrow="For candidates"
         title={
           <>
-            Find your <span className="text-gradient">next startup role</span>.
+            Find your <span className="text-gradient">next startup role</span>
           </>
         }
       >

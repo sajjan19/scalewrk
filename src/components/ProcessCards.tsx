@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { ScrollDots } from "./ScrollDots";
+import { StepsMotion } from "./Motion";
 
 export type ProcessStep = { icon: LucideIcon; title: string; body: string[] };
 
@@ -27,7 +28,8 @@ export function ProcessCards({ steps, cols = 3, ongoingLast = false }: { steps: 
         return (
           <li
             key={step.title}
-            className={`relative w-[82%] shrink-0 snap-start rounded-2xl border p-5 transition sm:w-[60%] sm:p-6 md:w-auto hover:shadow-[0_10px_30px_-15px_rgba(79,70,229,0.35)] ${
+            data-step
+            className={`relative w-[82%] shrink-0 snap-start rounded-2xl border p-5 transition-colors sm:w-[60%] sm:p-6 md:w-auto ${
               ongoing ? "border-brand/20 bg-brand-soft/60" : "border-line bg-surface hover:border-brand/30"
             }`}
           >
@@ -57,6 +59,7 @@ export function ProcessCards({ steps, cols = 3, ongoingLast = false }: { steps: 
             {/* Connecting line across the gap, at the height of the icons */}
             <span
               aria-hidden="true"
+              data-step-line
               className={`absolute top-[52px] -right-[41px] hidden h-0.5 w-10 bg-brand/40 ${lineMd} ${lineLg}`}
             />
           </li>
@@ -64,6 +67,7 @@ export function ProcessCards({ steps, cols = 3, ongoingLast = false }: { steps: 
       })}
     </ol>
     <ScrollDots targetId={rowId} count={steps.length} className="md:hidden" />
+    <StepsMotion targetId={rowId} />
     </>
   );
 }

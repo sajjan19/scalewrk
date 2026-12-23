@@ -3,6 +3,7 @@
 */
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { HeroMotion } from "./Motion";
 
 type ButtonProps = {
   href: string;
@@ -109,13 +110,14 @@ export function PageHero({ eyebrow, title, children }: { eyebrow: string; title:
       <div aria-hidden="true" className="line-grid absolute inset-0" />
       <div aria-hidden="true" className="brand-glow absolute inset-0" />
       <Container className="relative">
-        {/* Each piece pops up on page load, one after another (same .hero-pop animation as the Home hero) */}
-        <div style={{ "--d": "0ms" } as React.CSSProperties} className="hero-pop">
+        {/* Each piece comes in on page load, one after another (HeroMotion, same as the Home hero) */}
+        <div data-hero="1">
           <Eyebrow>{eyebrow}</Eyebrow>
         </div>
-        <h1 style={{ "--d": "120ms" } as React.CSSProperties} className="hero-pop relative text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{title}</h1>
-        {children && <div style={{ "--d": "260ms" } as React.CSSProperties} className="hero-pop mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
+        <h1 data-hero="2" className="relative text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{title}</h1>
+        {children && <div data-hero="3" className="mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </Container>
+      <HeroMotion />
     </section>
   );
 }

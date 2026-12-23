@@ -96,7 +96,7 @@ export default function StartupsPage() {
         eyebrow="For founders and CEOs"
         title={
           <>
-            Your hiring partner from <span className="text-gradient">seed to scale</span>.
+            Your hiring partner from <span className="text-gradient">seed to scale</span>
           </>
         }
       >

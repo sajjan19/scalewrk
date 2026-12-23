@@ -218,7 +218,7 @@ button:hover .arrow,
 }
 
 /* Footer links: text turns solid blue on hover (no gradient in text).
-   Icons use the #brand-gradient defined once in Footer.tsx. */
+   Icons turn solid blue. */
 .link-gradient:hover {
   background-image: linear-gradient(90deg, var(--color-brand), var(--color-brand));
   -webkit-background-clip: text;
@@ -226,10 +226,10 @@ button:hover .arrow,
   color: transparent;
 }
 .link-gradient:hover svg[fill="currentColor"] {
-  fill: url(#brand-gradient);
+  fill: var(--color-brand);
 }
 .link-gradient:hover svg[stroke="currentColor"] {
-  stroke: url(#brand-gradient);
+  stroke: var(--color-brand);
 }
 
 /* Horizontal scroll rows without a visible scrollbar (arrows show instead) */
@@ -607,17 +607,17 @@ body[data-menu="open"] .mobile-book-bar {
 }
 
 
-/* Home hero text: each piece pops up (rises, grows a touch and fades in) on page load, one after another.
-   Set the delay per element with style="--d: 120ms" (and the starting size with --s; the illustration uses 0.85). */
-@keyframes hero-pop {
-  from { opacity: 0; transform: translateY(18px) scale(var(--s, 0.96)); }
-  to { opacity: 1; transform: none; }
-}
-.hero-pop {
-  animation: hero-pop 0.7s cubic-bezier(0.22, 1.2, 0.36, 1) var(--d, 0ms) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-pop { animation: none; }
+/* GSAP motion (Motion.tsx): the starting state of the Home hero pieces and the process steps.
+   Only when scripts run and motion is on, so without JavaScript everything simply shows. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hero],
+  [data-step] {
+    opacity: 0;
+  }
+  [data-step-line] {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
 }
 
 /* Dark "night sky" Home hero: brighter stars and an indigo glow behind the S instead of a white one */

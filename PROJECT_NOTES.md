@@ -159,6 +159,7 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 ---
 
 ## 8. Change log
+- **2026-12-22:** GSAP added (`src/components/Motion.tsx`). Home hero and every page top come in one piece after another on load (order set by `data-hero`), and the process steps come in card by card with the connecting lines drawing across when scrolled to. Both play once with one ease-out curve; people who turn off motion see everything straight away. The starting state is in globals.css under "GSAP motion". The terminal is unchanged (Mandeep prefers it as it is). Unslop polish the same day: no glow blob in the bottom banner, neutral card shadows, solid footer icon hover, no periods on short headings except the slogan.
 - **2026-12-17:** Blue main colour with green second colour (after trying black and white, green, cyan, terminal green, indigo and cyan, and single blue). Green terminal prompt, green "// code comment" section labels, solid blue headline words (no text gradients), green hero glow, line under the main page titles removed (Startups, Candidates, Roles, About, Jobs).
 - **2026-12-17:** Cascadia layout kept, teal swapped back to scalewrk purple and blue; the S is a purple-to-blue gradient again.
 - **2026-12-17:** Cascadia theme live (dark, electric teal, terminal hero; bridge, stars and purple removed). Logo wordmark now "scalewrk.ai". TikTok logo wordmark made white for the dark background.

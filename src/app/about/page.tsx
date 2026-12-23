@@ -61,7 +61,7 @@ export default function AboutPage() {
         eyebrow="About Scalewrk"
         title={
           <>
-            <span className="text-gradient">Meet the Scalewrk team</span>.
+            <span className="text-gradient">Meet the Scalewrk team</span>
           </>
         }
       />
@@ -224,7 +224,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <CtaBand title="Let's meet." body="Talk with the Scalewrk team." />
+      <CtaBand title="Let's meet" body="Talk with the Scalewrk team." />
     </>
   );
 }

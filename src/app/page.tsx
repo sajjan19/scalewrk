@@ -13,6 +13,7 @@ import {
 import { FounderExperienceStrip, PlacementsSection } from "@/components/Credibility";
 import { CtaBand } from "@/components/CtaBand";
 import { HeroTerminal } from "@/components/HeroTerminal";
+import { HeroMotion } from "@/components/Motion";
 import { RoleTiles, SeeAllRolesLink } from "@/components/RoleTiles";
 import { quickRoles, showQuickRoles, showRolePreview } from "@/content/roles";
 import { JobCard } from "@/components/JobCard";
@@ -39,7 +40,7 @@ const whatWeDo = [
     icon: Rocket,
     theme: "theme-startup",
     audience: "For Startups",
-    title: "Build your next great team.",
+    title: "Build your next great team",
     body: ["Specialized engineering, AI and go-to-market recruitment", "AI-powered sourcing and personalized screening", "End-to-end recruitment, from kickoff to signed offer"],
     href: "/startups",
     link: "Partner with us",
@@ -48,7 +49,7 @@ const whatWeDo = [
     icon: UserRound,
     theme: "theme-engineer",
     audience: "For Candidates",
-    title: "Make your next career move count.",
+    title: "Make your next career move count",
     body: ["Access opportunities at venture-backed startups", "Personalized matching based on your career goals", "Dedicated support throughout your interview journey"],
     href: "/engineers",
     link: "Explore opportunities",
@@ -97,33 +98,33 @@ export default function Home() {
           {/* Phones: this column fills the visible screen (below the header), so the two buttons sit right
               above the browser's bottom bar on first load. svh = the screen height with the browser bars showing */}
           <div className="flex min-h-[calc(100svh-4rem-2.75rem)] flex-col sm:block sm:min-h-0">
-            <p style={{ "--d": "0ms" } as React.CSSProperties} className="hero-pop inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3 py-1 text-sm text-ink">
+            <p data-hero="1" className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3 py-1 text-sm text-ink">
               <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
               <span className="sm:hidden">Pre-seed to Series C+, US & Canada</span>
               <span className="hidden sm:inline">Pre-seed to Series C+ startups across the US & Canada</span>
             </p>
-            {/* Hero text pops up one piece at a time on page load (.hero-pop in globals.css; --d = delay) */}
+            {/* Hero pieces come in one after another on page load, in the order of data-hero (HeroMotion, GSAP) */}
             {/* One sentence per line, never wrapping (the size shrinks on small phones so it fits) */}
             <h1 className="mt-5 text-ink text-[clamp(1.75rem,9vw,2.75rem)] leading-[1.08] font-semibold tracking-tight sm:mt-6 sm:text-6xl">
-              <span style={{ "--d": "120ms" } as React.CSSProperties} className="hero-pop block whitespace-nowrap">
+              <span data-hero="2" className="block whitespace-nowrap">
                 Built to <span className="text-gradient">Scale</span>.
               </span>
-              <span style={{ "--d": "240ms" } as React.CSSProperties} className="hero-pop block whitespace-nowrap">
+              <span data-hero="3" className="block whitespace-nowrap">
                 Powered by <span className="text-gradient">Talent</span>.
               </span>
             </h1>
-            <p style={{ "--d": "380ms" } as React.CSSProperties} className="hero-pop mt-3 max-w-xl text-lg leading-relaxed text-body text-pretty sm:text-xl">
+            <p data-hero="4" className="mt-3 max-w-xl text-lg leading-relaxed text-body text-pretty sm:text-xl">
               AI-powered sourcing. Human expertise.
             </p>
             {/* Phones: the terminal sits between the subheading and the buttons */}
             <div className="flex flex-1 items-center justify-center py-4 sm:hidden">
-              <div style={{ "--d": "450ms", "--s": "0.96" } as React.CSSProperties} className="hero-pop w-full">
+              <div data-hero="5" className="w-full">
                 <HeroTerminal />
               </div>
             </div>
             {/* One button per audience: startups book a call, candidates go to For Candidates.
                 Side by side on every screen; on phones they share the width and "Find a role" is shorter */}
-            <div style={{ "--d": "520ms" } as React.CSSProperties} className="hero-pop mt-2 flex gap-2 sm:mt-8 sm:gap-3">
+            <div data-hero="6" className="mt-2 flex gap-2 sm:mt-8 sm:gap-3">
               <Button href={bookingHref} variant="brand" className="flex-1 sm:flex-none">
                 <CalendarIcon /> Book a call
               </Button>
@@ -135,10 +136,11 @@ export default function Home() {
           </div>
 
           {/* Tablets and desktop: the terminal sits beside the text. It pops up too, a little after the headline */}
-          <div style={{ "--d": "300ms", "--s": "0.96" } as React.CSSProperties} className="hero-pop hidden sm:block">
+          <div data-hero="5" className="hidden sm:block">
             <HeroTerminal />
           </div>
         </Container>
+        <HeroMotion />
       </section>
 
       {/* "Where our team has recruited" right under the hero, so trust comes first */}
