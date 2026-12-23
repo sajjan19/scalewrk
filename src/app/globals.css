@@ -918,12 +918,13 @@ body[data-menu="open"] .mobile-book-bar {
     radial-gradient(ellipse 65% 60% at 50% 0%, rgb(0 166 147 / 0.18), transparent 70%);
 }
 
-/* Hero terminal (HeroTerminal.tsx): the text scales with the box so the longest line always fits, up to 14px */
+/* Hero terminal (HeroTerminal.tsx): the text scales with the box so the longest line fits, from 12px up to 14px.
+   On narrow phones it stays at 12px and a long value wraps onto a second line instead of shrinking further. */
 .terminal-box {
   container-type: inline-size;
 }
 .terminal-text {
-  font-size: min(0.875rem, calc((100cqw - 2rem) / 28.5));
+  font-size: max(0.75rem, min(0.875rem, calc((100cqw - 2rem) / 28.5)));
   line-height: 1.85;
 }
 @media (min-width: 40rem) {

@@ -130,7 +130,7 @@ export function HeroTerminal({ className = "" }: { className?: string }) {
         </p>
         <dl className="terminal-output mt-[0.4em]">
           {rows.map(([key, values]) => (
-            <div key={key} className="flex gap-[1ch] whitespace-nowrap">
+            <div key={key} className="flex gap-[1ch]">
               <dt
                 className={cx(
                   "w-[8.5ch] shrink-0",
@@ -139,15 +139,19 @@ export function HeroTerminal({ className = "" }: { className?: string }) {
               >
                 {key}:
               </dt>
-              <dd>
+              {/* Each value stays whole; on narrow phones the next one wraps under it */}
+              <dd className="min-w-0">
                 {values.map((value, index) => (
                   <Fragment key={value}>
-                    {index > 0 ? (
-                      <span aria-hidden="true" className="text-muted">
-                        {key === "covers" || key === "based" ? " & " : ", "}
-                      </span>
-                    ) : null}
-                    {value}
+                    {index > 0 ? " " : null}
+                    <span className="whitespace-nowrap">
+                      {value}
+                      {index < values.length - 1 ? (
+                        <span aria-hidden="true" className="text-muted">
+                          {key === "covers" || key === "based" ? " &" : ","}
+                        </span>
+                      ) : null}
+                    </span>
                   </Fragment>
                 ))}
               </dd>

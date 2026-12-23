@@ -34,14 +34,14 @@ export function Footer() {
           </p>
           <a
             href={`mailto:${site.email}`}
-            className="rise mt-5 flex w-fit items-center gap-3 text-white link-gradient"
+            className="rise mt-3.5 flex w-fit items-center gap-3 py-1.5 text-white link-gradient"
           >
             <MailIcon className="h-4 w-4" stroke="#1c39bb" />
             {site.email}
           </a>
           <a
             href={`tel:+1${site.phone.replace(/\D/g, "")}`}
-            className="rise mt-3 flex w-fit items-center gap-3 text-white link-gradient"
+            className="rise mt-0 flex w-fit items-center gap-3 py-1.5 text-white link-gradient"
           >
             <PhoneIcon className="h-4 w-4" stroke="#00a693" />
             {site.phone}
@@ -50,10 +50,10 @@ export function Footer() {
 
         <div>
           <p className="text-sm font-medium text-white/60">Company</p>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-2.5">
             {footerLinks.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="rise inline-block text-white link-gradient">
+                <Link href={item.href} className="rise inline-block py-1.5 text-white link-gradient">
                   {item.label}
                 </Link>
               </li>
@@ -65,10 +65,10 @@ export function Footer() {
         <div>
           <p className="text-sm font-medium text-white/60">Cities</p>
           {/* Two short columns so the long city list doesn't stretch the footer */}
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
+          <ul className="mt-2.5 grid grid-cols-2 gap-x-6">
             {cities.map((c) => (
               <li key={c.slug}>
-                <Link href={`/tech-recruiter-${c.slug}`} className="rise inline-block text-white link-gradient">
+                <Link href={`/tech-recruiter-${c.slug}`} className="rise inline-block py-1.5 text-white link-gradient">
                   {c.label}
                 </Link>
               </li>
@@ -79,7 +79,7 @@ export function Footer() {
 
         <div>
           <p className="text-sm font-medium text-white/60">Follow</p>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-2.5">
             {(
               [
                 { network: "linkedin", href: site.social.linkedin, label: "LinkedIn" },
@@ -93,7 +93,7 @@ export function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rise inline-flex items-center gap-3 text-white link-gradient"
+                  className="rise inline-flex items-center gap-3 py-1.5 text-white link-gradient"
                 >
                   <SocialIcon network={link.network} className="h-4 w-4" brand />
                   {link.label}
@@ -109,7 +109,7 @@ export function Footer() {
           <p>
             © {year} {site.legalName} All rights reserved.
           </p>
-          <Link href="/privacy" className="rise inline-block link-gradient">
+          <Link href="/privacy" className="rise -my-1.5 inline-block w-fit py-1.5 link-gradient">
             Privacy
           </Link>
         </div>
