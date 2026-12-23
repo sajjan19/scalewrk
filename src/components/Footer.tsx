@@ -26,7 +26,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-line bg-night pb-24 text-white/70 lg:pb-0">
-      <div className={`mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 ${showCities ? "md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.4fr_0.9fr]" : "md:grid-cols-[1.6fr_1fr_1fr]"}`}>
+      <div className={`mx-auto grid w-full max-w-6xl gap-10 [&>*]:min-w-0 px-5 py-14 sm:px-8 ${showCities ? "md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.4fr_0.9fr]" : "md:grid-cols-[1.6fr_1fr_1fr]"}`}>
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs leading-relaxed">
@@ -34,10 +34,11 @@ export function Footer() {
           </p>
           <a
             href={`mailto:${site.email}`}
-            className="rise mt-3.5 flex w-fit items-center gap-3 py-1.5 text-white link-gradient"
+            className="rise mt-3.5 flex w-fit max-w-full items-center gap-3 py-1.5 text-white link-gradient"
           >
             <MailIcon className="h-4 w-4" stroke="#1c39bb" />
-            {site.email}
+            {/* The address has no spaces, so it may break anywhere if the text is very large */}
+            <span className="min-w-0 [overflow-wrap:anywhere]">{site.email}</span>
           </a>
           <a
             href={`tel:+1${site.phone.replace(/\D/g, "")}`}

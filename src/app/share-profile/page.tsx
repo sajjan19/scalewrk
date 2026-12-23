@@ -26,7 +26,7 @@ const next = [
 export default function ShareProfilePage() {
   return (
     <section className="theme-engineer pt-12 pb-20 sm:pt-20 sm:pb-28">
-      <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <Container className="grid [&>*]:min-w-0 gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
           <Eyebrow>For candidates</Eyebrow>
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
