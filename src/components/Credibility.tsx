@@ -40,13 +40,13 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
           ))}
         </div>
       </div>
-      <Container className="mt-2 flex items-center justify-between gap-4">
-        <p className="font-mono text-sm text-muted sm:text-base">
+      <Container>
+        <p className="mt-5 font-mono text-sm text-muted sm:text-base">
           Clients include <span className="text-ink">VC-backed startups</span>.
         </p>
-        {/* Hovering slows the names down; this button stops them (for phones and keyboards too) */}
-        <MarqueeMotion targetId="recruited-strip" className="-mr-2 px-2" />
       </Container>
+      {/* Hovering slows the names down instead of stopping them */}
+      <MarqueeMotion targetId="recruited-strip" />
     </section>
   );
 }
