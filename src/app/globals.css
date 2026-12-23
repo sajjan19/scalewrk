@@ -262,6 +262,7 @@ button:hover .arrow,
   width: max-content;
   animation: marquee-left 90s linear infinite;
 }
+/* Once the page has loaded, GSAP runs the loop instead (MarqueeMotion in Motion.tsx) */
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
@@ -611,7 +612,8 @@ body[data-menu="open"] .mobile-book-bar {
    Only when scripts run and motion is on, so without JavaScript everything simply shows. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-hero],
-  [data-step] {
+  [data-step],
+  [data-seq] {
     opacity: 0;
   }
   [data-step-line] {

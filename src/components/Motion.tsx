@@ -60,3 +60,80 @@ export function StepsMotion({ targetId }: { targetId: string }) {
   }, [targetId]);
   return null;
 }
+
+/* Generic "one after another once in view": every element matching data-seq inside `targetId` fades and
+   rises in turn (used for the Scalewrk column of the comparison table). */
+export function SequenceMotion({ targetId }: { targetId: string }) {
+  useEffect(() => {
+    const box = document.getElementById(targetId);
+    if (!box) return;
+    const items = box.querySelectorAll("[data-seq]");
+    if (reduced()) {
+      gsap.set(items, { opacity: 1, x: 0 });
+      return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+    const tween = gsap.fromTo(
+      items,
+      { opacity: 0, x: -8 },
+      { opacity: 1, x: 0, duration: 0.45, stagger: 0.18, ease, scrollTrigger: { trigger: box, start: "top 75%", once: true } },
+    );
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      gsap.set(items, { opacity: 1, x: 0 });
+    };
+  }, [targetId]);
+  return null;
+}
+
+/* Icons inside `targetId` marked data-draw draw their own lines once in view (the "Filled" ticks). */
+export function DrawMotion({ targetId }: { targetId: string }) {
+  useEffect(() => {
+    const box = document.getElementById(targetId);
+    if (!box || reduced()) return;
+    const paths = [...box.querySelectorAll<SVGGeometryElement>("[data-draw] path, [data-draw] circle")];
+    paths.forEach((p) => {
+      const len = p.getTotalLength();
+      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+    });
+    gsap.registerPlugin(ScrollTrigger);
+    const tween = gsap.to(paths, {
+      strokeDashoffset: 0,
+      duration: 0.6,
+      stagger: 0.12,
+      ease,
+      scrollTrigger: { trigger: box, start: "top 80%", once: true },
+    });
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      gsap.set(paths, { clearProps: "strokeDasharray,strokeDashoffset" });
+    };
+  }, [targetId]);
+  return null;
+}
+
+/* The scrolling company strip: GSAP runs the loop instead of CSS, so hovering can slow it right down
+   (and speed it back up) instead of stopping dead. */
+export function MarqueeMotion({ targetId }: { targetId: string }) {
+  useEffect(() => {
+    const box = document.getElementById(targetId);
+    const track = box?.querySelector<HTMLElement>(".marquee-track");
+    if (!box || !track || reduced()) return;
+    track.style.animation = "none"; // GSAP takes over from the CSS loop
+    const loop = gsap.fromTo(track, { xPercent: 0 }, { xPercent: -50, duration: 90, ease: "none", repeat: -1 });
+    const slow = () => gsap.to(loop, { timeScale: 0.15, duration: 0.6, ease });
+    const fast = () => gsap.to(loop, { timeScale: 1, duration: 0.6, ease });
+    box.addEventListener("mouseenter", slow);
+    box.addEventListener("mouseleave", fast);
+    return () => {
+      box.removeEventListener("mouseenter", slow);
+      box.removeEventListener("mouseleave", fast);
+      loop.kill();
+      track.style.animation = "";
+      gsap.set(track, { clearProps: "transform" });
+    };
+  }, [targetId]);
+  return null;
+}

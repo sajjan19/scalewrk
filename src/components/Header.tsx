@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { RollText } from "./RollText";
 import { ChevronDown } from "lucide-react";
 import { bookingHref, nav, type NavItem } from "@/content/site";
 import { Logo } from "./Logo";
@@ -144,7 +145,7 @@ export function Header() {
                     {page && <span className="hidden sm:inline"> /</span>}
                     {page ? " " : "/ "}
                   </span>
-                  <span className="text-green">{section}</span>
+                  <RollText text={section} className="text-green" />
                 </>
               )}
             </span>

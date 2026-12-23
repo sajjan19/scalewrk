@@ -12,6 +12,8 @@ import { CalendarIcon, Button, PageHero, Section, SectionHeading } from "@/compo
 import { YesNo } from "@/components/visuals";
 import { bookingHref } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
+import { FaqList } from "@/components/FaqList";
+import { SequenceMotion } from "@/components/Motion";
 
 export const metadata = pageMetadata({
   title: "Technical Recruiter for Growing Startups",
@@ -134,7 +136,8 @@ export default function StartupsPage() {
         </div>
 
         {/* Tablet and up: grid */}
-        <div className="mt-12 hidden overflow-hidden rounded-2xl bg-surface ring-1 ring-line md:block">
+        {/* The Scalewrk column fills in row by row once the table is in view (SequenceMotion) */}
+        <div id="compare-table" className="mt-12 hidden overflow-hidden rounded-2xl bg-surface ring-1 ring-line md:block">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-line">
@@ -154,7 +157,13 @@ export default function StartupsPage() {
                   </th>
                   {row.values.map(([yes, text], c) => (
                     <td key={c} className={`border-l border-line p-5 text-[15px] ${c === 2 ? "bg-brand-soft/60 font-medium text-ink" : "text-body"}`}>
-                      <YesNo yes={yes}>{text}</YesNo>
+                      {c === 2 ? (
+                        <span data-seq className="block">
+                          <YesNo yes={yes}>{text}</YesNo>
+                        </span>
+                      ) : (
+                        <YesNo yes={yes}>{text}</YesNo>
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -162,24 +171,13 @@ export default function StartupsPage() {
             </tbody>
           </table>
         </div>
+        <SequenceMotion targetId="compare-table" />
       </Section>
 
       {/* FAQ */}
       <Section tone="mist">
         <SectionHeading eyebrow="FAQ" title="Questions founders ask us" />
-        <div className="mt-10 divide-y divide-line rounded-2xl bg-surface ring-1 ring-line">
-          {faqs.map((f) => (
-            <details key={f.q} className="group p-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
-                {f.q}
-                <span className="text-2xl leading-none text-muted transition group-open:rotate-45" aria-hidden="true">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 leading-relaxed text-body">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqList faqs={faqs} />
       </Section>
 
       <CtaBand />

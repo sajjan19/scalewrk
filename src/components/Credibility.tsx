@@ -1,5 +1,6 @@
 import { Building2, CircleCheck, MapPin, Rocket } from "lucide-react";
 import { Container, Section, SectionHeading } from "./ui";
+import { DrawMotion, MarqueeMotion } from "./Motion";
 import { placements, showPlacements } from "@/content/clients";
 import { founders } from "@/content/founders";
 import { alsoRecruitedFor } from "@/content/companyLogos";
@@ -12,7 +13,7 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
   // Repeat the logos so one set is wider than the screen, then show that set twice for a seamless loop
   const oneSet = Array.from({ length: 6 }, () => companies).flat();
   return (
-    <section className={`border-b border-line py-6 sm:py-8 ${className}`}>
+    <section id="recruited-strip" className={`border-b border-line py-6 sm:py-8 ${className}`}>
       {/* Small label above the names, left-aligned with the page content */}
       <Container>
         <p className="eyebrow-code">our team has recruited for</p>
@@ -44,6 +45,8 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
           Clients include <span className="text-ink">VC-backed startups</span>.
         </p>
       </Container>
+      {/* Hovering slows the names down instead of stopping them */}
+      <MarqueeMotion targetId="recruited-strip" />
     </section>
   );
 }
@@ -56,11 +59,11 @@ export function PlacementsSection() {
       <SectionHeading eyebrow="Past placements" title="Roles our team has filled" />
       {/* One panel split into three columns on wide screens (stacked below that). Each column shares the panel's rows
           (subgrid), so the details line up even when one title wraps onto more lines than another */}
-      <ul className="mt-10 grid overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-3">
+      <ul id="placements" className="mt-10 grid overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-3">
         {placements.map((p) => (
           <li key={p.role} className="flex flex-col border-line p-6 not-first:border-t sm:p-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-0 lg:not-first:border-t-0 lg:not-first:border-l">
             <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
-              <CircleCheck className="h-4 w-4" aria-hidden="true" />
+              <CircleCheck data-draw className="h-4 w-4" aria-hidden="true" />
               Filled
             </p>
             <p className="mt-3 text-xl leading-snug font-semibold tracking-tight text-ink sm:text-2xl">{p.role}</p>
@@ -82,6 +85,8 @@ export function PlacementsSection() {
           </li>
         ))}
       </ul>
+      {/* Each "Filled" tick draws itself once the panel is in view */}
+      <DrawMotion targetId="placements" />
     </Section>
   );
 }
