@@ -34,6 +34,8 @@
 body {
   background: #ffffff;
   color: var(--color-ink);
+  /* A word too long for its box (very large text on a small phone) wraps instead of pushing the page sideways */
+  overflow-wrap: break-word;
 }
 body:has(main > .theme-dark:first-child, main > :first-child > .theme-dark:first-child) {
   background: var(--color-night);

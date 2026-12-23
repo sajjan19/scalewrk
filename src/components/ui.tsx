@@ -96,7 +96,8 @@ export function SectionHeading({
   return (
     <div className={`max-w-4xl ${className}`}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
+      {/* Capped at 11% of the screen width so one long word fits a small phone even with very large text */}
+      <h2 className="text-[min(1.875rem,11vw)] leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
       {intro && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-body text-pretty">{intro}</p>}
     </div>
   );
@@ -114,7 +115,8 @@ export function PageHero({ eyebrow, title, children }: { eyebrow: string; title:
         <div data-hero="1">
           <Eyebrow>{eyebrow}</Eyebrow>
         </div>
-        <h1 data-hero="2" className="relative text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{title}</h1>
+        {/* Small phones: the size eases down (to 28px at 320px wide) so short titles stay on two lines */}
+        <h1 data-hero="2" className="relative text-[clamp(1.75rem,8.6vw,2.25rem)] leading-tight font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{title}</h1>
         {children && <div data-hero="3" className="mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </Container>
       <HeroMotion />

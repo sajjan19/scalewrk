@@ -71,9 +71,10 @@ export default function AboutPage() {
         <Container>
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {facts.map((f) => (
-              <li key={f.label} className="flex items-center gap-3">
+              <li key={f.label} className="flex min-w-0 items-center gap-3">
+                {/* min-w-0 lets a long value ("Seattle & Vancouver") wrap inside its column instead of poking out */}
                 <IconBadge icon={f.icon} size="sm" />
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs text-muted">{f.label}</p>
                   <p className="font-semibold">{f.value}</p>
                 </div>

@@ -94,18 +94,19 @@ export default function Home() {
       <section className="theme-dark relative overflow-hidden border-b border-line">
         <div aria-hidden="true" className="line-grid absolute inset-0" />
         <div aria-hidden="true" className="brand-glow absolute inset-0" />
-        <Container className="relative grid items-center gap-8 pt-6 pb-5 sm:gap-12 sm:pt-20 sm:pb-24 lg:grid-cols-[1.15fr_1fr]">
-          {/* Phones: this column fills the visible screen (below the header), so the two buttons sit right
-              above the browser's bottom bar on first load. svh = the screen height with the browser bars showing */}
-          <div className="flex min-h-[calc(100svh-4rem-2.75rem)] flex-col sm:block sm:min-h-0">
+        <Container className="relative grid items-center gap-8 pt-8 pb-10 sm:gap-12 sm:pt-20 sm:pb-24 lg:grid-cols-[1.15fr_1fr]">
+          {/* Phones: badge, headline, line under it, buttons, then the terminal, with no forced full-screen height,
+              so the main button sits right under the headline */}
+          <div>
             <p data-hero="1" className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3 py-1 text-sm text-ink">
               <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
               <span className="sm:hidden">Pre-seed to Series C+, US & Canada</span>
               <span className="hidden sm:inline">Pre-seed to Series C+ startups across the US & Canada</span>
             </p>
             {/* Hero pieces come in one after another on page load, in the order of data-hero (HeroMotion, GSAP) */}
-            {/* One sentence per line, never wrapping (the size shrinks on small phones so it fits) */}
-            <h1 className="mt-5 text-ink text-[clamp(1.75rem,9vw,2.75rem)] leading-[1.08] font-semibold tracking-tight sm:mt-6 sm:text-6xl">
+            {/* One sentence per line, never wrapping (the size shrinks on small phones so it fits, and never grows past
+                9vw on phones, even when someone sets a very large text size) */}
+            <h1 className="mt-5 text-ink text-[min(clamp(1.75rem,9vw,2.75rem),9vw)] leading-[1.08] font-semibold tracking-tight sm:mt-6 sm:text-6xl">
               <span data-hero="2" className="block whitespace-nowrap">
                 Built to <span className="text-gradient">Scale</span>.
               </span>
@@ -116,15 +117,9 @@ export default function Home() {
             <p data-hero="4" className="mt-3 max-w-xl text-lg leading-relaxed text-body text-pretty sm:text-xl">
               AI-powered sourcing. Human expertise.
             </p>
-            {/* Phones: the terminal sits between the subheading and the buttons */}
-            <div className="flex flex-1 items-center justify-center py-4 sm:hidden">
-              <div data-hero="5" className="w-full">
-                <HeroTerminal />
-              </div>
-            </div>
             {/* One button per audience: startups book a call, candidates go to For Candidates.
                 Side by side on every screen; on phones they share the width and "Find a role" is shorter */}
-            <div data-hero="6" className="mt-2 flex gap-2 sm:mt-8 sm:gap-3">
+            <div data-hero="5" className="mt-6 flex gap-2 sm:mt-8 sm:gap-3">
               <Button href={bookingHref} variant="brand" className="flex-1 sm:flex-none">
                 <CalendarIcon /> Book a call
               </Button>
@@ -133,10 +128,14 @@ export default function Home() {
                 <span className="hidden sm:inline">Find your next role</span> <Arrow />
               </Button>
             </div>
+            {/* Phones: the terminal comes after the buttons */}
+            <div data-hero="6" className="mt-8 sm:hidden">
+              <HeroTerminal />
+            </div>
           </div>
 
-          {/* Tablets and desktop: the terminal sits beside the text. It pops up too, a little after the headline */}
-          <div data-hero="5" className="hidden sm:block">
+          {/* Tablets and desktop: the terminal sits beside the text. It comes in just after the buttons */}
+          <div data-hero="6" className="hidden sm:block">
             <HeroTerminal />
           </div>
         </Container>
@@ -149,23 +148,23 @@ export default function Home() {
       {/* What we do */}
       <Section tone="mist">
         <SectionHeading eyebrow="What we do" title="For startups and candidates" />
-        {/* Side by side on every screen. Phones: icon above the title and smaller text so two cards fit */}
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4">
+        {/* Stacked on phones, side by side from tablets up */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {whatWeDo.map((item) => (
             <Link
               key={item.title}
               href={item.href}
-              className={`lift group flex flex-col rounded-2xl border border-line bg-surface p-4 hover:border-brand/30 sm:p-8 ${item.theme}`}
+              className={`lift group flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-6 hover:border-brand/30 sm:p-8 ${item.theme}`}
             >
-              <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <div className="flex items-center gap-4">
                 <IconBadge icon={item.icon} size="lg" />
                 <div>
-                  <p className="text-xs font-medium text-brand sm:text-sm">{item.audience}</p>
-                  <p className="text-base leading-tight font-semibold tracking-tight sm:text-xl">{item.title}</p>
+                  <p className="text-sm font-medium text-brand">{item.audience}</p>
+                  <p className="text-lg leading-tight font-semibold tracking-tight sm:text-xl">{item.title}</p>
                 </div>
               </div>
-              <CheckList items={item.body} className="mt-4 text-sm max-sm:space-y-2 max-sm:[&_li]:gap-2 max-sm:[&_li]:leading-snug sm:mt-5 sm:text-base" />
-              <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-brand group-hover:text-brand-dark sm:pt-6 sm:text-base">
+              <CheckList items={item.body} className="mt-5 text-[15px] sm:text-base" />
+              <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-medium text-brand group-hover:text-brand-dark sm:text-base">
                 {item.link} <Arrow />
               </span>
             </Link>
