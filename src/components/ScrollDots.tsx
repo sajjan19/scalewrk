@@ -49,7 +49,7 @@ export function ScrollDots({ targetId, count, className = "" }: { targetId: stri
       <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous card" className={arrow}>
         <ChevronLeft className="h-5 w-5" aria-hidden="true" />
       </button>
-      <div className="flex gap-2">
+      <div className="flex">
         {Array.from({ length: count }, (_, i) => (
           <button
             key={i}
@@ -57,8 +57,11 @@ export function ScrollDots({ targetId, count, className = "" }: { targetId: stri
             onClick={() => goTo(i)}
             aria-label={`Show card ${i + 1} of ${count}`}
             aria-current={i === active ? "true" : undefined}
-            className={`h-2.5 rounded-full transition-[width,background-color] ${i === active ? "btn-brand w-7" : "w-2.5 bg-line hover:bg-brand/40"}`}
-          />
+            // The button is a 24px tap target; the small dot is drawn inside it
+            className="group flex h-6 min-w-6 items-center justify-center"
+          >
+            <span className={`block h-2.5 rounded-full transition-[width,background-color] ${i === active ? "btn-brand w-7" : "w-2.5 bg-line group-hover:bg-brand/40"}`} />
+          </button>
         ))}
       </div>
       <button type="button" onClick={() => goTo(active + 1)} disabled={active === count - 1} aria-label="Next card" className={arrow}>

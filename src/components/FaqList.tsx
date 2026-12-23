@@ -15,6 +15,7 @@ export function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
   );
 }
 
+// The whole row is the tap target (padding sits on the summary, not the row)
 function FaqItem({ q, a }: { q: string; a: string }) {
   const details = useRef<HTMLDetailsElement>(null);
   const answer = useRef<HTMLDivElement>(null);
@@ -43,15 +44,16 @@ function FaqItem({ q, a }: { q: string; a: string }) {
   }
 
   return (
-    <details ref={details} className="group p-6">
-      <summary onClick={toggle} className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
+    <details ref={details} className="group">
+      <summary onClick={toggle} className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg font-medium">
         {q}
         <span className="text-2xl leading-none text-muted transition-transform group-open:rotate-45" aria-hidden="true">
           +
         </span>
       </summary>
-      <div ref={answer} className="overflow-hidden">
-        <p className="pt-3 leading-relaxed text-body">{a}</p>
+      {/* Shifted up 12px so the answer sits close to its question while the row keeps its padding */}
+      <div ref={answer} className="-translate-y-3 overflow-hidden">
+        <p className="px-6 pb-3 leading-relaxed text-body">{a}</p>
       </div>
     </details>
   );
