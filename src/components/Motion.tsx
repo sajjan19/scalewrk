@@ -16,16 +16,20 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 /* Home hero: every element marked data-hero="1", "2"... comes in by its number (a short fade and rise). */
 export function HeroMotion() {
   useEffect(() => {
-    const items = [...document.querySelectorAll<HTMLElement>("[data-hero]")]
-      .filter((el) => el.offsetParent) // skip the hidden copy (phone vs desktop terminal)
-      .sort((a, b) => Number(a.dataset.hero) - Number(b.dataset.hero));
+    // Every piece, including the hidden copy (phone vs desktop terminal), so whichever copy shows after a
+    // resize or rotation is visible too. Each piece starts at its own number, so both copies come in together.
+    const items = [...document.querySelectorAll<HTMLElement>("[data-hero]")];
     if (reduced()) {
       gsap.set(items, { opacity: 1, y: 0 });
       return;
     }
-    const tween = gsap.fromTo(items, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.09, ease });
+    const tl = gsap.timeline();
+    items.forEach((el) => {
+      tl.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease }, (Number(el.dataset.hero) - 1) * 0.09);
+    });
     return () => {
-      tween.kill();
+      tl.kill();
+      gsap.set(items, { opacity: 1, y: 0 });
     };
   }, []);
   return null;
