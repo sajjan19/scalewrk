@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 
 /*
   The clip behind the Home hero: from Earth down to San Francisco, then New York and back out to Earth (public/hero/).
-  It plays once at its natural speed, about 10 seconds, then rests on the last frame. Phones get a smaller file.
-  People who turn off motion or save data get the last frame as a still image.
+  It loops, about 9 seconds a round: the file's last second fades into its first frames, so there is no jump.
+  It pauses while it is scrolled out of view. Phones get a smaller file.
+  People who turn off motion or save data get a still image of Earth.
 */
 export function HeroVideo({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -27,6 +28,11 @@ export function HeroVideo({ className = "" }: { className?: string }) {
     // when a video has a normal src.
     const stop = new AbortController();
     let url = "";
+    const inView = new IntersectionObserver(([entry]) => {
+      if (!url) return;
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
     const small = window.matchMedia("(max-width: 639px)").matches;
     fetch(small ? "/hero/cities-small.mp4" : "/hero/cities.mp4", { signal: stop.signal })
       .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
@@ -36,12 +42,16 @@ export function HeroVideo({ className = "" }: { className?: string }) {
         video.src = url;
         return video.play();
       })
+      .then(() => {
+        if (!stop.signal.aborted) inView.observe(video);
+      })
       // No clip, or a phone in low-power mode: show the still instead
       .catch(() => {
         if (!stop.signal.aborted) showStill();
       });
     return () => {
       stop.abort();
+      inView.disconnect();
       if (url) URL.revokeObjectURL(url);
     };
   }, []);
@@ -52,6 +62,7 @@ export function HeroVideo({ className = "" }: { className?: string }) {
       className={className}
       poster="/hero/cities-start.webp"
       muted
+      loop
       playsInline
       disablePictureInPicture
       tabIndex={-1}
