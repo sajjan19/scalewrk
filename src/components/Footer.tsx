@@ -36,7 +36,7 @@ export function Footer() {
             href={`mailto:${site.email}`}
             className="rise mt-3.5 flex w-fit max-w-full items-center gap-3 py-1.5 text-white link-gradient"
           >
-            <MailIcon className="h-4 w-4" stroke="#1c39bb" />
+            <MailIcon className="h-4 w-4" stroke="#6a86f5" />
             {/* The address has no spaces, so it may break anywhere if the text is very large */}
             <span className="min-w-0 [overflow-wrap:anywhere]">{site.email}</span>
           </a>

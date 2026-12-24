@@ -526,3 +526,7 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 
 ## 2026-12-23: Home headline
 - Home hero now reads "AI-powered search. / Human connection." (second line light blue, `text-ice`), with "We help venture-backed startups hire engineers, AI specialists and sales leaders across the US and Canada." Buttons: "Book a hiring call" and a "Find your next role" text link. The pre-seed pill was removed because the tagline covers it.
+
+## 2026-12-23: Home polish (impeccable)
+- "Why work with us" is rows with lines instead of a fourth card grid. The small "// label" above headings is gone on Home (the headings already said it); other pages still have it.
+- Home text links have arrows again. The bottom call band puts its button on the right on desktop (all pages) and takes a `className` for spacing.

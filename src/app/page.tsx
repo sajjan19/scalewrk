@@ -4,14 +4,10 @@ import {
   ArrowUpRight,
   UserRound,
   Handshake,
-  HeartHandshake,
   ListChecks,
   Phone,
   Rocket,
-  Sparkles,
   Target,
-  UserCheck,
-  Workflow,
 } from "lucide-react";
 import { FounderExperienceStrip, PlacementsSection } from "@/components/Credibility";
 import { CtaBand } from "@/components/CtaBand";
@@ -22,11 +18,11 @@ import { RoleTiles, SeeAllRolesLink } from "@/components/RoleTiles";
 import { quickRoles, showQuickRoles, showRolePreview } from "@/content/roles";
 import { JobCard } from "@/components/JobCard";
 import { Testimonials } from "@/components/Testimonials";
-import { Arrow, Button, CheckList, Container, Section, SectionHeading } from "@/components/ui";
+import { Button, CheckList, Container, Section, SectionHeading } from "@/components/ui";
 import { IconBadge } from "@/components/visuals";
 import { ProcessCards } from "@/components/ProcessCards";
-import { ScrollDots } from "@/components/ScrollDots";
 import { bookingHref } from "@/content/site";
+import { visibleTestimonials } from "@/content/testimonials";
 import { hasOpenJobs, latestJobs } from "@/content/jobs";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -70,27 +66,23 @@ const steps = [
 
 const reasons = [
   {
-    icon: Sparkles,
     title: "AI and engineering first",
-    body: ["AI and software engineers are our main focus", "We also hire sales teams for startups"],
+    body: "AI and software engineers are our main focus. We also hire sales teams for startups.",
     versus: "Big agencies are spread thin.",
   },
   {
-    icon: UserCheck,
     title: "Hands-on from day one",
-    body: ["Punit runs every search", "With you from the first call to the signed offer"],
+    body: "Punit runs every search. He is with you from the first call to the signed offer.",
     versus: "Big agencies often pass you to a junior.",
   },
   {
-    icon: HeartHandshake,
     title: "Here for the long run",
-    body: ["We build a real relationship with your team", "We grow with you as your team keeps growing"],
+    body: "We build a real relationship with your team. We grow with you as your team keeps growing.",
     versus: "Many recruiters start from zero every time.",
   },
   {
-    icon: Workflow,
     title: "Our own AI recruiting process",
-    body: ["It helps us find and reach the right people faster"],
+    body: "It helps us find and reach the right people faster.",
     versus: "Punit decides who you meet.",
   },
 ];
@@ -131,7 +123,7 @@ export default function Home() {
                 href="/engineers"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-medium text-ink underline-offset-4 hover:underline"
               >
-                Find your next role <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+                Find your next role <ArrowRight className="arrow h-[18px] w-[18px]" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -146,7 +138,10 @@ export default function Home() {
       <Section tone="mist">
         {/* The terminal sums up Scalewrk beside the heading (under it on phones and tablets) */}
         <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-          <SectionHeading eyebrow="What we do" title="For startups and candidates" />
+          <SectionHeading
+            title="For startups and candidates"
+            intro="Focused on the San Francisco Bay Area and New York, hiring across the US and Canada."
+          />
           <div className="theme-dark min-w-0 rounded-xl bg-transparent">
             <HeroTerminal />
           </div>
@@ -168,7 +163,7 @@ export default function Home() {
               </div>
               <CheckList items={item.body} className="mt-5 text-[15px] sm:text-base" />
               <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-medium text-brand group-hover:text-brand-dark sm:text-base">
-                {item.link} <Arrow />
+                {item.link} <ArrowRight className="arrow h-[18px] w-[18px]" aria-hidden="true" />
               </span>
             </Link>
           ))}
@@ -192,9 +187,9 @@ export default function Home() {
       {/* How it works */}
       <Section className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="How it works" title="What happens after you book a call" />
+          <SectionHeading title="What happens after you book a call" />
           <Link href="/startups" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
-            See the full process <Arrow />
+            See the full process <ArrowRight className="arrow h-[18px] w-[18px]" aria-hidden="true" />
           </Link>
         </div>
         <div className="mt-12">
@@ -206,37 +201,30 @@ export default function Home() {
       <Section tone="mist" className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
-            eyebrow="Why Scalewrk"
             title="Why work with us"
             intro="Punit has recruited for tech companies since 2018, including TikTok, PayPal and Sully.ai."
           />
           <Link href="/startups#compare" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
-            See how we compare <Arrow />
+            See how we compare <ArrowRight className="arrow h-[18px] w-[18px]" aria-hidden="true" />
           </Link>
         </div>
-        {/* Phones and tablets: swipeable row. Desktop: 2 by 2 */}
-        <div id="why-cards" className="reveal-row no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-12 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
+        {/* Rows, not cards: what we do, how, and what you often get elsewhere. Stacked on phones */}
+        <ul className="mt-10 border-b border-line sm:mt-12">
           {reasons.map((r) => (
-            <div key={r.title} className="flex w-[82%] shrink-0 snap-start flex-col rounded-2xl bg-surface p-5 ring-1 ring-line sm:w-[60%] sm:p-8 lg:w-auto">
-              <div className="flex items-center gap-4">
-                <IconBadge icon={r.icon} size="lg" />
-                <p className="text-xl leading-tight font-semibold tracking-tight">{r.title}</p>
-              </div>
-              <CheckList items={r.body} className="mt-4" />
-              <div className="mt-auto pt-6">
-                <p className="border-t border-line pt-4 text-sm leading-relaxed text-muted">{r.versus}</p>
-              </div>
-            </div>
+            <li key={r.title} className="grid gap-x-10 gap-y-2 border-t border-line py-6 sm:py-8 lg:grid-cols-[5fr_7fr_4fr] lg:items-baseline">
+              <h3 className="text-xl leading-tight font-semibold tracking-tight text-balance sm:text-2xl">{r.title}</h3>
+              <p className="max-w-xl leading-relaxed text-body text-pretty sm:text-lg">{r.body}</p>
+              <p className="text-[15px] leading-relaxed text-muted text-pretty">{r.versus}</p>
+            </li>
           ))}
-        </div>
-        <ScrollDots targetId="why-cards" count={reasons.length} className="lg:hidden" />
+        </ul>
       </Section>
 
       {/* Roles we hire (preview tiles). Hidden for now, see showRolePreview in roles.ts */}
       {showRolePreview && (
       <Section className="theme-startup">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="Roles we hire" title="Engineering and sales roles" intro="From AI engineers to founding account executives." />
+          <SectionHeading title="Engineering and sales roles" intro="From AI engineers to founding account executives." />
           <SeeAllRolesLink />
         </div>
         <RoleTiles />
@@ -247,9 +235,9 @@ export default function Home() {
       {hasOpenJobs && (
       <Section tone={showRolePreview ? "mist" : "white"} className="theme-engineer">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="Latest jobs" title="Startups hiring now" intro="The newest roles we're hiring for." />
+          <SectionHeading title="Startups hiring now" intro="The newest roles we're hiring for." />
           <Link href="/jobs" className="shrink-0 inline-flex items-center gap-2 nudge font-medium text-brand hover:text-brand-dark">
-            View all jobs <Arrow />
+            View all jobs <ArrowRight className="arrow h-[18px] w-[18px]" aria-hidden="true" />
           </Link>
         </div>
         <ul className="mt-10 space-y-3">
@@ -269,7 +257,8 @@ export default function Home() {
           before it (Why us is grey, Roles white, Latest jobs grey or white) */}
       <Testimonials tone={(hasOpenJobs ? (showRolePreview ? "mist" : "white") : showRolePreview ? "white" : "mist") === "mist" ? "white" : "mist"} />
 
-      <CtaBand />
+      {/* Placements and this band are both white, so the band drops its top space unless testimonials sit between them */}
+      <CtaBand className={visibleTestimonials.length === 0 ? "pt-0 sm:pt-0" : ""} />
     </>
   );
 }

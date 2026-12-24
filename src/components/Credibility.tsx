@@ -18,7 +18,7 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
     <section id="recruited-strip" className={`border-b border-line py-6 sm:py-8 ${className}`}>
       {/* Small label above the names, left-aligned with the page content */}
       <Container>
-        <p className="eyebrow-code">our team has recruited for</p>
+        <p className="font-medium text-body">Our team has recruited for</p>
         {/* Screen readers get the plain list once; the moving logos are just for show */}
         <ul className="sr-only">
           {companies.map((c) => (
@@ -43,8 +43,8 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
         </div>
       </div>
       <Container>
-        <p className="mt-5 font-mono text-sm text-muted sm:text-base">
-          Including <span className="text-ink">VC-backed startups</span>.
+        <p className="mt-5 text-body">
+          Including <span className="font-medium text-ink">VC-backed startups</span>.
         </p>
       </Container>
       {/* Hovering slows the names down instead of stopping them */}
@@ -60,7 +60,7 @@ export function PlacementsSection() {
   if (!showPlacements || placements.length === 0) return null;
   return (
     <Section>
-      <SectionHeading eyebrow="Past placements" title="Roles our team has filled" />
+      <SectionHeading title="Roles our team has filled" />
       {/* Same card as "Why work with us" (icon box, title, list, line, note).
           Phones and tablets: swipeable row. Desktop: 3 across */}
       <ul id="placements" className="reveal-row no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-12 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
