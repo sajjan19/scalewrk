@@ -525,7 +525,7 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - The terminal moved from the hero to the "What we do" section.
 
 ## 2026-12-23: Home headline
-- Home hero now reads "AI-powered search. / Human connection." (second line light blue, `text-ice`), with "We help venture-backed startups hire engineers, AI specialists and sales leaders across the US and Canada." The pill and the two side-by-side buttons ("Book a call", outlined "Find your next role") are the original design; a text-link version was tried and undone.
+- Home hero now reads "AI-powered search. / Human connection." (second line light blue, `text-ice`), with "We help venture-backed startups hire engineers, AI specialists and sales leaders across the US and Canada." The pre-seed pill above the headline is removed. The two side-by-side buttons ("Book a call", outlined "Find your next role") are the original design; a text-link version was tried and undone.
 
 ## 2026-12-23: Home polish (impeccable)
 - "Why work with us" is rows with lines instead of a fourth card grid. The small "// label" above headings is gone on Home (the headings already said it); other pages still have it.

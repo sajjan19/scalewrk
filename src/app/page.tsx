@@ -99,28 +99,23 @@ export default function Home() {
         <HeroVideo className="hero-video absolute inset-x-0 bottom-0 h-80 w-full object-cover mix-blend-screen sm:inset-y-0 sm:right-auto sm:left-[30%] sm:h-full lg:left-[27%] lg:w-[87%]" />
         <Container className="relative pt-8 pb-72 sm:flex sm:min-h-[34rem] sm:items-center sm:py-24 lg:min-h-[min(44rem,calc(100svh-9rem))]">
           <div>
-            <p data-hero="1" className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3 py-1 text-sm text-ink">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-              <span className="sm:hidden">Pre-seed to Series C+, US & Canada</span>
-              <span className="hidden sm:inline">Pre-seed to Series C+ startups across the US & Canada</span>
-            </p>
             {/* Hero pieces come in one after another on page load, in the order of data-hero (HeroMotion, GSAP) */}
             {/* One sentence per line, never wrapping (the size shrinks on small phones so it fits, and never grows past
                 9vw on phones, even when someone sets a very large text size) */}
-            <h1 className="mt-5 text-ink text-[min(clamp(1.75rem,9vw,2.75rem),9vw)] leading-[1.08] font-bold tracking-tight sm:mt-6 sm:text-6xl">
-              <span data-hero="2" className="block whitespace-nowrap">
+            <h1 className="text-ink text-[min(clamp(1.75rem,9vw,2.75rem),9vw)] leading-[1.08] font-bold tracking-tight sm:text-6xl">
+              <span data-hero="1" className="block whitespace-nowrap">
                 AI-powered search.
               </span>
-              <span data-hero="3" className="block whitespace-nowrap text-ice">
+              <span data-hero="2" className="block whitespace-nowrap text-ice">
                 Human connection.
               </span>
             </h1>
-            <p data-hero="4" className="mt-4 max-w-md text-lg leading-relaxed text-ink text-pretty sm:mt-5 sm:text-xl sm:leading-relaxed">
+            <p data-hero="3" className="mt-4 max-w-md text-lg leading-relaxed text-ink text-pretty sm:mt-5 sm:text-xl sm:leading-relaxed">
               We help venture-backed startups hire engineers, AI specialists and sales leaders across the US and Canada.
             </p>
             {/* One button per audience: startups book a call, candidates go to For Candidates.
                 Side by side on every screen; on phones they share the width and "Find a role" is shorter */}
-            <div data-hero="5" className="mt-6 flex gap-2 sm:mt-8 sm:gap-3">
+            <div data-hero="4" className="mt-6 flex gap-2 sm:mt-8 sm:gap-3">
               <Button href={bookingHref} variant="brand" className="flex-1 sm:flex-none">
                 <CalendarIcon /> Book a call
               </Button>
