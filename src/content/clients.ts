@@ -10,6 +10,7 @@
 
 export type Placement = {
   role: string;
+  icon: "rocket" | "layers" | "shield"; // the icon box on the card
   stage?: string; // e.g. "Series B". Leave out if not confirmed
   industry?: string; // broad, e.g. "Fintech"
   location?: string; // e.g. "Remote"
@@ -19,7 +20,7 @@ export type Placement = {
 export const showPlacements = true;
 
 export const placements: Placement[] = [
-  { role: "Founding Engineer", stage: "Seed", industry: "Legal AI", location: "New York, USA", note: "First engineering hire, in person. Needed a past founding engineer who had helped a startup reach its next round." },
-  { role: "Staff Software Engineer, Platform", stage: "Series B", industry: "Mortgage AI", location: "Remote, USA", note: "Senior platform experience and an extremely high engineering bar." },
-  { role: "Senior Security Engineering Manager", stage: "Series B", industry: "Enterprise AI", location: "Remote, USA", note: "Security depth and team leadership in one person." },
+  { role: "Founding Engineer", icon: "rocket", stage: "Seed", industry: "Legal AI", location: "New York, USA", note: "First engineering hire, in person. Needed a past founding engineer who had helped a startup reach its next round." },
+  { role: "Staff Software Engineer, Platform", icon: "layers", stage: "Series B", industry: "Mortgage AI", location: "Remote, USA", note: "Senior platform experience and an extremely high engineering bar." },
+  { role: "Senior Security Engineering Manager", icon: "shield", stage: "Series B", industry: "Enterprise AI", location: "Remote, USA", note: "Security depth and team leadership in one person." },
 ];
