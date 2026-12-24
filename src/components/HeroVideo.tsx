@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /*
   The clip behind the Home hero: the sun rises over North America, seen from space (public/hero/).
-  It plays once, about 24 seconds, then rests on the last frame. Phones get a smaller file.
+  It plays once at its natural speed, about 8 seconds, then rests on the last frame. Phones get a smaller file.
   People who turn off motion or save data get the last frame as a still image.
 */
 export function HeroVideo({ className = "" }: { className?: string }) {
