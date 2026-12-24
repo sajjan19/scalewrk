@@ -98,11 +98,12 @@ export default function Home() {
     <>
       {/* Hero */}
       {/* Background: the Earth clip (HeroVideo). "Screen" blending turns its black into the hero's navy.
-          Phones: it sits under the buttons. Tablets up: it fills the hero, with Earth on the right.
+          Phones: it sits under the buttons. Tablets up: it sits to the right and runs off the edge, so the middle of the clip
+          (Earth, the skylines) clears the headline.
           The hero stays dark (theme-dark); the rest of the page is white. */}
       <section className="theme-dark relative overflow-hidden border-b border-line">
         <div aria-hidden="true" className="brand-glow absolute inset-0" />
-        <HeroVideo className="hero-video absolute inset-x-0 bottom-0 h-80 w-full object-cover object-right mix-blend-screen sm:inset-0 sm:h-full" />
+        <HeroVideo className="hero-video absolute inset-x-0 bottom-0 h-80 w-full object-cover mix-blend-screen sm:inset-y-0 sm:right-auto sm:left-[30%] sm:h-full lg:left-[27%] lg:w-[87%]" />
         <Container className="relative pt-8 pb-72 sm:flex sm:min-h-[34rem] sm:items-center sm:py-24 lg:min-h-[min(44rem,calc(100svh-9rem))]">
           <div>
             <p data-hero="1" className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3 py-1 text-sm text-ink">

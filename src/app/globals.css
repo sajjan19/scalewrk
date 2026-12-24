@@ -927,14 +927,14 @@ body[data-menu="open"] .mobile-book-bar {
 }
 @media (width >= 40rem) {
   .hero-video {
-    mask-image: linear-gradient(to right, transparent 55%, #000 95%);
-    -webkit-mask-image: linear-gradient(to right, transparent 55%, #000 95%);
+    mask-image: linear-gradient(to right, transparent 5%, rgb(0 0 0 / 0.3) 42%, #000 85%);
+    -webkit-mask-image: linear-gradient(to right, transparent 5%, rgb(0 0 0 / 0.3) 42%, #000 85%);
   }
 }
 @media (width >= 64rem) {
   .hero-video {
-    mask-image: linear-gradient(to right, transparent 36%, #000 68%);
-    -webkit-mask-image: linear-gradient(to right, transparent 36%, #000 68%);
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.22) 24%, #000 50%);
+    -webkit-mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.22) 24%, #000 50%);
   }
 }
 

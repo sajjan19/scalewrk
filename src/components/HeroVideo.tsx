@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /*
-  The clip behind the Home hero: the sun rises over North America, seen from space (public/hero/).
-  It plays once at its natural speed, about 8 seconds, then rests on the last frame. Phones get a smaller file.
+  The clip behind the Home hero: from Earth down to San Francisco, then New York and back out to Earth (public/hero/).
+  It plays once at its natural speed, about 10 seconds, then rests on the last frame. Phones get a smaller file.
   People who turn off motion or save data get the last frame as a still image.
 */
 export function HeroVideo({ className = "" }: { className?: string }) {
@@ -16,7 +16,7 @@ export function HeroVideo({ className = "" }: { className?: string }) {
     const showStill = () => {
       video.removeAttribute("src");
       video.load();
-      video.poster = "/hero/sunrise-end.webp";
+      video.poster = "/hero/cities-end.webp";
     };
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -28,7 +28,7 @@ export function HeroVideo({ className = "" }: { className?: string }) {
     const stop = new AbortController();
     let url = "";
     const small = window.matchMedia("(max-width: 639px)").matches;
-    fetch(small ? "/hero/sunrise-small.mp4" : "/hero/sunrise.mp4", { signal: stop.signal })
+    fetch(small ? "/hero/cities-small.mp4" : "/hero/cities.mp4", { signal: stop.signal })
       .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
       .then((blob) => {
         url = URL.createObjectURL(blob);
@@ -50,7 +50,7 @@ export function HeroVideo({ className = "" }: { className?: string }) {
     <video
       ref={ref}
       className={className}
-      poster="/hero/sunrise-start.webp"
+      poster="/hero/cities-start.webp"
       muted
       playsInline
       disablePictureInPicture
