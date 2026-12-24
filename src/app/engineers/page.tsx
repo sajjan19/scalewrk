@@ -21,15 +21,15 @@ const realJobs = visibleJobs.filter((j) => !j.example).length;
 const steps = [
   { icon: FileText, title: "Share your profile", body: ["Your LinkedIn or resume", "What you want next"] },
   { icon: Phone, title: "Intro call", body: ["We learn your goals", "Skills, stage and pay"] },
-  { icon: Target, title: "Roles that fit", body: ["Only startups that match", "The real story up front"] },
+  { icon: Target, title: "Roles that fit", body: ["Only startups that fit what you want", "We tell you what the job is really like"] },
   { icon: Handshake, title: "Interviews and offer", body: ["We guide you through each step", "Honest feedback either way"] },
 ];
 
 // What candidates can count on
 const promises = [
-  { icon: Eye, text: "The real story up front: stage, team, role and pay" },
+  { icon: Eye, text: "You'll know the stage, team, role and pay up front" },
   { icon: Target, text: "We only reach out when a role fits what you want" },
-  { icon: MessageSquare, text: "Honest feedback, yes or no" },
+  { icon: MessageSquare, text: "You'll get honest feedback, even if it's a no" },
   { icon: Lock, text: "We never share your profile without your OK" },
   { icon: MapPin, text: "Roles across the US and Canada. Remote, hybrid or open to moving? Tell us." },
 ];
