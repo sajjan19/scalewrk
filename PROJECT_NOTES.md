@@ -523,3 +523,6 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - The hero background is a 10-second flight from Earth to San Francisco, New York and back to Earth, at its natural speed (slowing it down made it stutter, so longer versions need longer footage) (`src/components/HeroVideo.tsx`, files in `public/hero/`). It loops: the last 20 frames of the source are cross-faded into the first 20, so a new clip needs the same treatment. It pauses when scrolled out of view. Reduced motion, data saver and blocked playback get the still.
 - It's fetched as a whole file because the host doesn't answer range requests, which iPhones need for a normal video src.
 - The terminal moved from the hero to the "What we do" section.
+
+## 2026-12-23: Home headline
+- Home hero now reads "AI-powered search. / Human connection." (second line light blue, `text-ice`), with "We help venture-backed startups hire engineers, AI specialists and sales leaders across the US and Canada." Buttons: "Book a hiring call" and a "Find your next role" text link. The pre-seed pill was removed because the tagline covers it.

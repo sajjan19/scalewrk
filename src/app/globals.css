@@ -20,6 +20,7 @@
   --color-violet: #6a86f5; /* gradient start: blue, the primary colour (names kept from the old purple and blue) */
   --color-blue: #00a693; /* gradient end: Persian green, the secondary colour */
   --color-green: #00a693; /* Persian green for labels and small accents */
+  --color-ice: #a8e4ff; /* light blue second line of the Home headline, dark backgrounds only */
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, monospace;
