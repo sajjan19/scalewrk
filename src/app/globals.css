@@ -933,8 +933,8 @@ body[data-menu="open"] .mobile-book-bar {
 }
 @media (width >= 64rem) {
   .hero-video {
-    mask-image: linear-gradient(to right, transparent 25%, #000 65%);
-    -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 65%);
+    mask-image: linear-gradient(to right, transparent 36%, #000 68%);
+    -webkit-mask-image: linear-gradient(to right, transparent 36%, #000 68%);
   }
 }
 

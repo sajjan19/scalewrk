@@ -97,8 +97,8 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      {/* Background: the network clip (HeroVideo). "Screen" blending turns its black into the hero's navy.
-          Phones: it sits under the buttons. Tablets up: it fills the hero, with the lights on the right.
+      {/* Background: the Earth clip (HeroVideo). "Screen" blending turns its black into the hero's navy.
+          Phones: it sits under the buttons. Tablets up: it fills the hero, with Earth on the right.
           The hero stays dark (theme-dark); the rest of the page is white. */}
       <section className="theme-dark relative overflow-hidden border-b border-line">
         <div aria-hidden="true" className="brand-glow absolute inset-0" />
