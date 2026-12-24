@@ -518,3 +518,8 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 
 - **2026-12-17:** Connected scalewrk.ai (DNS in Cloudflare, in Punit's account; Mandeep is an Administrator). Then moved hosting from Vercel to Cloudflare, because Vercel's free plan is non-commercial. The site is now a static export (`output: "export"`, `images.unoptimized`), served by Cloudflare Workers static assets (`wrangler.jsonc`). Static export has no image optimization, so city photos were shrunk to 1600px wide (~300 KB each). Redirects moved to `public/_redirects`; `public/_headers` serves the extension-less OG images as PNG. Metadata image routes need `export const dynamic = "force-static"`. With no open jobs, `/jobs/[slug]` builds one placeholder page (`/jobs/none`) that shows the 404.
 - **2026-12-17:** scalewrk.ai now served by Cloudflare (Worker `scalewrk`, custom domains scalewrk.ai and www.scalewrk.ai; Redirect Rule sends www to the root). Vercel no longer serves the site.
+
+## 2026-12-23: Home hero video
+- The hero background is a 4-second clip, lights joining into a network (`src/components/HeroVideo.tsx`, files in `public/hero/`). It plays once and rests on the last frame. Reduced motion, data saver and blocked playback get the still.
+- It's fetched as a whole file because the host doesn't answer range requests, which iPhones need for a normal video src.
+- The terminal moved from the hero to the "What we do" section.

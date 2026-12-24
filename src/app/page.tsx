@@ -14,6 +14,7 @@ import {
 import { FounderExperienceStrip, PlacementsSection } from "@/components/Credibility";
 import { CtaBand } from "@/components/CtaBand";
 import { HeroTerminal } from "@/components/HeroTerminal";
+import { HeroVideo } from "@/components/HeroVideo";
 import { HeroMotion } from "@/components/Motion";
 import { RoleTiles, SeeAllRolesLink } from "@/components/RoleTiles";
 import { quickRoles, showQuickRoles, showRolePreview } from "@/content/roles";
@@ -96,14 +97,13 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      {/* Background: Cascadia's look, a faint line grid that fades out downwards with a soft green glow on top.
+      {/* Background: the network clip (HeroVideo). "Screen" blending turns its black into the hero's navy.
+          Phones: it sits under the buttons. Tablets up: it fills the hero, with the lights on the right.
           The hero stays dark (theme-dark); the rest of the page is white. */}
       <section className="theme-dark relative overflow-hidden border-b border-line">
-        <div aria-hidden="true" className="line-grid absolute inset-0" />
         <div aria-hidden="true" className="brand-glow absolute inset-0" />
-        <Container className="relative grid items-center gap-8 pt-8 pb-10 sm:gap-12 sm:pt-20 sm:pb-24 lg:grid-cols-[1.15fr_1fr]">
-          {/* Phones: badge, headline, line under it, buttons, then the terminal, with no forced full-screen height,
-              so the main button sits right under the headline */}
+        <HeroVideo className="hero-video absolute inset-x-0 bottom-0 h-80 w-full object-cover object-right mix-blend-screen sm:inset-0 sm:h-full" />
+        <Container className="relative pt-8 pb-72 sm:flex sm:min-h-[34rem] sm:items-center sm:py-24 lg:min-h-[min(44rem,calc(100svh-9rem))]">
           <div>
             <p data-hero="1" className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3 py-1 text-sm text-ink">
               <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
@@ -135,15 +135,6 @@ export default function Home() {
                 <span className="hidden sm:inline">Find your next role</span> <Arrow />
               </Button>
             </div>
-            {/* Phones: the terminal comes after the buttons */}
-            <div data-hero="6" className="mt-8 sm:hidden">
-              <HeroTerminal />
-            </div>
-          </div>
-
-          {/* Tablets and desktop: the terminal sits beside the text. It comes in just after the buttons */}
-          <div data-hero="6" className="hidden sm:block">
-            <HeroTerminal />
           </div>
         </Container>
         <HeroMotion />
@@ -154,7 +145,13 @@ export default function Home() {
 
       {/* What we do */}
       <Section tone="mist">
-        <SectionHeading eyebrow="What we do" title="For startups and candidates" />
+        {/* The terminal sums up Scalewrk beside the heading (under it on phones and tablets) */}
+        <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+          <SectionHeading eyebrow="What we do" title="For startups and candidates" />
+          <div className="theme-dark min-w-0 rounded-xl bg-transparent">
+            <HeroTerminal />
+          </div>
+        </div>
         {/* Stacked on phones, side by side from tablets up */}
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {whatWeDo.map((item) => (

@@ -920,6 +920,24 @@ body[data-menu="open"] .mobile-book-bar {
     radial-gradient(ellipse 65% 60% at 50% 0%, rgb(0 166 147 / 0.18), transparent 70%);
 }
 
+/* Hero clip (HeroVideo.tsx): fades out towards the text, so the words stay easy to read */
+.hero-video {
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}
+@media (width >= 40rem) {
+  .hero-video {
+    mask-image: linear-gradient(to right, transparent 55%, #000 95%);
+    -webkit-mask-image: linear-gradient(to right, transparent 55%, #000 95%);
+  }
+}
+@media (width >= 64rem) {
+  .hero-video {
+    mask-image: linear-gradient(to right, transparent 25%, #000 65%);
+    -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 65%);
+  }
+}
+
 /* Hero terminal (HeroTerminal.tsx): the text scales with the box so the longest line fits, from 12px up to 14px.
    On narrow phones it stays at 12px and a long value wraps onto a second line instead of shrinking further. */
 .terminal-box {
