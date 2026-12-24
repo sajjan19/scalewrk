@@ -23,7 +23,7 @@ export default function TestimonialPage() {
           How was working with <span className="text-gradient">Scalewrk</span>?
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-body">
-          Thanks for taking a minute. It helps other founders and engineers decide if we&apos;re right for them.
+          Thank you for taking a minute. Your words help other founders and engineers decide if we&apos;re the right fit.
         </p>
 
         <div className="mt-10 rounded-2xl p-0 sm:p-8 sm:ring-1 sm:ring-line">

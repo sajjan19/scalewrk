@@ -24,11 +24,11 @@ export const metadata = pageMetadata({
 
 const process = [
   { icon: Phone, title: "Kickoff call", body: ["We learn your product, team and customers", "Who you need first"] },
-  { icon: Target, title: "Plan the role", body: ["Skills and interview steps", "Pay and how to sell the role", "You approve it before we start"] },
+  { icon: Target, title: "Plan the role", body: ["Skills and interview steps", "Pay and the pitch", "You approve it before we start"] },
   { icon: Search, title: "Find people", body: ["People who aren't on job boards", "We screen every one first"] },
   { icon: ListChecks, title: "Shortlist", body: ["5 to 10 strong people", "Notes on why each one fits"] },
   { icon: Handshake, title: "Interview and hire", body: ["We handle scheduling", "We collect feedback", "We help you make the offer"] },
-  { icon: Repeat, title: "Stay with you", body: ["We already know your team", "Your next hire starts faster"] },
+  { icon: Repeat, title: "Stay with you", body: ["We already know your team", "Every next hire starts faster"] },
 ];
 
 const columns = ["In-house only", "Big agency", "Scalewrk"];
@@ -51,11 +51,11 @@ const comparison: { label: string; values: [boolean, string][] }[] = [
     ],
   },
   {
-    label: "Your shortlist",
+    label: "Shortlist that fits",
     values: [
       [false, "Whoever applies"],
       [false, "Lots of resumes"],
-      [true, "5 to 10 people who fit"],
+      [true, "5 to 10 great matches"],
     ],
   },
   {
@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: "What does it cost?",
-    a: "We charge a percentage of the hire's first-year salary. You only pay when you hire someone.",
+    a: "A percentage of the hire's first-year salary. You only pay when you hire someone.",
   },
 ];
 
@@ -125,7 +125,7 @@ export default function StartupsPage() {
 
       {/* Comparison */}
       <Section tone="mist" id="compare">
-        <SectionHeading eyebrow="How we compare" title="In-house, big agency or Scalewrk?" intro="Your three ways to hire, side by side." />
+        <SectionHeading eyebrow="How we compare" title="In-house, big agency or Scalewrk?" intro="Your three hiring options at a glance." />
 
         {/* Phones: one card per option */}
         <div className="mt-10 space-y-4 md:hidden">

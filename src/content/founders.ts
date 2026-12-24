@@ -38,8 +38,8 @@ export const founders: Founder[] = [
     photo: "/founders/punit.jpg",
     location: "Vancouver, BC",
     bio: [
-      "Punit has been a tech recruiter since 2018 and has hired for companies like TikTok, PayPal and Sully.ai. He has done both technical and corporate recruiting, with a focus on AI startups.",
-      "He hires for engineering, sales and go-to-market teams. He runs the whole search himself, from finding and screening people to interviews and offers.",
+      "Punit has worked in tech recruiting since 2018, hiring for high-growth companies like TikTok, PayPal and Sully.ai. He has experience across technical and corporate recruiting, with a focus on AI startups.",
+      "He has hired across engineering, sales and go-to-market teams. He leads the full hiring process, from sourcing and screening candidates to managing interviews and offers.",
     ],
     experienceAt: ["TikTok", "PayPal", "Sully.ai"],
     education: [{ name: "British Columbia Institute of Technology (BCIT)", detail: "School of Business + Media" }],
@@ -63,13 +63,13 @@ export const founders: Founder[] = [
     photo: "/founders/mandeep-sajjan-square.jpg",
     location: "Seattle, WA & Vancouver, BC",
     bio: [
-      "Mandeep runs the AI side of Scalewrk. He builds the tools and automation behind our recruiting and looks after everything technical.",
-      "He spent seven years at Apple in sales, the Genius Bar and Apple Business. He has also worked as an AI automation consultant, setting up AI for businesses in Canada and the US.",
+      "Mandeep powers the “AI” in our AI-powered sourcing. He manages the AI tools, automation and technical side of Scalewrk’s recruiting, building workflows that help startups build the teams behind their growth.",
+      "He spent seven years at Apple in sales, the Genius Bar and Apple Business. As an AI automation consultant, he set up AI for businesses in Canada and the US to help them grow.",
     ],
     experienceAt: [],
     previouslyAt: [
       { name: "Apple", detail: "Sales, Genius Bar and Apple Business" },
-      { name: "AI automation consulting", detail: "Set up AI for businesses in Canada and the US" },
+      { name: "AI automation consulting", detail: "Set up AI to help businesses in Canada and the US grow" },
     ],
     education: [
       { name: "University of British Columbia (UBC)", detail: "BSc in Computer Science" },

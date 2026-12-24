@@ -19,12 +19,12 @@ const statements = [
   {
     icon: Target,
     label: "Mission",
-    text: "We help growing startups hire great engineers and salespeople. We also help those people find a startup where they can do their best work.",
+    text: "Help growing startups hire great engineers and salespeople. Help those people find the startup where they can do their best work.",
   },
   {
     icon: Compass,
     label: "Vision",
-    text: "We want to be the first call a startup makes when it needs to hire and the first call you make when you want a new job.",
+    text: "To be the first call a startup makes when it needs to grow its team and the first call a candidate makes when they want something new.",
   },
 ];
 
@@ -37,12 +37,12 @@ const values = [
   {
     icon: Filter,
     title: "Selective",
-    body: ["You see 5 to 10 people who fit", "We don't send a long list of maybes"],
+    body: ["A few of the right people", "Not a long list of maybes", "Your time matters"],
   },
   {
     icon: HeartHandshake,
-    title: "We stick around",
-    body: ["We learn your company once", "Come back to us for your next AI, engineering or sales hire"],
+    title: "Here for the long run",
+    body: ["We learn your company once", "We keep showing up", "Your recruiter for every AI, engineering and sales hire"],
   },
 ];
 

@@ -21,7 +21,7 @@ export default function ContactPage() {
             <Eyebrow>Contact</Eyebrow>
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Get in touch</h1>
             <p className="mt-4 text-lg leading-relaxed text-body">
-              Email us, call us or fill out the form.
+              Reach us by email or phone, or send a quick message by filling out the form.
             </p>
             <div className="mt-6 space-y-2 text-lg">
               <a href={`mailto:${site.email}`} className="rise flex w-fit items-center gap-3 font-medium text-brand hover:text-brand-dark">

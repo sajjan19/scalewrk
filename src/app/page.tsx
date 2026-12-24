@@ -42,7 +42,7 @@ const whatWeDo = [
     theme: "theme-startup",
     audience: "For Startups",
     title: "Build your next great team",
-    body: ["We hire engineers, AI people and go-to-market teams", "AI helps us find people and Punit reviews each one", "We're with you from the first call to the signed offer"],
+    body: ["Specialized engineering, AI and go-to-market recruitment", "AI-powered sourcing and personalized screening", "End-to-end recruitment, from kickoff to signed offer"],
     href: "/startups",
     link: "Partner with us",
   },
@@ -51,7 +51,7 @@ const whatWeDo = [
     theme: "theme-engineer",
     audience: "For Candidates",
     title: "Make your next career move count",
-    body: ["Jobs at venture-backed startups", "Roles picked around what you want next", "Help all the way through your interviews"],
+    body: ["Access opportunities at venture-backed startups", "Personalized matching based on your career goals", "Dedicated support throughout your interview journey"],
     href: "/engineers",
     link: "Explore opportunities",
   },
@@ -60,7 +60,7 @@ const whatWeDo = [
 const steps = [
   // Same wording as the process on the For Startups page
   { icon: Phone, title: "Kickoff call", body: ["We learn your product, team and customers", "Who you need first"] },
-  { icon: Target, title: "Plan the role", body: ["Skills and interview steps", "Pay and how to sell the role", "You approve it before we start"] },
+  { icon: Target, title: "Plan the role", body: ["Skills and interview steps", "Pay and the pitch", "You approve it before we start"] },
   { icon: ListChecks, title: "Shortlist", body: ["5 to 10 strong people", "Notes on why each one fits"] },
   { icon: Handshake, title: "Interview and hire", body: ["We handle scheduling", "We collect feedback", "We help you make the offer"] },
 ];
@@ -70,18 +70,18 @@ const reasons = [
     icon: Sparkles,
     title: "AI and engineering first",
     body: ["AI and software engineers are our main focus", "We also hire sales teams for startups"],
-    versus: "Big agencies hire for every industry.",
+    versus: "Big agencies are spread thin.",
   },
   {
     icon: UserCheck,
-    title: "You work with Punit",
-    body: ["He runs every search himself", "He's there from the first call to the signed offer"],
+    title: "Hands-on from day one",
+    body: ["Punit runs every search", "With you from the first call to the signed offer"],
     versus: "Big agencies often pass you to a junior.",
   },
   {
     icon: HeartHandshake,
-    title: "We stick around",
-    body: ["We get to know your team", "When you hire again, we already know what you need"],
+    title: "Here for the long run",
+    body: ["We build a real relationship with your team", "We grow with you as your team keeps growing"],
     versus: "Many recruiters start from zero every time.",
   },
   {
