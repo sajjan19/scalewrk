@@ -530,3 +530,8 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 ## 2026-12-23: Home polish (impeccable)
 - "Why work with us" is rows with lines instead of a fourth card grid. The small "// label" above headings is gone on Home (the headings already said it); other pages still have it.
 - Home text links have arrows again. The bottom call band puts its button on the right on desktop (all pages) and takes a `className` for spacing.
+
+## 2026-12-24: Astryx added, not used yet
+- Meta's Astryx design system (beta, MIT) is installed: `@astryxdesign/core`, `theme-neutral`, `@stylexjs/stylex`, plus the CLI as a dev tool. No page uses it, so visitors get nothing extra.
+- `astryx init` was not run because it writes into AGENTS.md. Component docs: `node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs component <Name>`.
+- To remove: `npm uninstall @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex @astryxdesign/cli`.
