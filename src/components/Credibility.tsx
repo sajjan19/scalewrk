@@ -55,14 +55,14 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
 // "Past placements" on Home: roles our team has filled, without company names (src/content/clients.ts)
 const roleIcons = { rocket: Rocket, layers: Layers, shield: ShieldCheck };
 
-// Three cards of the same size, side by side on computers and stacked on phones and tablets. The first one is navy.
+// Three cards of the same size, side by side on computers and stacked on phones and tablets.
 export function PlacementsSection() {
   if (!showPlacements || placements.length === 0) return null;
   return (
     <Section>
       <SectionHeading title="Roles our team has filled" />
       <ul id="placements" className="mt-10 grid auto-rows-fr gap-4 sm:mt-12 lg:grid-cols-3">
-        {placements.map((p, i) => {
+        {placements.map((p) => {
           const facts = [
             { icon: TrendingUp, text: p.stage },
             { icon: Building2, text: p.industry },
@@ -71,7 +71,7 @@ export function PlacementsSection() {
           return (
             <li
               key={p.role}
-              className={`flex flex-col rounded-2xl border p-6 xl:p-8 ${i === 0 ? "theme-dark border-transparent" : "border-line bg-surface"}`}
+              className="flex flex-col rounded-2xl border border-line bg-surface p-6 xl:p-8"
             >
               <div className="flex items-start justify-between">
                 <IconBadge icon={roleIcons[p.icon]} size="lg" />

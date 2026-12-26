@@ -5,8 +5,6 @@
   Company names stay off the site (decided 2026-12-21). Keep the details broad too:
   a stage, a niche and a city together can be enough to work out who it is.
 
-  The first role gets the navy card, so put the strongest one first.
-
   `showPlacements`: false hides the whole section.
 */
 
