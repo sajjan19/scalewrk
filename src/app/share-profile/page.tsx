@@ -72,14 +72,14 @@ export default function ShareProfilePage() {
             <Suspense fallback={null}>
               <AppliedJob />
             </Suspense>
-            <Field label="Full name" name="name" required autoComplete="name" />
+            <Field label="Full name" name="name" required error="Enter your full name." autoComplete="name" />
             <Field label="Email" name="email" type="email" required autoComplete="email" />
             <Field
               label="LinkedIn profile"
               name="linkedin"
-              type="url"
+              type="linkedin"
               required
-              placeholder="https://www.linkedin.com/in/yourname"
+              placeholder="linkedin.com/in/yourname"
             />
             <PrimaryRole />
             <div className="grid gap-5 sm:grid-cols-2">

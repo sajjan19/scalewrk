@@ -59,7 +59,7 @@ export default function ContactPage() {
               successTitle="Message sent."
               successBody="Thanks for reaching out. We'll get back to you soon."
             >
-              <Field label="Name" name="name" required autoComplete="name" />
+              <Field label="Name" name="name" required error="Enter your name." autoComplete="name" />
               <Field label="Email" name="email" type="email" required autoComplete="email" />
               <Field label="Company" name="company" autoComplete="organization" />
               <ContactReason />

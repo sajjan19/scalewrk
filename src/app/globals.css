@@ -11,6 +11,8 @@
   --color-body: #b4b4bd; /* paragraph text, 9:1 on the page */
   --color-muted: #a1a1aa; /* captions, labels, 7.5:1 on the page */
   --color-line: rgb(255 255 255 / 0.09); /* borders, dividers */
+  --color-field: #7a83a6; /* edges of form fields, at least 3:1 so they're easy to see */
+  --color-error: #ff9b9b; /* form messages */
   --color-mist: #111c46; /* every other section, a shade lighter than the page */
   --color-surface: #0f1940; /* cards */
   --color-night: #0b1433; /* the page and footer */
@@ -51,6 +53,8 @@ body:has(main > .theme-dark:first-child, main > :first-child > .theme-dark:first
   --color-body: #3f3f46;
   --color-muted: #52525b;
   --color-line: rgb(0 0 0 / 0.09);
+  --color-field: #858995;
+  --color-error: #b91c1c;
   --color-mist: #f2f4f9;
   --color-surface: #ffffff;
   --color-night: #ffffff;
@@ -66,6 +70,8 @@ body:has(main > .theme-dark:first-child, main > :first-child > .theme-dark:first
   --color-body: #b4b4bd;
   --color-muted: #a1a1aa;
   --color-line: rgb(255 255 255 / 0.09);
+  --color-field: #7a83a6;
+  --color-error: #ff9b9b;
   --color-mist: #111c46;
   --color-surface: #0f1940;
   --color-night: #0b1433;

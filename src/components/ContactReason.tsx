@@ -27,9 +27,9 @@ export function ContactReason() {
         <Select label="Open to relocating?" name="relocation" options={["Yes", "Maybe, for the right role", "No"]} />
       )}
       {reason === "Something else" && (
-        <Field label="Tell us who you are" name="reason_other" required placeholder="Recruiter, journalist, student, event organizer…" />
+        <Field label="Tell us who you are" name="reason_other" required error="Tell us who you are." placeholder="Recruiter, journalist, student, event organizer…" />
       )}
-      <TextArea label="Message" name="message" required placeholder={messageHints[reason] ?? "How can we help?"} />
+      <TextArea label="Message" name="message" required error="Write a short message." placeholder={messageHints[reason] ?? "How can we help?"} />
     </>
   );
 }

@@ -9,6 +9,7 @@ export function PrimaryRole() {
       label="What role are you looking for?"
       name="role"
       required
+      error="Tell us the role you want."
       placeholder="e.g. Backend Engineer, Founding AE, SDR"
       suggestions={roles.map((r) => r.name)}
     />

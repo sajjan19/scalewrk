@@ -531,7 +531,8 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - "Why work with us" is rows with lines instead of a fourth card grid. The small "// label" above headings is gone on Home (the headings already said it); other pages still have it.
 - Home text links have arrows again. The bottom call band puts its button on the right on desktop (all pages) and takes a `className` for spacing.
 
-## 2026-12-24: Astryx added, not used yet
-- Meta's Astryx design system (beta, MIT) is installed: `@astryxdesign/core`, `theme-neutral`, `@stylexjs/stylex`, plus the CLI as a dev tool. No page uses it, so visitors get nothing extra.
-- `astryx init` was not run because it writes into AGENTS.md. Component docs: `node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs component <Name>`.
-- To remove: `npm uninstall @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex @astryxdesign/cli`.
+## 2026-12-25: Clearer forms, Astryx removed
+- Astryx (Meta's design system) was tried on Share your profile and removed: it made that page about 70% heavier. The trial is on the local branch `astryx-form`.
+- Its best ideas now live in our own fields (`src/components/Form.tsx`), so all three forms have them: a message under each field that needs fixing (focus goes to the first one), "Required" or "Optional" on every field and darker field edges (`--color-field`). Set a field's message with `error`.
+- LinkedIn fields use `type="linkedin"`: people can leave out https:// and we add it before sending.
+- The resume can be dragged in and removed. Wrong file types and files over 10 MB are caught when chosen.

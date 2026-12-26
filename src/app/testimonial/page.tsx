@@ -41,7 +41,7 @@ export default function TestimonialPage() {
               options={["Founder or hiring manager", "Engineer we placed", "Other"]}
             />
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Name" name="name" required autoComplete="name" />
+              <Field label="Name" name="name" required error="Enter your name." autoComplete="name" />
               <Field label="Email" name="email" type="email" required autoComplete="email" hint="Never shown on the site." />
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -52,6 +52,7 @@ export default function TestimonialPage() {
               label="Your testimonial"
               name="testimonial"
               required
+              error="Write a few words about working with us."
               placeholder="What was it like working with us? What changed for you or your team?"
             />
             <Select label="Overall, how was it?" name="rating" options={["5 - Excellent", "4 - Great", "3 - Good", "2 - Fair", "1 - Poor"]} />
@@ -61,7 +62,7 @@ export default function TestimonialPage() {
               required
               options={["Full name, title and company", "First name and title only", "Anonymous"]}
             />
-            <Field label="LinkedIn profile" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/yourname" />
+            <Field label="LinkedIn profile" name="linkedin" type="linkedin" placeholder="linkedin.com/in/yourname" />
             <Checkbox
               name="permission"
               label="Scalewrk can share this testimonial on its website and social media, credited the way I chose above."
