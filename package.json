@@ -17,6 +17,7 @@
     "simple-icons": "^16.35.0"
   },
   "devDependencies": {
+    "@21st-dev/cli": "^2.0.8",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

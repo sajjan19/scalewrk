@@ -536,3 +536,8 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - Its best ideas now live in our own fields (`src/components/Form.tsx`), so all three forms have them: a message under each field that needs fixing (focus goes to the first one), "Required" or "Optional" on every field and darker field edges (`--color-field`). Set a field's message with `error`.
 - LinkedIn fields use `type="linkedin"`: people can leave out https:// and we add it before sending.
 - The resume can be dragged in and removed. Wrong file types and files over 10 MB are caught when chosen.
+
+## 2026-12-26: 21st.dev tool added
+- `@21st-dev/cli` is a dev tool for finding ready-made components on 21st.dev. Nothing on the site uses it. Run it as `DO_NOT_TRACK=1 ./node_modules/.bin/21st search "logo cloud"` (turns off its usage reports). It needs `21st login` first; free accounts get a small number of component downloads a day.
+- `21st setup` was not run, because it connects itself to every code editor. Restyle anything taken from it to match our colors and fonts.
+- To remove: `npm uninstall @21st-dev/cli`.
