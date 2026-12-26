@@ -532,7 +532,7 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - Home text links have arrows again. The bottom call band puts its button on the right on desktop (all pages) and takes a `className` for spacing.
 
 ## 2026-12-25: Clearer forms, Astryx removed
-- Astryx (Meta's design system) was tried on Share your profile and removed: it made that page about 70% heavier. The trial is on the local branch `astryx-form`.
+- Astryx (Meta's design system) was tried on Share your profile and removed: it made that page about 70% heavier.
 - Its best ideas now live in our own fields (`src/components/Form.tsx`), so all three forms have them: a message under each field that needs fixing (focus goes to the first one), "Required" or "Optional" on every field and darker field edges (`--color-field`). Set a field's message with `error`.
 - LinkedIn fields use `type="linkedin"`: people can leave out https:// and we add it before sending.
 - The resume can be dragged in and removed. Wrong file types and files over 10 MB are caught when chosen.
