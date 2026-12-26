@@ -47,8 +47,8 @@ function useBehind(pathname: string) {
     let frame = 0;
     const check = () => {
       frame = 0;
-      const el = document.elementFromPoint(window.innerWidth / 2, 72);
-      setDark(!!el?.closest(".theme-dark, footer"));
+      // Dark only when both sides of the middle are dark, so a navy card on one half doesn't count
+      setDark([0.35, 0.65].every((x) => document.elementFromPoint(window.innerWidth * x, 72)?.closest(".theme-dark, footer")));
       // The section being read is the one filling most of the screen: look 40% of the way down, not just under the bar
       const sec = document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.4)?.closest("section");
       const label = sec && !sec.querySelector("h1") ? sec.querySelector(".eyebrow-code")?.textContent : null;

@@ -1,9 +1,8 @@
 import { Building2, CircleCheck, Layers, MapPin, Rocket, ShieldCheck, TrendingUp } from "lucide-react";
 import { Container, Section, SectionHeading } from "./ui";
 import { DrawMotion, MarqueeMotion } from "./Motion";
-import { ScrollDots } from "./ScrollDots";
 import { IconBadge } from "./visuals";
-import { placements, showPlacements } from "@/content/clients";
+import { placements, showPlacements, type Placement } from "@/content/clients";
 import { founders } from "@/content/founders";
 import { alsoRecruitedFor } from "@/content/companyLogos";
 
@@ -56,48 +55,68 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
 // "Past placements" on Home: roles our team has filled, without company names (src/content/clients.ts)
 const roleIcons = { rocket: Rocket, layers: Layers, shield: ShieldCheck };
 
+function Filled() {
+  return (
+    <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
+      <CircleCheck data-draw className="h-4 w-4" aria-hidden="true" />
+      Filled
+    </p>
+  );
+}
+
+// Stage, industry and location, each with its own icon
+function PlacementFacts({ p, className }: { p: Placement; className: string }) {
+  const facts = [
+    { icon: TrendingUp, text: p.stage },
+    { icon: Building2, text: p.industry },
+    { icon: MapPin, text: p.location },
+  ].filter((f) => f.text);
+  return (
+    <ul className={`flex text-body ${className}`}>
+      {facts.map((f) => (
+        <li key={f.text} className="flex items-center gap-2">
+          <f.icon className="h-4 w-4 flex-none text-brand" aria-hidden="true" />
+          {f.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The first placement gets the big navy card; the rest stack beside it (below it on phones and tablets)
 export function PlacementsSection() {
   if (!showPlacements || placements.length === 0) return null;
+  const [main, ...others] = placements;
   return (
     <Section>
       <SectionHeading title="Roles our team has filled" />
-      {/* Same card as "Why work with us" (icon box, title, list, line, note).
-          Phones and tablets: swipeable row. Desktop: 3 across */}
-      <ul id="placements" className="reveal-row no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-12 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
-        {placements.map((p) => (
-          <li key={p.role} className="flex w-[82%] shrink-0 snap-start flex-col rounded-2xl border border-line bg-surface p-5 sm:w-[60%] sm:p-8 lg:w-auto lg:p-5 xl:p-8">
-            {/* min-h fits a two-line title, so the details start at the same height in every card */}
-            <div className="flex min-h-19 items-center gap-4 lg:gap-3 xl:gap-4">
+      <ul id="placements" className="mt-10 grid gap-4 sm:mt-12 lg:grid-cols-[1.15fr_1fr]">
+        <li
+          className="theme-dark flex flex-col rounded-2xl p-6 sm:p-9"
+          style={{ gridRow: `span ${Math.max(others.length, 1)}` }}
+        >
+          <IconBadge icon={roleIcons[main.icon]} size="lg" />
+          <div className="mt-auto pt-10">
+            <Filled />
+            <h3 className="mt-1 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{main.role}</h3>
+            {main.note && <p className="mt-4 text-lg leading-relaxed text-body">{main.note}</p>}
+            <PlacementFacts p={main} className="mt-6 flex-col gap-2.5" />
+          </div>
+        </li>
+        {others.map((p) => (
+          <li key={p.role} className="flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7">
+            <div className="flex items-center gap-4">
               <IconBadge icon={roleIcons[p.icon]} size="lg" />
               <div className="min-w-0">
-                <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
-                  <CircleCheck data-draw className="h-4 w-4" aria-hidden="true" />
-                  Filled
-                </p>
-                <p className="text-xl leading-tight font-semibold tracking-tight text-balance">{p.role}</p>
+                <Filled />
+                <h3 className="text-xl leading-tight font-semibold tracking-tight text-balance">{p.role}</h3>
               </div>
             </div>
-            {/* Stage, industry and location, one per line, each with its own icon */}
-            <ul className="mt-4 space-y-3">
-              {[
-                { icon: TrendingUp, text: p.stage },
-                { icon: Building2, text: p.industry },
-                { icon: MapPin, text: p.location },
-              ]
-                .filter((f) => f.text)
-                .map((f) => (
-                  <li key={f.text} className="flex items-center gap-3 leading-relaxed text-body">
-                    <f.icon className="h-4 w-4 flex-none text-brand" aria-hidden="true" />
-                    {f.text}
-                  </li>
-                ))}
-            </ul>
-            {/* What the search needed. */}
-            {p.note && <p className="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-muted">{p.note}</p>}
+            <PlacementFacts p={p} className="mt-5 flex-wrap gap-x-5 gap-y-2 text-[15px]" />
+            {p.note && <p className="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-muted">{p.note}</p>}
           </li>
         ))}
       </ul>
-      <ScrollDots targetId="placements" count={placements.length} className="lg:hidden" />
       {/* Each "Filled" tick draws itself once the panel is in view */}
       <DrawMotion targetId="placements" />
     </Section>

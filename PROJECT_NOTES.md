@@ -541,3 +541,7 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - `@21st-dev/cli` is a dev tool for finding ready-made components on 21st.dev. Nothing on the site uses it. Run it as `DO_NOT_TRACK=1 ./node_modules/.bin/21st search "logo cloud"` (turns off its usage reports). It needs `21st login` first; free accounts get a small number of component downloads a day.
 - `21st setup` was not run, because it connects itself to every code editor. Restyle anything taken from it to match our colors and fonts.
 - To remove: `npm uninstall @21st-dev/cli`.
+
+## 2026-12-26: "Roles our team has filled" layout
+- One big navy card for the first role in `src/content/clients.ts`, the others stacked beside it (below it on phones and tablets). It replaces the three equal cards and the phone swipe row. The idea came from a 21st.dev layout, but the code is our own.
+- The menu bar now goes dark only when both sides of the middle are over navy (`Header.tsx`), so a navy card on one half does not flip it.
