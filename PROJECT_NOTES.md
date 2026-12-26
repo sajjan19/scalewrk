@@ -543,5 +543,5 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - To remove: `npm uninstall @21st-dev/cli`.
 
 ## 2026-12-26: "Roles our team has filled" layout
-- One big navy card for the first role in `src/content/clients.ts`, the others stacked beside it (below it on phones and tablets). It replaces the three equal cards and the phone swipe row. The idea came from a 21st.dev layout, but the code is our own.
+- Three cards of the same size: the first role in `src/content/clients.ts` is navy, the others white. Side by side on computers, stacked on phones and tablets. A version with one big card was tried first; Mandeep wants them all the same size.
 - The menu bar now goes dark only when both sides of the middle are over navy (`Header.tsx`), so a navy card on one half does not flip it.

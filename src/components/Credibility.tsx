@@ -2,7 +2,7 @@ import { Building2, CircleCheck, Layers, MapPin, Rocket, ShieldCheck, TrendingUp
 import { Container, Section, SectionHeading } from "./ui";
 import { DrawMotion, MarqueeMotion } from "./Motion";
 import { IconBadge } from "./visuals";
-import { placements, showPlacements, type Placement } from "@/content/clients";
+import { placements, showPlacements } from "@/content/clients";
 import { founders } from "@/content/founders";
 import { alsoRecruitedFor } from "@/content/companyLogos";
 
@@ -55,67 +55,47 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
 // "Past placements" on Home: roles our team has filled, without company names (src/content/clients.ts)
 const roleIcons = { rocket: Rocket, layers: Layers, shield: ShieldCheck };
 
-function Filled() {
-  return (
-    <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
-      <CircleCheck data-draw className="h-4 w-4" aria-hidden="true" />
-      Filled
-    </p>
-  );
-}
-
-// Stage, industry and location, each with its own icon
-function PlacementFacts({ p, className }: { p: Placement; className: string }) {
-  const facts = [
-    { icon: TrendingUp, text: p.stage },
-    { icon: Building2, text: p.industry },
-    { icon: MapPin, text: p.location },
-  ].filter((f) => f.text);
-  return (
-    <ul className={`flex text-body ${className}`}>
-      {facts.map((f) => (
-        <li key={f.text} className="flex items-center gap-2">
-          <f.icon className="h-4 w-4 flex-none text-brand" aria-hidden="true" />
-          {f.text}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-// The first placement gets the big navy card; the rest stack beside it (below it on phones and tablets)
+// Three cards of the same size, side by side on computers and stacked on phones and tablets. The first one is navy.
 export function PlacementsSection() {
   if (!showPlacements || placements.length === 0) return null;
-  const [main, ...others] = placements;
   return (
     <Section>
       <SectionHeading title="Roles our team has filled" />
-      <ul id="placements" className="mt-10 grid gap-4 sm:mt-12 lg:grid-cols-[1.15fr_1fr]">
-        <li
-          className="theme-dark flex flex-col rounded-2xl p-6 sm:p-9"
-          style={{ gridRow: `span ${Math.max(others.length, 1)}` }}
-        >
-          <IconBadge icon={roleIcons[main.icon]} size="lg" />
-          <div className="mt-auto pt-10">
-            <Filled />
-            <h3 className="mt-1 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{main.role}</h3>
-            {main.note && <p className="mt-4 text-lg leading-relaxed text-body">{main.note}</p>}
-            <PlacementFacts p={main} className="mt-6 flex-col gap-2.5" />
-          </div>
-        </li>
-        {others.map((p) => (
-          <li key={p.role} className="flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7">
-            <div className="flex items-center gap-4">
-              <IconBadge icon={roleIcons[p.icon]} size="lg" />
-              <div className="min-w-0">
-                <Filled />
-                <h3 className="text-xl leading-tight font-semibold tracking-tight text-balance">{p.role}</h3>
+      <ul id="placements" className="mt-10 grid auto-rows-fr gap-4 sm:mt-12 lg:grid-cols-3">
+        {placements.map((p, i) => {
+          const facts = [
+            { icon: TrendingUp, text: p.stage },
+            { icon: Building2, text: p.industry },
+            { icon: MapPin, text: p.location },
+          ].filter((f) => f.text);
+          return (
+            <li
+              key={p.role}
+              className={`flex flex-col rounded-2xl border p-6 xl:p-8 ${i === 0 ? "theme-dark border-transparent" : "border-line bg-surface"}`}
+            >
+              <div className="flex items-start justify-between">
+                <IconBadge icon={roleIcons[p.icon]} size="lg" />
+                <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
+                  <CircleCheck data-draw className="h-4 w-4" aria-hidden="true" />
+                  Filled
+                </p>
               </div>
-            </div>
-            <PlacementFacts p={p} className="mt-5 flex-wrap gap-x-5 gap-y-2 text-[15px]" />
-            {p.note && <p className="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-muted">{p.note}</p>}
-          </li>
-        ))}
+              {/* Room for two lines, with one-line titles at the bottom, so the details line up across the cards */}
+              <div className="mt-6 flex items-end lg:min-h-15">
+                <h3 className="text-2xl leading-tight font-semibold tracking-tight text-balance">{p.role}</h3>
+              </div>
+              <ul className="mt-5 space-y-2.5 text-body">
+                {facts.map((f) => (
+                  <li key={f.text} className="flex items-center gap-3">
+                    <f.icon className="h-4 w-4 flex-none text-brand" aria-hidden="true" />
+                    {f.text}
+                  </li>
+                ))}
+              </ul>
+              {p.note && <p className="mt-6 border-t border-line pt-5 text-[15px] leading-relaxed text-body">{p.note}</p>}
+            </li>
+          );
+        })}
       </ul>
       {/* Each "Filled" tick draws itself once the panel is in view */}
       <DrawMotion targetId="placements" />
