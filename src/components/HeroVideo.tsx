@@ -3,22 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
-  The clip behind the Home hero: from Earth down through the clouds and over seven tech cities, then back out to Earth
+  The clip behind the Home hero: from Earth down through the clouds, over seven tech cities, then back up through the clouds to Earth
   (public/hero/flyover.mp4). It is made from still photos in marketing/hero-flyover.
-  It loops, about 23 seconds a round: it ends on the same picture of Earth it starts with, so there is no jump.
+  It loops, about 20 seconds a round: it ends on the same picture of Earth it starts with, so there is no jump.
   The city names in the corner follow the clip's own clock.
   It pauses while it is scrolled out of view. Phones get a smaller file.
   People who turn off motion or save data get a still image of Earth.
 */
 // When each city is in view, in seconds
 const cities = [
-  { name: "San Francisco Bay Area", from: 2.8, to: 4.3 },
-  { name: "Seattle", from: 5.5, to: 7.0 },
-  { name: "Los Angeles", from: 8.2, to: 9.7 },
-  { name: "Austin", from: 10.9, to: 12.4 },
-  { name: "Chicago", from: 13.6, to: 15.1 },
-  { name: "Boston", from: 16.3, to: 17.8 },
-  { name: "New York", from: 19.0, to: 20.5 },
+  { name: "San Francisco Bay Area", from: 2.80, to: 4.40 },
+  { name: "Seattle", from: 4.95, to: 6.50 },
+  { name: "Los Angeles", from: 7.05, to: 8.60 },
+  { name: "Austin", from: 9.15, to: 10.70 },
+  { name: "Chicago", from: 11.25, to: 12.80 },
+  { name: "Boston", from: 13.35, to: 14.90 },
+  { name: "New York", from: 15.45, to: 17.30 },
 ];
 
 export function HeroVideo({ className = "" }: { className?: string }) {

@@ -6,7 +6,7 @@
 <style>*{margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#000}#root{position:absolute;inset:0}#view{position:absolute;inset:0;width:1920px;height:1080px}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="23.25" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
   <canvas id="view" width="1920" height="1080" data-layout-ignore></canvas>
 </div>
 <script id="frag" type="x-shader/x-fragment">#version 300 es
@@ -15,16 +15,23 @@ uniform sampler2D A, B; uniform sampler3D N;
 uniform vec4 winA, winB;   // focus x, horizon y (in the photo), width of the view, photo aspect
 uniform vec4 camA, camB;   // zoom, forward flight over the ground, tilt, drop
 uniform vec2 scrA, scrB;   // where the focus sits on screen
-uniform float mixAB, cover, travel, fog;
+uniform float blurA, blurB, mixAB, cover, travel, fog;
 out vec4 o;
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-vec3 photo(sampler2D t, vec2 uv, vec4 w, vec4 c, vec2 s){
+vec3 one(sampler2D t, vec2 uv, vec4 w, vec4 c, vec2 s){
   vec2 d=(uv-s)*vec2(16./9.,1.); float a=c.z; d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;
   d.y-=c.w;
   // below the horizon the ground comes towards the camera, faster the nearer it is
   d/=1.+c.y*max(d.y,0.)*smoothstep(0.,.12,d.y);
   vec2 q=w.xy+vec2(d.x,d.y*w.w)*w.z*9./16./c.x;
   return texture(t,q).rgb;
+}
+// motion blur: the same picture at the zooms the camera passes through during this frame
+vec3 photo(sampler2D t, vec2 uv, vec4 w, vec4 c, vec2 s, float b){
+  if(abs(b)<.006) return one(t,uv,w,c,s);
+  vec3 a=vec3(0.); float j=ign(gl_FragCoord.xy);
+  for(int i=0;i<24;i++){ vec4 k=c; k.x*=exp(b*((float(i)+j)/24.-.5)); a+=one(t,uv,w,k,s); }
+  return a/24.;
 }
 float fbm(vec3 p){
   float f=.5*texture(N,p/64.).r; p=p*2.03+7.1; f+=.25*texture(N,p/64.).r; p=p*2.02+3.7; f+=.13*texture(N,p/64.).r;
@@ -38,7 +45,7 @@ float den(vec3 p){
 }
 void main(){
   vec2 uv=vec2(gl_FragCoord.x/1920.,1.-gl_FragCoord.y/1080.);
-  vec3 bg=mix(photo(A,uv,winA,camA,scrA),photo(B,uv,winB,camB,scrB),mixAB);
+  vec3 bg=mix(photo(A,uv,winA,camA,scrA,blurA),photo(B,uv,winB,camB,scrB,blurB),mixAB);
   vec3 col=vec3(0.); float al=0.;
   if(cover>.01){
     vec3 rd=normalize(vec3((uv-.5)*vec2(16./9.,-1.)*1.25,1.)), ro=vec3(11.3,20.,travel), sun=normalize(vec3(.55,.7,.35));
@@ -68,8 +75,9 @@ void main(){
 }
 </script>
 <script>
-// Every picture is a still photo. The movement is the camera: it flies towards the horizon of each photo, and a 3D cloud field passes by.
-const STEP=2.7, FIRST=2.2, END=23.25;
+// Every picture is a still photo. The movement is the camera: it flies towards the horizon of each photo, with motion blur when it speeds up
+// from one city to the next. The 3D clouds only come on the way down from Earth and on the way back up.
+const END=20;
 const shots=[
   {f:'earth',win:[.5,.5,1],scr:[.53,.5],ground:0},
   {f:'san-francisco',win:[.42,.42,.8],scr:[.58,.42],ground:.25},
@@ -80,7 +88,8 @@ const shots=[
   {f:'boston',win:[.52,.54,.85],scr:[.58,.5],ground:.4},
   {f:'new-york',win:[.5,.24,.85],scr:[.58,.22],ground:.3},
 ];
-const peaks=[...Array(8)].map((_,i)=>FIRST+i*STEP);
+const peaks=[2.2,4.8,6.9,9,11.1,13.2,15.3,17.9]; // when one picture changes to the next
+const FIRST=peaks[0];
 const cv=document.getElementById('view'), gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
@@ -97,20 +106,21 @@ function cam(i,t){ // zoom, forward, tilt, drop
   const s=shots[i];
   if(i===0){ const back=t>END/2, u=back?(END-t)/(END-peaks[7]):t/FIRST; return [1+1.1*Math.pow(Math.max(0,u),2.4),0,0,0]; }
   const a=t-peaks[i-1], x=a+.4; // flying since just before it came out of the clouds
-  const rush=Math.max(0,a-(STEP-.8));
-  return [1.02+.125*x+.3*rush*rush, s.ground*(.26*x+.4*rush*rush), (i%2?1:-1)*(.022-.014*x), .07*Math.exp(-2.2*Math.max(0,a))-.0];
+  const rush=Math.max(0,t-peaks[i]+.75), arrive=Math.exp(-4.5*Math.max(0,a+.25));
+  return [1.03+.1*x+.62*rush*rush-.13*arrive, s.ground*(.26*x+.3*rush*rush), (i%2?1:-1)*(.022-.014*x), .07*Math.exp(-2.2*Math.max(0,a))-.0];
 }
 let ready=false,tex=[];
 function renderAt(t){
   if(!ready)return;
   t=Math.min(END,Math.max(0,t));
-  let k=0;peaks.forEach((p,i)=>{if(t>=p-STEP/2)k=i});
+  let k=0;peaks.forEach((p,i)=>{if(i===0||t>=(p+peaks[i-1])/2)k=i});
   const d=t-peaks[k];
   const A=k, B=(k+1)%8;
-  const set=(u,i,unit)=>{const s=shots[i];gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex[i].t);gl.uniform4f(U('win'+u),...s.win,tex[i].a);gl.uniform2f(U('scr'+u),...s.scr);gl.uniform4f(U('cam'+u),...cam(i,t))};
+  const set=(u,i,unit)=>{const s=shots[i];gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex[i].t);gl.uniform4f(U('win'+u),...s.win,tex[i].a);gl.uniform2f(U('scr'+u),...s.scr);gl.uniform4f(U('cam'+u),...cam(i,t));gl.uniform1f(U('blur'+u),1.6*Math.log(cam(i,Math.min(END,t+.02))[0]/cam(i,Math.max(0,t-.02))[0]))};
   set('A',A,gl.TEXTURE0);set('B',B,gl.TEXTURE1);
-  const c=d<0?ss(-1.0,-.12,d):1-ss(.1,1.15,d);
-  gl.uniform1f(U('mixAB'),ss(-.12,.12,d));gl.uniform1f(U('cover'),c);gl.uniform1f(U('fog'),ss(-.45,-.14,d)*(1-ss(.14,.5,d)));
+  const cloudy=k===0||k===7;
+  const c=!cloudy?0:d<0?ss(-1.0,-.12,d):1-ss(.1,1.15,d);
+  gl.uniform1f(U('mixAB'),cloudy?ss(-.12,.12,d):ss(-.24,.24,d));gl.uniform1f(U('cover'),c);gl.uniform1f(U('fog'),ss(-.45,-.14,d)*(1-ss(.14,.5,d)));
   gl.uniform1f(U('travel'),t*2.1+k*3.3+1.1*(ss(-1,1,d)));
   gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();
 }
