@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><title>Scalewrk hero loop</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#root{position:absolute;inset:0}video{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.city,.fade{position:absolute;inset:0;overflow:hidden}.fade{background:#000}.fade img{position:absolute;transform-origin:55% 45%}
+/* black turns into the page's navy on the website, so a picture that starts further right just fades in from the left */
+.fade i{position:absolute;inset:0}
+#b-wrap{position:absolute;inset:0;z-index:9}#a{z-index:1}
+</style></head><body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.958" data-fps="24" data-width="1920" data-height="1080">
+      <video id="a" class="clip" src="assets/a.mp4" muted playsinline data-start="0" data-duration="3.05" data-track-index="0"></video>
+      <div id="seattle" class="clip city" data-start="2.5" data-duration="2.05" data-track-index="1" style="z-index:2"><div class="fade"><img src="assets/seattle.jpg" alt="" style="left:110px;top:-240px;width:2784px" /><i style="background:linear-gradient(to right,#000 120px,transparent 370px)"></i></div></div>
+      <div id="los-angeles" class="clip city" data-start="4.0" data-duration="2.05" data-track-index="2" style="z-index:3"><div class="fade"><img src="assets/los-angeles.jpg" alt="" style="left:120px;top:-120px;width:2112px" /><i style="background:linear-gradient(to right,#000 130px,transparent 380px)"></i></div></div>
+      <div id="austin" class="clip city" data-start="5.5" data-duration="2.05" data-track-index="1" style="z-index:4"><div class="fade"><img src="assets/austin.jpg" alt="" style="left:0px;top:-90px;width:2072px" /></div></div>
+      <div id="chicago" class="clip city" data-start="7.0" data-duration="2.05" data-track-index="2" style="z-index:5"><div class="fade"><img src="assets/chicago.jpg" alt="" style="left:0px;top:-60px;width:2016px" /></div></div>
+      <div id="boston" class="clip city" data-start="8.5" data-duration="2.05" data-track-index="1" style="z-index:6"><div class="fade"><img src="assets/boston.jpg" alt="" style="left:40px;top:-130px;width:2150px" /><i style="background:linear-gradient(to right,#000 50px,transparent 300px)"></i></div></div>
+      <div id="b-wrap"><video id="b" class="clip" src="assets/b.mp4" muted playsinline data-start="10" data-duration="5.958" data-track-index="0"></video></div>
+    </div>
+<script>
+window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+tl.fromTo("#seattle .fade",{opacity:0},{opacity:1,duration:0.5,ease:"sine.inOut"},2.5);tl.fromTo("#seattle img",{scale:1},{scale:1.09,duration:2.05,ease:"none"},2.5);
+tl.fromTo("#los-angeles .fade",{opacity:0},{opacity:1,duration:0.5,ease:"sine.inOut"},4.0);tl.fromTo("#los-angeles img",{scale:1},{scale:1.09,duration:2.05,ease:"none"},4.0);
+tl.fromTo("#austin .fade",{opacity:0},{opacity:1,duration:0.5,ease:"sine.inOut"},5.5);tl.fromTo("#austin img",{scale:1},{scale:1.09,duration:2.05,ease:"none"},5.5);
+tl.fromTo("#chicago .fade",{opacity:0},{opacity:1,duration:0.5,ease:"sine.inOut"},7.0);tl.fromTo("#chicago img",{scale:1},{scale:1.09,duration:2.05,ease:"none"},7.0);
+tl.fromTo("#boston .fade",{opacity:0},{opacity:1,duration:0.5,ease:"sine.inOut"},8.5);tl.fromTo("#boston img",{scale:1},{scale:1.09,duration:2.05,ease:"none"},8.5);
+tl.fromTo("#b-wrap",{opacity:0},{opacity:1,duration:0.5,ease:"sine.inOut"},10);
+window.__timelines["main"]=tl;
+</script></body></html>

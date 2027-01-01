@@ -545,3 +545,10 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 ## 2026-12-26: "Roles our team has filled" layout
 - Three white cards of the same size (`src/content/clients.ts`). Side by side on computers, stacked on phones and tablets. A version with one big card was tried first; Mandeep wants them all the same size and color.
 - The menu bar now goes dark only when both sides of the middle are over navy (`Header.tsx`), so a navy card on one half does not flip it.
+
+## 2027-01-01: New Home hero video (branch `hero-cities`, not live yet)
+
+- `public/hero/tech-cities.mp4` (computers) and `tech-cities-small.mp4` (phones): a silent 16-second loop from Earth to San Francisco, Seattle, Los Angeles, Austin, Chicago, Boston, New York and back to Earth.
+- `HeroVideo.tsx` plays it and shows each city's name in the bottom right corner. The times are in the `cities` list there.
+- The source is `marketing/hero-video/index.html` (HyperFrames). The five added cities use the photos in `public/places/`.
+- People who turn off motion or save data still get the still Earth, with no city names.
