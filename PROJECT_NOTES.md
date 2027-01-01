@@ -548,7 +548,8 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 
 ## 2027-01-01: New Home hero video (branch `hero-cities`, not live yet)
 
-- `public/hero/tech-cities.mp4` (computers) and `tech-cities-small.mp4` (phones): a silent 16-second loop from Earth to San Francisco, Seattle, Los Angeles, Austin, Chicago, Boston, New York and back to Earth.
+- `public/hero/flyover.mp4` (computers) and `flyover-small.mp4` (phones): a silent 23-second loop. Earth, then through the clouds and over San Francisco, Seattle, Los Angeles, Austin, Chicago, Boston and New York, then back to Earth.
+- Made only from still pictures: the city photos in `public/places/` and one still of Earth. The camera movement and the clouds are drawn in `marketing/hero-flyover/index.html` (HyperFrames).
 - `HeroVideo.tsx` plays it and shows each city's name in the bottom right corner. The times are in the `cities` list there.
-- The source is `marketing/hero-video/index.html` (HyperFrames). The five added cities use the photos in `public/places/`.
 - People who turn off motion or save data still get the still Earth, with no city names.
+- An earlier version with simple fades between cities is in this branch's history (commit 65fde32).

@@ -3,22 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
-  The clip behind the Home hero: from Earth down to San Francisco, across five more tech cities to New York and back
-  out to Earth (public/hero/tech-cities.mp4, made in marketing/hero-video).
-  It loops, about 16 seconds a round: the file's last second fades into its first frames, so there is no jump.
+  The clip behind the Home hero: from Earth down through the clouds and over seven tech cities, then back out to Earth
+  (public/hero/flyover.mp4). It is made from still photos in marketing/hero-flyover.
+  It loops, about 23 seconds a round: it ends on the same picture of Earth it starts with, so there is no jump.
   The city names in the corner follow the clip's own clock.
   It pauses while it is scrolled out of view. Phones get a smaller file.
   People who turn off motion or save data get a still image of Earth.
 */
 // When each city is in view, in seconds
 const cities = [
-  { name: "San Francisco Bay Area", from: 1.1, to: 2.5 },
-  { name: "Seattle", from: 2.8, to: 4 },
-  { name: "Los Angeles", from: 4.3, to: 5.5 },
-  { name: "Austin", from: 5.8, to: 7 },
-  { name: "Chicago", from: 7.3, to: 8.5 },
-  { name: "Boston", from: 8.8, to: 10 },
-  { name: "New York", from: 11.2, to: 13 },
+  { name: "San Francisco Bay Area", from: 2.8, to: 4.3 },
+  { name: "Seattle", from: 5.5, to: 7.0 },
+  { name: "Los Angeles", from: 8.2, to: 9.7 },
+  { name: "Austin", from: 10.9, to: 12.4 },
+  { name: "Chicago", from: 13.6, to: 15.1 },
+  { name: "Boston", from: 16.3, to: 17.8 },
+  { name: "New York", from: 19.0, to: 20.5 },
 ];
 
 export function HeroVideo({ className = "" }: { className?: string }) {
@@ -49,7 +49,7 @@ export function HeroVideo({ className = "" }: { className?: string }) {
       else video.pause();
     });
     const small = window.matchMedia("(max-width: 639px)").matches;
-    fetch(small ? "/hero/tech-cities-small.mp4" : "/hero/tech-cities.mp4", { signal: stop.signal })
+    fetch(small ? "/hero/flyover-small.mp4" : "/hero/flyover.mp4", { signal: stop.signal })
       .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
       .then((blob) => {
         url = URL.createObjectURL(blob);
@@ -76,7 +76,7 @@ export function HeroVideo({ className = "" }: { className?: string }) {
       <video
         ref={ref}
         className={className}
-        poster="/hero/cities-start.webp"
+        poster="/hero/flyover-start.webp"
         muted
         loop
         playsInline
