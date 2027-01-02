@@ -930,14 +930,41 @@ body[data-menu="open"] .mobile-book-bar {
 /* Navy shade over the full-screen hero clip (HeroVideo.tsx), only where the words are */
 .hero-shade {
   background:
-    linear-gradient(to top, rgb(11 20 51 / 0.88), rgb(11 20 51 / 0.78) 10rem, rgb(11 20 51 / 0.62) 16rem, rgb(11 20 51 / 0.3) 20rem, transparent 26rem),
-    linear-gradient(to bottom, rgb(11 20 51 / 0.6), transparent 7rem);
+    linear-gradient(to bottom, rgb(11 20 51 / 0.88), rgb(11 20 51 / 0.82) 11rem, rgb(11 20 51 / 0.72) 15.5rem, rgb(11 20 51 / 0.34) 20rem, transparent 26rem),
+    linear-gradient(to top, rgb(11 20 51 / 0.85), rgb(11 20 51 / 0.6) 6rem, transparent 12rem);
 }
 @media (min-width: 640px) {
   .hero-shade {
     background:
       linear-gradient(to right, rgb(11 20 51 / 0.9), rgb(11 20 51 / 0.8) 28%, rgb(11 20 51 / 0.5) 48%, transparent 74%),
       linear-gradient(to bottom, rgb(11 20 51 / 0.5), transparent 8rem);
+  }
+}
+
+/* Phones: the hero words and buttons stand out from the moving picture. "Book a call" is white here, the strongest thing on the screen */
+@media (max-width: 639px) {
+  .hero-words {
+    color: #fff;
+    text-shadow: 0 1px 2px rgb(11 20 51 / 0.7), 0 2px 18px rgb(11 20 51 / 0.6);
+  }
+  .hero-cta.btn,
+  .hero-cta-2.btn {
+    min-height: 3.5rem;
+    padding-inline: 0.75rem;
+    font-size: clamp(0.9375rem, 4.3vw, 1.0625rem);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .hero-cta.btn,
+  .hero-cta.btn:hover {
+    background: #fff;
+    color: #1c39bb;
+  }
+  .hero-cta-2.btn,
+  .hero-cta-2.btn:hover {
+    border: 2px solid #fff;
+    background: rgb(11 20 51 / 0.55);
+    color: #fff;
   }
 }
 
