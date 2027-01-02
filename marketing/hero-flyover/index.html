@@ -6,7 +6,7 @@
 <style>*{margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#000}#root{position:absolute;inset:0}#view{position:absolute;inset:0;width:1920px;height:1080px}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="25.2" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.5" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
   <canvas id="view" width="1920" height="1080" data-layout-ignore></canvas>
 </div>
 <script id="frag" type="x-shader/x-fragment">#version 300 es
@@ -32,7 +32,7 @@ vec3 alive(sampler2D t, vec2 p, float k){
   vec3 c=texture(t,p).rgb; float l=dot(c,vec3(.3,.6,.1));
   c*=1.+water*.10*sin(p.y*330./s+p.x*40.+now*2.6);
   vec2 q=floor(p*vec2(230.,130.)); float h=ign(q*3.7), g=ign(q*1.9+11.);
-  float lit=smoothstep(.30,.60,l)*smoothstep(.02,.16,c.r-c.b)*(1.-water);
+  float lit=smoothstep(.30,.60,l)*smoothstep(.02,.16,c.r-c.b)*(1.-water)*smoothstep(.28,.31,p.y);   // not in the sky
   return c*(1.+lit*(.34*sin(now*(1.6+3.*h)+g*40.)));
 }
 vec3 look(sampler2D t, vec2 v, vec4 w, vec2 s){
@@ -102,17 +102,17 @@ void main(){
 // Every picture is a still photo and the whole clip is one long zoom. From Earth through the clouds to San Francisco,
 // into a building where a small team works, out through their window to New York, into a bigger team's office,
 // out to Seattle, into a large office, then back up through the clouds to Earth.
-const END=25.2, UP=22.9, DOWN=3.9;
+const END=25.5, UP=23.2, DOWN=3.9;
 // tgt: the spot the camera flies into. dive: when it speeds up and when the next picture fills the screen.
-// the first three are video clips (assets/clip0 to clip2, one picture per frame), the rest are still pictures
+// the first four are video clips (assets/clip0 to clip3, one picture per frame), the rest are still pictures
 const shots=[
   {clip:0,win:[.5,.5,1],scr:[.53,.5],tgt:[.5,.5]},
   {clip:1,win:[.5,.5,1],scr:[.5,.5],tgt:[.66,.74],full:DOWN,dive:[6.6,7.8],deep:9},
   {clip:2,win:[.5,.5,1],scr:[.53,.5],tgt:[.595,.545],full:7.8,dive:[10.3,11.5],deep:8},
-  {f:'new-york',win:[.54,.5,.92],scr:[.5,.5],tgt:[.635,.60],full:11.5,dive:[12.9,14.3],deep:11,live:1},
-  {f:'team-medium',win:[.53,.5,.94],scr:[.5,.5],tgt:[.81,.30],full:14.3,dive:[16.3,17.7],deep:7,mask:1},
-  {f:'seattle',win:[.54,.5,.92],scr:[.5,.5],tgt:[.625,.56],full:17.7,dive:[19,20.4],deep:11,live:2},
-  {f:'team-large',win:[.54,.5,.92],scr:[.5,.5],tgt:[.63,.34],full:20.4},
+  {clip:3,win:[.5,.5,1],scr:[.5,.5],tgt:[.735,.62],full:11.5,dive:[13.4,14.6],deep:12},
+  {f:'team-medium',win:[.53,.5,.94],scr:[.5,.5],tgt:[.81,.30],full:14.6,dive:[16.6,18],deep:7,mask:1},
+  {f:'seattle',win:[.54,.5,.92],scr:[.5,.5],tgt:[.625,.56],full:18,dive:[19.3,20.7],deep:11,live:2},
+  {f:'team-large',win:[.54,.5,.92],scr:[.5,.5],tgt:[.63,.34],full:20.7},
 ];
 const cv=document.getElementById('view'), gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
@@ -141,8 +141,8 @@ function inside(i,t){ const w=shots[i-1]; if(w.mask){ const g=ss(w.dive[0]-.6,w.
    const o=cam(i-1,t), e=cam(i-1,shots[i].full); return [o[0],o[1],o[2]/e[2]]; }
 let ready=false,tex=[],clouds,masks={};
 // where each clip is, in seconds; on the way back up the first one runs backwards
-const clipTime=(i,t)=>i===0?(t>END/2?2.7*Math.pow(Math.max(0,(END-t)/(END-UP)),1.5):t):i===1?t-3.15:t-7;
-const frames=[[],[],[]], shown=[];
+const clipTime=(i,t)=>i===0?(t>END/2?2.7*Math.pow(Math.max(0,(END-t)/(END-UP)),1.5):t):i===1?t-3.15:i===2?t-7:t-9.95;
+const frames=[], shown=[];
 function clipFrame(i,t){ const k=Math.min(95,Math.max(0,Math.round(clipTime(i,t)*24)));
   if(shown[i]!==k){ shown[i]=k; gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[i].t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,frames[i][k]);gl.generateMipmap(gl.TEXTURE_2D); } }
 function renderAt(t){
@@ -179,11 +179,11 @@ const texture=im=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.b
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);return{t,a:im.width/im.height}};
 const pad=n=>String(n).padStart(3,'0');
 window.__hf.buildReady.photos=Promise.all([
-  Promise.all([...shots.slice(3).map(s=>s.f),'clouds','mask-team-medium'].map(load)),
-  Promise.all([0,1,2].map(c=>Promise.all(Array.from({length:96},(_,k)=>load('clip'+c+'/'+pad(k+1)))))),
+  Promise.all([...shots.slice(4).map(s=>s.f),'clouds','mask-team-medium'].map(load)),
+  Promise.all([0,1,2,3].map(c=>Promise.all(Array.from({length:96},(_,k)=>load('clip'+c+'/'+pad(k+1)))))),
 ]).then(([ims,clips])=>{
   clips.forEach((c,i)=>frames[i]=c);
-  const all=ims.map(texture);tex=[...clips.map(c=>texture(c[0])),...all.slice(0,4)];clouds=all[4];masks={4:all[5]};
+  const all=ims.map(texture);tex=[...clips.map(c=>texture(c[0])),...all.slice(0,3)];clouds=all[3];masks={4:all[4]};
   ready=true;renderAt(last);
 });
 let last=0;
