@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 /*
   The clip behind the Home hero (public/hero/growth.mp4): a startup growing up. From Earth down through the clouds to San Francisco
   and a small team, through their computer screen to New York and a bigger team, then to Seattle and a large office, and back up to Earth.
-  It is made from four short clips and four still pictures in marketing/hero-flyover. They are AI-generated, so the teams are not real clients.
-  It loops, about 25 seconds a round: it ends on the same picture of Earth it starts with, so there is no jump.
+  It is made from seven short clips and one cloud picture in marketing/hero-flyover. They are AI-generated, so the teams are not real clients.
+  It loops, about 29 seconds a round: it ends on the same picture of Earth it starts with, so there is no jump.
   The words in the corner follow the clip's own clock.
   It pauses while it is scrolled out of view. Phones get a smaller file.
   People who turn off motion or save data get a still image of Earth.
@@ -16,9 +16,9 @@ const scenes = [
   { name: "San Francisco Bay Area", from: 4.4, to: 6.7 },
   { name: "Small team", from: 7.9, to: 10.4 },
   { name: "New York", from: 12, to: 13.7 },
-  { name: "Growing team", from: 14.5, to: 16.6 },
-  { name: "Seattle", from: 17.8, to: 19.5 },
-  { name: "Large team", from: 20.6, to: 22.5 },
+  { name: "Growing team", from: 14.9, to: 17.3 },
+  { name: "Seattle", from: 18.7, to: 20.8 },
+  { name: "Large team", from: 22.1, to: 25 },
 ];
 
 export function HeroVideo({ className = "" }: { className?: string }) {
