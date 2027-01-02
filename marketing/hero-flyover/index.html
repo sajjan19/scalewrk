@@ -6,32 +6,41 @@
 <style>*{margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#000}#root{position:absolute;inset:0}#view{position:absolute;inset:0;width:1920px;height:1080px}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="20" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22.6" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
   <canvas id="view" width="1920" height="1080" data-layout-ignore></canvas>
 </div>
 <script id="frag" type="x-shader/x-fragment">#version 300 es
 precision highp float; precision highp sampler3D;
 uniform sampler2D A, B; uniform sampler3D N;
-uniform vec4 winA, winB;   // focus x, horizon y (in the photo), width of the view, photo aspect
-uniform vec4 camA, camB;   // zoom, forward flight over the ground, tilt, drop
-uniform vec2 scrA, scrB;   // where the focus sits on screen
-uniform float blurA, blurB, mixAB, cover, travel, fog;
+uniform vec4 winA, winB;   // the photo point at scr, width of the view, photo aspect
+uniform vec2 scrA, scrB;
+uniform vec3 a0, a1, b0, b1;   // camera at the start and end of this frame's shutter: where the target sits on screen, zoom
+uniform vec2 tgtA, tgtB;       // the target the camera flies at, in the unzoomed view
+uniform float portal, edge;    // the next picture opening up inside the target, and how soft its border is
+uniform vec4 pane; uniform float glass, through;   // a real window in the room: its box, whether its glass is light (1) or dark (-1), how far through it we are
+uniform float mixAB, cover, travel, fog;
 out vec4 o;
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-vec3 one(sampler2D t, vec2 uv, vec4 w, vec4 c, vec2 s){
-  vec2 d=(uv-s)*vec2(16./9.,1.); float a=c.z; d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;
-  d.y-=c.w;
-  // below the horizon the ground comes towards the camera, faster the nearer it is
-  d/=1.+c.y*max(d.y,0.)*smoothstep(0.,.12,d.y);
-  vec2 q=w.xy+vec2(d.x,d.y*w.w)*w.z*9./16./c.x;
-  return texture(t,q).rgb;
+vec3 look(sampler2D t, vec2 v, vec4 w, vec2 s){
+  vec2 d=(v-s)*vec2(16./9.,1.); return texture(t,w.xy+vec2(d.x,d.y*w.w)*w.z*9./16.).rgb;
 }
-// motion blur: the same picture at the zooms the camera passes through during this frame
-vec3 photo(sampler2D t, vec2 uv, vec4 w, vec4 c, vec2 s, float b){
-  if(abs(b)<.006) return one(t,uv,w,c,s);
-  vec3 a=vec3(0.); float j=ign(gl_FragCoord.xy);
-  for(int i=0;i<24;i++){ vec4 k=c; k.x*=exp(b*((float(i)+j)/24.-.5)); a+=one(t,uv,w,k,s); }
-  return a/24.;
+// one moment of the flight: the picture we are in, with the next one growing inside its window or building
+vec3 scene(vec2 uv, float f){
+  vec3 ca=mix(a0,a1,f), cb=mix(b0,b1,f);
+  vec2 va=(uv-ca.xy)/ca.z+tgtA, vb=(uv-cb.xy)/cb.z+tgtB;
+  float m=mixAB;
+  if(glass!=0.){   // the city sits behind the glass; anything in front of the window stays in front
+    vec3 room=look(A,va,winA,scrA); float l=dot(room,vec3(.3,.6,.1));
+    vec2 q=smoothstep(pane.zw+.002,pane.zw-.002,abs(va-pane.xy));
+    float k=glass>0.?smoothstep(.52,.64,l):1.-smoothstep(.40,.54,l);
+    m=portal*max(q.x*q.y*k,through);
+    return mix(room,look(B,vb,winB,scrB),m);
+  }
+  if(portal>0.){ m=portal*(1.-smoothstep(mix(1.43,.05,edge),mix(1.6,1.,edge),length((vb-.5)*2.))); }
+  vec3 c=vec3(0.);
+  if(m<1.) c+=look(A,va,winA,scrA)*(1.-m);
+  if(m>0.) c+=look(B,vb,winB,scrB)*m;
+  return c;
 }
 float fbm(vec3 p){
   float f=.5*texture(N,p/64.).r; p=p*2.03+7.1; f+=.25*texture(N,p/64.).r; p=p*2.02+3.7; f+=.13*texture(N,p/64.).r;
@@ -45,7 +54,8 @@ float den(vec3 p){
 }
 void main(){
   vec2 uv=vec2(gl_FragCoord.x/1920.,1.-gl_FragCoord.y/1080.);
-  vec3 bg=mix(photo(A,uv,winA,camA,scrA,blurA),photo(B,uv,winB,camB,scrB,blurB),mixAB);
+  vec3 bg=vec3(0.); float jj=ign(gl_FragCoord.xy);
+  for(int i=0;i<24;i++) bg+=scene(uv,(float(i)+jj)/24.)/24.;   // motion blur
   vec3 col=vec3(0.); float al=0.;
   if(cover>.01){
     vec3 rd=normalize(vec3((uv-.5)*vec2(16./9.,-1.)*1.25,1.)), ro=vec3(11.3,20.,travel), sun=normalize(vec3(.55,.7,.35));
@@ -75,21 +85,20 @@ void main(){
 }
 </script>
 <script>
-// Every picture is a still photo. The movement is the camera: it flies towards the horizon of each photo, with motion blur when it speeds up
-// from one city to the next. The 3D clouds only come on the way down from Earth and on the way back up.
-const END=20;
+// Every picture is a still photo and the whole clip is one long zoom. From Earth through the clouds to San Francisco,
+// into a building where a small team works, out through their window to New York, into a bigger team's office,
+// out to Seattle, into a large office, then back up through the clouds to Earth.
+const END=22.6, UP=20.3, DOWN=2.2;
+// tgt: the spot the camera flies into. dive: when it speeds up and when the next picture fills the screen.
 const shots=[
-  {f:'earth',win:[.5,.5,1],scr:[.53,.5],ground:0},
-  {f:'san-francisco',win:[.42,.42,.8],scr:[.58,.42],ground:.25},
-  {f:'seattle',win:[.40,.5,.8],scr:[.58,.5],ground:.2},
-  {f:'los-angeles',win:[.45,.55,.85],scr:[.58,.55],ground:.3},
-  {f:'austin',win:[.6,.56,.85],scr:[.58,.5],ground:.4},
-  {f:'chicago',win:[.5,.2,.8],scr:[.58,.22],ground:.3},
-  {f:'boston',win:[.52,.54,.85],scr:[.58,.5],ground:.4},
-  {f:'new-york',win:[.5,.24,.85],scr:[.58,.22],ground:.3},
+  {f:'earth',win:[.5,.5,1],scr:[.53,.5],tgt:[.53,.5]},
+  {f:'san-francisco',win:[.42,.42,.8],scr:[.58,.42],tgt:[.36,.405],full:DOWN,dive:[4.2,5.5]},
+  {f:'team-small',win:[.5,.53,.97],scr:[.5,.5],tgt:[.448,.42],full:5.5,dive:[7.5,8.9],deep:9.5,pane:[.448,.34,.078,.33],glass:1},
+  {f:'new-york',win:[.5,.24,.85],scr:[.58,.22],tgt:[.62,.42],full:8.9,dive:[10.3,11.6]},
+  {f:'team-medium',win:[.5,.55,.97],scr:[.5,.5],tgt:[.507,.45],full:11.6,dive:[13.5,15],deep:14,pane:[.507,.458,.0425,.133],glass:-1},
+  {f:'seattle',win:[.40,.5,.8],scr:[.58,.5],tgt:[.56,.5],full:15,dive:[16.4,17.7]},
+  {f:'team-large',win:[.5,.52,.97],scr:[.5,.5],tgt:[.72,.42],full:17.7},
 ];
-const peaks=[2.2,4.8,6.9,9,11.1,13.2,15.3,17.9]; // when one picture changes to the next
-const FIRST=peaks[0];
 const cv=document.getElementById('view'), gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
@@ -102,25 +111,43 @@ const t3=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXT
 for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_3D,k,gl.LINEAR);
 gl.uniform1i(U('A'),0);gl.uniform1i(U('B'),1);gl.uniform1i(U('N'),2);
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-function cam(i,t){ // zoom, forward, tilt, drop
+const mixv=(a,b,x)=>a+(b-a)*x;
+function cam(i,t){ // where the target sits on screen, zoom
   const s=shots[i];
-  if(i===0){ const back=t>END/2, u=back?(END-t)/(END-peaks[7]):t/FIRST; return [1+1.1*Math.pow(Math.max(0,u),2.4),0,0,0]; }
-  const a=t-peaks[i-1], x=a+.4; // flying since just before it came out of the clouds
-  const rush=Math.max(0,t-peaks[i]+.75), arrive=Math.exp(-4.5*Math.max(0,a+.25));
-  return [1.03+.1*x+.62*rush*rush-.13*arrive, s.ground*(.26*x+.3*rush*rush), (i%2?1:-1)*(.022-.014*x), .07*Math.exp(-2.2*Math.max(0,a))-.0];
+  if(i===0){ const u=t>END/2?(END-t)/(END-UP):t/DOWN; return [...s.tgt,1+1.1*Math.pow(Math.max(0,u),2.4)]; }
+  const a=t-s.full; let z=Math.exp(.055*Math.max(0,a)), g=0;
+  if(i===1) z*=1.03-.13*Math.exp(-4.5*Math.max(0,a+.25));
+  if(i===6){ const r=Math.max(0,t-UP+.9); z*=1+.5*r*r; }
+  if(s.dive){ g=ss(...s.dive,t); z*=Math.exp(Math.log(s.deep||9)*g); }
+  return [mixv(s.tgt[0],.5,ss(0,.7,g)),mixv(s.tgt[1],.5,ss(0,.7,g)),z];
 }
+// before it fills the screen, a picture is locked onto the target inside the one before it
+// behind a window the city is far away, so it hardly changes size while the window grows around it
+function inside(i,t){ const w=shots[i-1]; if(w.pane){ const g=ss(w.dive[0]-.6,w.dive[1],t); return [.5,.5,.93+.07*g]; }
+   const o=cam(i-1,t), e=cam(i-1,shots[i].full); return [o[0],o[1],o[2]/e[2]]; }
 let ready=false,tex=[];
 function renderAt(t){
   if(!ready)return;
   t=Math.min(END,Math.max(0,t));
-  let k=0;peaks.forEach((p,i)=>{if(i===0||t>=(p+peaks[i-1])/2)k=i});
-  const d=t-peaks[k];
-  const A=k, B=(k+1)%8;
-  const set=(u,i,unit)=>{const s=shots[i];gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex[i].t);gl.uniform4f(U('win'+u),...s.win,tex[i].a);gl.uniform2f(U('scr'+u),...s.scr);gl.uniform4f(U('cam'+u),...cam(i,t));gl.uniform1f(U('blur'+u),1.6*Math.log(cam(i,Math.min(END,t+.02))[0]/cam(i,Math.max(0,t-.02))[0]))};
-  set('A',A,gl.TEXTURE0);set('B',B,gl.TEXTURE1);
-  const cloudy=k===0||k===7;
+  const up=t>shots[6].full+.5, cloudy=up||t<4;
+  let A=0,B=1,d=t-DOWN,port=0,edge=.1,glass=0,through=0,pane=[0,0,0,0], one=cam, two=cam;
+  if(up){ A=6;B=0;d=t-UP; } else if(!cloudy){
+    A=1; for(let i=1;i<6;i++) if(t>=shots[i].full)A=i;
+    if(t>=shots[6].full)A=6;
+    B=Math.min(6,A+1);
+    const s=shots[A];
+    if(s.dive&&t>s.dive[0]-(s.pane?.6:0)){ const u=(t-s.dive[0])/(s.dive[1]-s.dive[0]); two=inside;
+      if(s.pane){ glass=s.glass; pane=s.pane; port=ss(-.4,.05,u); through=ss(.86,.97,u); }
+      else { port=ss(.22,.6,u); edge=1-ss(.5,.97,u); } }
+  }
+  const set=(u,i,unit,f)=>{const s=shots[i],q=u.toLowerCase();gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex[i].t);
+    gl.uniform4f(U('win'+u),...s.win,tex[i].a);gl.uniform2f(U('scr'+u),...s.scr);gl.uniform2f(U('tgt'+u),...(f===inside?[.5,.5]:s.tgt));
+    gl.uniform3f(U(q+'0'),...f(i,Math.max(0,t-.02)));gl.uniform3f(U(q+'1'),...f(i,Math.min(END,t+.02)))};
+  set('A',A,gl.TEXTURE0,one);set('B',B,gl.TEXTURE1,two);
+  gl.uniform1f(U('portal'),port);gl.uniform1f(U('glass'),glass);gl.uniform1f(U('through'),through);gl.uniform4f(U('pane'),...pane);gl.uniform1f(U('edge'),edge);
+  const k=up?7:0;
   const c=!cloudy?0:d<0?ss(-1.0,-.12,d):1-ss(.1,1.15,d);
-  gl.uniform1f(U('mixAB'),cloudy?ss(-.12,.12,d):ss(-.24,.24,d));gl.uniform1f(U('cover'),c);gl.uniform1f(U('fog'),ss(-.45,-.14,d)*(1-ss(.14,.5,d)));
+  gl.uniform1f(U('mixAB'),cloudy?ss(-.12,.12,d):0);gl.uniform1f(U('cover'),c);gl.uniform1f(U('fog'),ss(-.45,-.14,d)*(1-ss(.14,.5,d)));
   gl.uniform1f(U('travel'),t*2.1+k*3.3+1.1*(ss(-1,1,d)));
   gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();
 }

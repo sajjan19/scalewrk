@@ -546,10 +546,11 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 - Three white cards of the same size (`src/content/clients.ts`). Side by side on computers, stacked on phones and tablets. A version with one big card was tried first; Mandeep wants them all the same size and color.
 - The menu bar now goes dark only when both sides of the middle are over navy (`Header.tsx`), so a navy card on one half does not flip it.
 
-## 2027-01-01: New Home hero video (live)
+## 2027-01-01: New Home hero video (branch `hero-teams`, not live yet)
 
-- `public/hero/flyover.mp4` (computers) and `flyover-small.mp4` (phones): a silent 20-second loop. Earth, down through the clouds, over San Francisco, Seattle, Los Angeles, Austin, Chicago, Boston and New York, then up through the clouds to Earth. No clouds between cities.
-- Made only from still pictures: the city photos in `public/places/` and one still of Earth. The camera movement and the clouds are drawn in `marketing/hero-flyover/index.html` (HyperFrames).
-- `HeroVideo.tsx` plays it and shows each city's name in the bottom right corner. The times are in the `cities` list there.
-- People who turn off motion or save data still get the still Earth, with no city names.
-- An earlier version with simple fades between cities is in the git history (commit 65fde32).
+- `public/hero/growth.mp4` (computers) and `growth-small.mp4` (phones): a silent 23-second loop that shows a startup growing. Earth, down through the clouds, San Francisco, a small team, New York, a bigger team, Seattle, a large office, up through the clouds to Earth.
+- Made only from still pictures in `marketing/hero-flyover/index.html` (HyperFrames). The cities are from `public/places/`.
+- Team photos are stock photos from Unsplash (Unsplash License): small by Annie Spratt (hCb3lIB8L8E), medium by Israel Andrade (YI_9SivVt_s), large by Alex Kotliarskyi (QBpZGqEMsKg). They are not clients and not in those cities, so the corner says "Small team", "Growing team" and "Large team" over them, never a city name.
+- `HeroVideo.tsx` plays it. The times for the words are in the `scenes` list there.
+- People who turn off motion or save data get the still Earth, with no words.
+- The version before it (seven cities, `flyover.mp4`) is in the git history (commit a524ccd).
