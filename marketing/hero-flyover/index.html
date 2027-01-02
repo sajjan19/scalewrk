@@ -6,7 +6,7 @@
 <style>*{margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#000}#root{position:absolute;inset:0}#view{position:absolute;inset:0;width:1920px;height:1080px}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="37.5" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35.25" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
   <canvas id="view" width="1920" height="1080" data-layout-ignore></canvas>
 </div>
 <script id="frag" type="x-shader/x-fragment">#version 300 es
@@ -24,6 +24,7 @@ uniform float mixAB, cover, travel, fog;
 out vec4 o;
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
 uniform vec3 tint;
+uniform vec4 flare;            // the engines lighting: where, how strong, how wide
 vec3 look(sampler2D t, vec2 v, vec4 w, vec2 s){
   vec2 d=(v-s)*vec2(16./9.,1.); return texture(t,w.xy+vec2(d.x,d.y*w.w)*w.z*9./16.).rgb;
 }
@@ -53,6 +54,7 @@ void main(){
   vec2 uv=vec2(gl_FragCoord.x/1920.,1.-gl_FragCoord.y/1080.);
   vec3 bg=vec3(0.); float jj=ign(gl_FragCoord.xy);
   for(int i=0;i<24;i++) bg+=scene(uv,(float(i)+jj)/24.)/24.;   // motion blur
+  if(flare.z>0.){ vec2 q=(uv-flare.xy)*vec2(16./9.,1.); float d=dot(q,q)/(flare.w*flare.w); bg=1.-(1.-min(bg,1.))*(1.-min(1.,flare.z)*vec3(1.,.8,.52)*exp(-d))*(1.-min(1.,flare.z)*vec3(.9,.5,.2)*exp(-d*.3)); }
   vec3 col=vec3(0.); float al=0.;
   if(cover>.01){
     vec3 rd=normalize(vec3((uv-.5)*vec2(16./9.,-1.)*1.25,1.)), ro=vec3(11.3,20.,travel), sun=normalize(vec3(.55,.7,.35));
@@ -84,8 +86,8 @@ void main(){
 <script>
 // From Earth through the clouds to San Francisco, into a building where a small team works, back out of their window
 // and along the skyline to New York, into a bigger team's office, back out and along to Seattle, into a large team's office, back out and along
-// to Los Angeles, along into a room of engineers who watch their rocket lift off, then up after it through the clouds to Earth.
-const END=37.5, UP=35.25, DOWN=3.9;
+// to Los Angeles, straight at the rocket standing there, which lifts off, then up after it through the clouds to Earth.
+const END=35.25, UP=33, DOWN=3.9;
 // tgt: the spot the camera flies into. dive: when it speeds up and when the next picture fills the screen.
 // back: when the clip starts to run backwards, out of the window, and how long that takes.
 // melt: the next picture fades in over the whole screen during the dive, instead of opening from a small spot.
@@ -98,10 +100,10 @@ const shots=[
   {clip:2,win:[.5,.5,1],scr:[.53,.5],tgt:[.5,.5],full:7.8,back:[10.5,1.4],pan:[11.45,12.4]},
   {clip:3,win:[.5,.5,1],scr:[.5,.5],tgt:[.735,.62],full:12.4,drift:.04,dive:[14.1,15.3],deep:12},
   {clip:4,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:15.3,back:[18.2,1.4],pan:[19.15,20.1],right:true},
-  {clip:5,win:[.5,.5,1],scr:[.53,.5],tgt:[.29,.5],full:20.1,drift:.04,dive:[21.5,22.9],deep:3,melt:[.42,.8],soft:.3},   // toward the downtown towers, with the skyline at the same height in both clips
+  {clip:5,win:[.5,.5,1],scr:[.53,.5],tgt:[.28,.66],full:20.1,drift:.04,dive:[21.3,22.9],deep:6,melt:[.5,.8],soft:.35},   // down and left, into the tower there, which becomes the office tower
   {clip:6,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:22.9,back:[25.7,1.4],pan:[26.65,27.6],right:true},
-  {clip:8,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:27.6,drift:.03,pan:[29.6,30.6],right:true},
-  {clip:9,win:[.408,.46,.78],scr:[.5,.5],tgt:[.5,.5],full:30.6},   // zoomed in and moved to the right, so the rocket clears the headline
+  {clip:8,win:[.5,.5,1],scr:[.5,.5],tgt:[.711,.357],to:[.64,.48],full:27.6,dive:[28.6,30],deep:2.3,melt:[.87,.95]},   // straight at the rocket; the flare of its engines covers the change of clip
+  {clip:9,win:[.413,.345,.62],scr:[.5,.5],tgt:[.64,.48],full:30},   // starts close on the rocket as it lifts off, then draws back
 ];
 const cv=document.getElementById('view'), gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
@@ -120,16 +122,17 @@ function cam(i,t){ // where the target sits on screen, zoom
   const s=shots[i];
   if(i===0) return [...s.tgt,1];
   let z=Math.exp((s.drift||0)*Math.max(0,t-s.full+.5)), g=0;
-  const lift=i===8?.06*Math.pow(Math.max(0,t-34.05),2):0;   // the camera keeps rising after the rocket
-  if(i===8) z*=Math.exp(.35*Math.pow(Math.max(0,t-34.05),1.5));   // and pushes on into the clouds
+  const lift=i===8?.06*Math.pow(Math.max(0,t-31.8),2):0;   // the camera keeps rising after the rocket
+  if(i===8) z*=Math.exp(.35*Math.pow(Math.max(0,t-31.8),1.5));   // and pushes on into the clouds
+  if(i===8) z*=1+.64*Math.pow(1-Math.min(1,Math.max(0,(t-30)/1.1)),3);
   if(s.dive){ g=ss(...s.dive,t); z*=Math.exp(Math.log(s.deep||9)*g); }
-  return [mixv(s.tgt[0],.5,ss(0,.7,g)),mixv(s.tgt[1],.5,ss(0,.7,g))+lift,z];
+  const to=s.to||[.5,.5]; return [mixv(s.tgt[0],to[0],ss(0,.7,g)),mixv(s.tgt[1],to[1],ss(0,.7,g))+lift,z];
 }
 // before it fills the screen, a picture is locked onto the target inside the one before it
-function inside(i,t){ const o=cam(i-1,t), e=cam(i-1,shots[i].full); const k=shots[i-1].soft||1; return [.5+(o[0]-.5)*k,.5+(o[1]-.5)*k,Math.pow(o[2]/e[2],k)]; }
+function inside(i,t){ const o=cam(i-1,t), e=cam(i-1,shots[i].full); const k=shots[i-1].soft||1; return [.5+(o[0]-.5)*k,.5+(o[1]-.5)*k,Math.pow(o[2]/e[2],k)*(i===8?1.64:1)]; }
 let ready=false,tex=[],clouds;
 // where each clip is, in seconds; on the way back up the first one runs backwards
-const plain=(i,t)=>i===0?t:i===3?2.4+.5*(t-11.9):i===5?2.2+.5*(t-19.6):i===7?.3+.75*(t-27.55):t-[0,3.15,7,0,14.4,0,22.3,27,30.6][i];   // the cities play slower
+const plain=(i,t)=>i===0?t:i===3?2.4+.5*(t-11.9):i===5?2.2+.5*(t-19.6):i===7?.3+.56*(t-27.55):t-[0,3.15,7,0,14.4,0,22.3,27,28.35][i];   // the cities play slower
 const clipTime=(i,t)=>{ const b=shots[i].back;
   if(i===0&&t>END/2) return 2.7*Math.pow(Math.max(0,(END-t)/(END-UP)),1.5);
   if(b&&t>b[0]) return Math.min(95/24,plain(i,b[0]))*(1-Math.pow(Math.min(1,(t-b[0])/b[1]),1.7));
@@ -156,10 +159,12 @@ function renderAt(t){
       if(s.melt) melt=ss(...s.melt,u); else { port=ss(.12,.45,u); edge=1-ss(.5,.97,u); } }
   }
   const set=(u,i,unit,f)=>{const s=shots[i],q=u.toLowerCase();gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex[i].t);
-    gl.uniform4f(U('win'+u),...s.win,tex[i].a);gl.uniform2f(U('scr'+u),...s.scr);gl.uniform2f(U('tgt'+u),...(f===inside?[.5,.5]:s.tgt));
+    gl.uniform4f(U('win'+u),...s.win,tex[i].a);gl.uniform2f(U('scr'+u),...s.scr);gl.uniform2f(U('tgt'+u),...s.tgt);
     gl.uniform3f(U(q+'0'),...f(i,Math.max(0,t-.02)));gl.uniform3f(U(q+'1'),...f(i,Math.min(END,t+.02)))};
   for(const i of [A,B]) if(shots[i].clip!==undefined) clipFrame(i,t);
   const w=down?ss(2.3,3.6,t):0;   // the grey clouds warm up to meet the pink ones over San Francisco
+  const fu=t-29.9, lit=t>29.3&&t<31.5?(fu<0?ss(-.45,0,fu):Math.exp(-fu/.3)):0, zz=t<29.95?.17*cam(7,t)[2]:.238*cam(8,t)[2];
+  gl.uniform4f(U('flare'),.64,Math.min(.95,.48+zz),lit,.25+.55*lit);
   gl.uniform3f(U('tint'),1-.16*w,1-.34*w,1-.36*w);
   set('A',A,gl.TEXTURE0,one);set('B',B,gl.TEXTURE1,two);
   const far=shots[A].right?-2.4:2.4, sl=x=>{ const u=Math.min(1,Math.max(0,(x-sweep[0])/(sweep[1]-sweep[0]))); return u*u*u*(u*(u*6-15)+10); };
