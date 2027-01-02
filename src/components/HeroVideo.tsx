@@ -1,35 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /*
   The clip behind the Home hero (public/hero/growth.mp4): a startup growing up. From Earth down through the clouds to San Francisco
-  and a small team, through their computer screen to New York and a bigger team, then to Seattle and a large office, and back up to Earth.
+  and a small team, along the skyline to New York and a bigger team, then to Seattle and a large office, and back up to Earth.
   It is made from seven short clips and one cloud picture in marketing/hero-flyover. They are AI-generated, so the teams are not real clients.
   It loops, about 31 seconds a round: it ends on the same picture of Earth it starts with, so there is no jump.
-  The words in the corner follow the clip's own clock.
   It pauses while it is scrolled out of view. Phones get a smaller file.
   People who turn off motion or save data get a still image of Earth.
 */
-// When each scene is in view, in seconds
-const scenes = [
-  { name: "San Francisco Bay Area", from: 4.4, to: 6.7 },
-  { name: "Small team", from: 7.9, to: 11.2 },
-  { name: "New York", from: 12.3, to: 14.4 },
-  { name: "Growing team", from: 15.6, to: 18.9 },
-  { name: "Seattle", from: 20, to: 22.1 },
-  { name: "Large team", from: 23.4, to: 26.3 },
-];
-
 export function HeroVideo({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [scene, setScene] = useState("");
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
     const showStill = () => {
-      setScene("");
       video.removeAttribute("src");
       video.load();
       video.poster = "/hero/flyover-start.webp";
@@ -72,35 +59,16 @@ export function HeroVideo({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <>
-      <video
-        ref={ref}
-        className={className}
-        poster="/hero/flyover-start.webp"
-        muted
-        loop
-        playsInline
-        disablePictureInPicture
-        tabIndex={-1}
-        aria-hidden="true"
-        onTimeUpdate={(e) => {
-          const now = e.currentTarget.currentTime;
-          setScene(scenes.find((c) => now >= c.from && now < c.to)?.name ?? "");
-        }}
-      />
-      {/* All the names sit on the same spot; only the one in view shows */}
-      <div aria-hidden="true" className="absolute right-4 bottom-4 z-10 grid text-right sm:right-6 sm:bottom-6 lg:right-10 lg:bottom-8">
-        {scenes.map((c) => (
-          <span
-            key={c.name}
-            className={`col-start-1 row-start-1 text-lg font-medium text-white transition-opacity duration-300 [text-shadow:0_1px_3px_rgb(6_11_32/0.95),0_0_14px_rgb(6_11_32/0.95),0_0_28px_rgb(6_11_32/0.8)] sm:text-xl ${
-              scene === c.name ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            {c.name}
-          </span>
-        ))}
-      </div>
-    </>
+    <video
+      ref={ref}
+      className={className}
+      poster="/hero/flyover-start.webp"
+      muted
+      loop
+      playsInline
+      disablePictureInPicture
+      tabIndex={-1}
+      aria-hidden="true"
+    />
   );
 }
