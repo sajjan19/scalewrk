@@ -927,21 +927,17 @@ body[data-menu="open"] .mobile-book-bar {
     radial-gradient(ellipse 65% 60% at 50% 0%, rgb(0 166 147 / 0.18), transparent 70%);
 }
 
-/* Hero clip (HeroVideo.tsx): fades out towards the text, so the words stay easy to read */
-.hero-video {
-  mask-image: linear-gradient(to bottom, transparent, #000 35%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+/* Navy shade over the full-screen hero clip (HeroVideo.tsx), only where the words are */
+.hero-shade {
+  background:
+    linear-gradient(to top, rgb(11 20 51 / 0.97), rgb(11 20 51 / 0.9) 16rem, rgb(11 20 51 / 0.62) 20rem, transparent 30rem),
+    linear-gradient(to bottom, rgb(11 20 51 / 0.55), transparent 8rem);
 }
-@media (width >= 40rem) {
-  .hero-video {
-    mask-image: linear-gradient(to right, transparent 5%, rgb(0 0 0 / 0.3) 42%, #000 85%);
-    -webkit-mask-image: linear-gradient(to right, transparent 5%, rgb(0 0 0 / 0.3) 42%, #000 85%);
-  }
-}
-@media (width >= 64rem) {
-  .hero-video {
-    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.22) 24%, #000 50%);
-    -webkit-mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.22) 24%, #000 50%);
+@media (min-width: 640px) {
+  .hero-shade {
+    background:
+      linear-gradient(to right, rgb(11 20 51 / 0.9), rgb(11 20 51 / 0.8) 28%, rgb(11 20 51 / 0.5) 48%, transparent 74%),
+      linear-gradient(to bottom, rgb(11 20 51 / 0.5), transparent 8rem);
   }
 }
 

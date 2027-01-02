@@ -90,14 +90,13 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      {/* Background: the Earth clip (HeroVideo). "Screen" blending turns its black into the hero's navy.
-          Phones: it sits under the buttons. Tablets up: it sits to the right and runs off the edge, so the middle of the clip
-          (Earth, the skylines) clears the headline.
-          The hero stays dark (theme-dark); the rest of the page is white. */}
-      <section className="theme-dark relative overflow-hidden border-b border-line">
-        <div aria-hidden="true" className="brand-glow absolute inset-0" />
-        <HeroVideo className="hero-video absolute inset-x-0 bottom-0 h-80 w-full object-cover mix-blend-screen sm:inset-y-0 sm:right-auto sm:left-[30%] sm:h-full lg:left-[27%] lg:w-[87%]" />
-        <Container className="relative pt-8 pb-72 sm:flex sm:min-h-[34rem] sm:items-center sm:py-24 lg:min-h-[min(44rem,calc(100svh-9rem))]">
+      {/* The clip (HeroVideo) fills the whole first screen, also behind the see-through nav bar, with the words on top.
+          Phones: the words sit at the bottom. Tablets up: on the left, in the middle.
+          .hero-shade darkens the picture only where the words are. The rest of the page is white. */}
+      <section className="theme-dark relative -mt-[65px] flex min-h-svh overflow-hidden">
+        <HeroVideo className="absolute inset-0 h-full w-full object-cover" />
+        <div aria-hidden="true" className="hero-shade absolute inset-0" />
+        <Container className="relative flex items-end pt-24 pb-10 sm:items-center sm:pt-32 sm:pb-20">
           <div>
             {/* Hero pieces come in one after another on page load, in the order of data-hero (HeroMotion, GSAP) */}
             {/* One sentence per line, never wrapping (the size shrinks on small phones so it fits, and never grows past

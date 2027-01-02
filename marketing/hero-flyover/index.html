@@ -6,7 +6,7 @@
 <style>*{margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#000}#root{position:absolute;inset:0}#view{position:absolute;inset:0;width:1920px;height:1080px}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="30.4" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.2" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
   <canvas id="view" width="1920" height="1080" data-layout-ignore></canvas>
 </div>
 <script id="frag" type="x-shader/x-fragment">#version 300 es
@@ -83,22 +83,21 @@ void main(){
 </script>
 <script>
 // From Earth through the clouds to San Francisco, into a building where a small team works, back out of their window
-// and along the skyline to New York, into a bigger team's office, back out and along to Seattle, through a lit window
-// into a room of engineers who watch their rocket lift off, then up after it through the clouds to Earth.
-const END=30.4, UP=28.15, DOWN=3.9;
+// and along the skyline to New York, into a bigger team's office, back out and along to Seattle, into a tower there
+// and a room of engineers who watch their rocket lift off, then up after it through the clouds to Earth.
+const END=29.2, UP=26.95, DOWN=3.9;
 // tgt: the spot the camera flies into. dive: when it speeds up and when the next picture fills the screen.
 // back: when the clip starts to run backwards, out of the window, and how long that takes.
 // pan: a fast sweep to the left along the skyline, which lands in the next city.
-// eight video clips (assets/clip0 to clip7, one picture per frame)
+// seven video clips (assets/clip0 to clip5 and clip7, one picture per frame)
 const shots=[
   {clip:0,win:[.5,.5,1],scr:[.53,.5],tgt:[.5,.5]},
   {clip:1,win:[.5,.5,1],scr:[.5,.5],tgt:[.66,.74],full:DOWN,dive:[6.6,7.8],deep:9},
   {clip:2,win:[.5,.5,1],scr:[.53,.5],tgt:[.5,.5],full:7.8,back:[10.5,1.4],pan:[11.45,12.4]},
   {clip:3,win:[.5,.5,1],scr:[.5,.5],tgt:[.735,.62],full:12.4,drift:.04,dive:[14.1,15.3],deep:12},
   {clip:4,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:15.3,back:[18.2,1.4],pan:[19.15,20.1]},
-  {clip:5,win:[.5,.5,1],scr:[.53,.5],tgt:[.74,.64],full:20.1,drift:.04,dive:[21.8,23],deep:11},
-  {clip:6,win:[.5,.5,1],scr:[.5,.5],tgt:[.55,.45],full:23,dive:[23.15,24.25],deep:4},
-  {clip:7,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:24.25},
+  {clip:5,win:[.5,.5,1],scr:[.53,.5],tgt:[.534,.565],full:20.1,drift:.04,dive:[21.8,23],deep:11},
+  {clip:7,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:23},
 ];
 const cv=document.getElementById('view'), gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
@@ -117,7 +116,7 @@ function cam(i,t){ // where the target sits on screen, zoom
   const s=shots[i];
   if(i===0) return [...s.tgt,1];
   let z=Math.exp((s.drift||0)*Math.max(0,t-s.full+.5)), g=0;
-  const lift=i===7?.16*Math.pow(Math.max(0,t-27.2),2):0;   // the camera keeps rising after the rocket
+  const lift=i===6?.16*Math.pow(Math.max(0,t-26),2):0;   // the camera keeps rising after the rocket
   if(s.dive){ g=ss(...s.dive,t); z*=Math.exp(Math.log(s.deep||9)*g); }
   return [mixv(s.tgt[0],.5,ss(0,.7,g)),mixv(s.tgt[1],.5,ss(0,.7,g))+lift,z];
 }
@@ -125,7 +124,7 @@ function cam(i,t){ // where the target sits on screen, zoom
 function inside(i,t){ const o=cam(i-1,t), e=cam(i-1,shots[i].full); return [o[0],o[1],o[2]/e[2]]; }
 let ready=false,tex=[],clouds;
 // where each clip is, in seconds; on the way back up the first one runs backwards
-const plain=(i,t)=>i===0?t:i===3?2.4+.5*(t-11.9):i===5?2.2+.5*(t-19.6):t-[0,3.15,7,0,14.4,0,22.5,23.75][i];   // the two cities start once the camera is out in the open
+const plain=(i,t)=>i===0?t:i===3?2.4+.5*(t-11.9):i===5?2.2+.5*(t-19.6):t-[0,3.15,7,0,14.4,0,22.55][i];   // the two cities start once the camera is out in the open
 const clipTime=(i,t)=>{ const b=shots[i].back;
   if(i===0&&t>END/2) return 2.7*Math.pow(Math.max(0,(END-t)/(END-UP)),1.5);
   if(b&&t>b[0]) return Math.min(95/24,plain(i,b[0]))*(1-Math.pow(Math.min(1,(t-b[0])/b[1]),1.7));
@@ -142,11 +141,11 @@ function clipFrame(i,t){ const exact=Math.min(95,Math.max(0,clipTime(i,t)*24)), 
 function renderAt(t){
   if(!ready)return;
   t=Math.min(END,Math.max(0,t));
-  const up=t>shots[7].full+.5, cloudy=up, down=t<DOWN+.05;
+  const up=t>shots[6].full+.5, cloudy=up, down=t<DOWN+.05;
   let A=0,B=1,d=t-DOWN,port=0,edge=.1,sweep=null,one=cam, two=cam;
-  if(up){ A=7;B=0;d=t-UP; } else if(!down){
-    A=1; for(let i=1;i<8;i++) if(t>=shots[i].full)A=i;
-    B=Math.min(7,A+1);
+  if(up){ A=6;B=0;d=t-UP; } else if(!down){
+    A=1; for(let i=1;i<7;i++) if(t>=shots[i].full)A=i;
+    B=Math.min(6,A+1);
     const s=shots[A]; if(s.pan&&t>s.pan[0]) sweep=s.pan;
     if(s.dive&&t>s.dive[0]){ const u=(t-s.dive[0])/(s.dive[1]-s.dive[0]); two=inside;
       { port=ss(.12,.45,u); edge=1-ss(.5,.97,u); } }
@@ -174,7 +173,7 @@ const texture=im=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.b
 const pad=n=>String(n).padStart(3,'0');
 window.__hf.buildReady.photos=Promise.all([
   load('clouds'),
-  Promise.all([0,1,2,3,4,5,6,7].map(c=>Promise.all(Array.from({length:96},(_,k)=>load('clip'+c+'/'+pad(k+1)))))),
+  Promise.all(shots.map(s=>s.clip).map(c=>Promise.all(Array.from({length:96},(_,k)=>load('clip'+c+'/'+pad(k+1)))))),
 ]).then(([sky,clips])=>{
   clips.forEach((c,i)=>frames[i]=c);
   tex=clips.map(c=>texture(c[0]));clouds=texture(sky);
