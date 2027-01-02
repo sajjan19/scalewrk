@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 
 /*
   The clip behind the Home hero (public/hero/growth.mp4): a startup growing up. From Earth down through the clouds to San Francisco
-  and a small team, along the skyline to New York and a bigger team, then to Seattle and a large office, and back up to Earth.
-  It is made from seven short clips and one cloud picture in marketing/hero-flyover. They are AI-generated, so the teams are not real clients.
-  It loops, about 31 seconds a round: it ends on the same picture of Earth it starts with, so there is no jump.
+  and a small team, along the skyline to New York and a bigger team, then to Seattle and a large team whose rocket lifts off, back up to Earth.
+  It is made from eight short clips and one cloud picture in marketing/hero-flyover. They are AI-generated, so the teams are not real clients.
+  It loops, about 30 seconds a round: it ends on the same picture of Earth it starts with, so there is no jump.
   It pauses while it is scrolled out of view. Phones get a smaller file.
   People who turn off motion or save data get a still image of Earth.
 */
