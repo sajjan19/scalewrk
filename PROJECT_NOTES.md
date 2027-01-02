@@ -544,6 +544,7 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 
 ## 2026-12-26: "Roles our team has filled" layout
 - Three white cards of the same size (`src/content/clients.ts`). Side by side on computers, stacked on phones and tablets. A version with one big card was tried first; Mandeep wants them all the same size and color.
+- Phones (2027-01-01): the three cards stack like a deck as you scroll. The sticking is plain CSS (`.card-stack` in globals.css); `StackMotion` in Motion.tsx shrinks the cards underneath a little. Off for reduced motion and on short screens. If a fourth card is added, give it its own `top` and margin in `.card-stack`.
 - The menu bar now goes dark only when both sides of the middle are over navy (`Header.tsx`), so a navy card on one half does not flip it.
 
 ## 2027-01-01: New Home hero video (branch `hero-teams`, not live yet)

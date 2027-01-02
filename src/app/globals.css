@@ -1030,3 +1030,38 @@ body[data-menu="open"] .mobile-book-bar {
     animation-timeline: scroll(root);
   }
 }
+
+/* Phones: cards that stack like a deck while you scroll (Home "Roles our team has filled").
+   Each card sticks under the header and the next one slides over it, leaving the edge of the one below showing.
+   Off for reduced motion and when the screen is too short (or the text too big) to fit a whole card. */
+@media (max-width: 639px) and (min-height: 35rem) and (prefers-reduced-motion: no-preference) {
+  /* The bottom margins make all the cards let go at the same moment */
+  .card-stack {
+    display: flow-root;
+    margin-bottom: -1rem;
+  }
+  .card-stack > li {
+    position: sticky;
+    min-height: 25rem;
+  }
+  .card-stack > li:nth-child(1) {
+    top: 5rem;
+    margin-bottom: 2.75rem;
+  }
+  .card-stack > li:nth-child(2) {
+    top: 5.875rem;
+    margin-bottom: 1.875rem;
+  }
+  .card-stack > li:nth-child(3) {
+    top: 6.75rem;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 359px) {
+    .card-stack > li {
+      min-height: 26.75rem;
+    }
+  }
+  .card-stack > li + li > [data-stack-card] {
+    box-shadow: 0 -10px 28px -12px rgb(11 20 51 / 0.18);
+  }
+}

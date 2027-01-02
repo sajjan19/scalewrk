@@ -118,6 +118,46 @@ export function DrawMotion({ targetId }: { targetId: string }) {
   return null;
 }
 
+/* Phones: as the next card slides over a stuck one (card-stack in globals.css), the card underneath shrinks a
+   little, so the cards read as a deck. The sticking itself is plain CSS, so scrolling stays normal. */
+export function StackMotion({ targetId }: { targetId: string }) {
+  useEffect(() => {
+    const list = document.getElementById(targetId);
+    if (!list) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    // Same conditions as card-stack in globals.css
+    mm.add("(max-width: 639px) and (min-height: 35rem) and (prefers-reduced-motion: no-preference)", () => {
+      const items = [...list.children] as HTMLElement[];
+      // Where the page is scrolled to when card i reaches its stuck place
+      const stuckAt = (i: number) => {
+        let y = list.getBoundingClientRect().top + window.scrollY;
+        for (let k = 0; k < i; k++) y += items[k].offsetHeight + parseFloat(getComputedStyle(items[k]).marginBottom);
+        return y - parseFloat(getComputedStyle(items[i]).top);
+      };
+      items.slice(0, -1).forEach((item, i) => {
+        gsap.fromTo(
+          item.querySelector("[data-stack-card]"),
+          { scale: 1 },
+          {
+            scale: 1 - 0.035 * (items.length - 1 - i),
+            transformOrigin: "50% 0%",
+            ease: "none",
+            scrollTrigger: {
+              start: () => stuckAt(i + 1) - item.offsetHeight,
+              end: () => stuckAt(items.length - 1),
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      });
+    });
+    return () => mm.revert();
+  }, [targetId]);
+  return null;
+}
+
 /* The scrolling company strip: GSAP runs the loop instead of CSS, so hovering can slow it right down
    (and speed it back up) instead of stopping dead. */
 export function MarqueeMotion({ targetId }: { targetId: string }) {

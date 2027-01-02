@@ -1,6 +1,6 @@
 import { Building2, CircleCheck, Layers, MapPin, Rocket, ShieldCheck, TrendingUp } from "lucide-react";
 import { Container, Section, SectionHeading } from "./ui";
-import { DrawMotion, MarqueeMotion } from "./Motion";
+import { DrawMotion, MarqueeMotion, StackMotion } from "./Motion";
 import { IconBadge } from "./visuals";
 import { placements, showPlacements } from "@/content/clients";
 import { founders } from "@/content/founders";
@@ -55,13 +55,14 @@ export function FounderExperienceStrip({ className = "" }: { className?: string 
 // "Past placements" on Home: roles our team has filled, without company names (src/content/clients.ts)
 const roleIcons = { rocket: Rocket, layers: Layers, shield: ShieldCheck };
 
-// Three cards of the same size, side by side on computers and stacked on phones and tablets.
+// Three cards of the same size, side by side on computers and one under the other on tablets.
+// Phones: the cards stack like a deck as you scroll (card-stack in globals.css, StackMotion in Motion.tsx).
 export function PlacementsSection() {
   if (!showPlacements || placements.length === 0) return null;
   return (
     <Section>
       <SectionHeading title="Roles our team has filled" />
-      <ul id="placements" className="mt-10 grid auto-rows-fr gap-4 sm:mt-12 lg:grid-cols-3">
+      <ul id="placements" className="card-stack mt-10 grid auto-rows-fr gap-4 sm:mt-12 lg:grid-cols-3">
         {placements.map((p) => {
           const facts = [
             { icon: TrendingUp, text: p.stage },
@@ -69,10 +70,8 @@ export function PlacementsSection() {
             { icon: MapPin, text: p.location },
           ].filter((f) => f.text);
           return (
-            <li
-              key={p.role}
-              className="flex flex-col rounded-2xl border border-line bg-surface p-6 xl:p-8"
-            >
+            <li key={p.role} className="flex">
+              <div data-stack-card className="flex w-full flex-col rounded-2xl border border-line bg-surface p-6 xl:p-8">
               <div className="flex items-start justify-between">
                 <IconBadge icon={roleIcons[p.icon]} size="lg" />
                 <p className="inline-flex items-center gap-1.5 text-sm font-medium text-green">
@@ -93,12 +92,14 @@ export function PlacementsSection() {
                 ))}
               </ul>
               {p.note && <p className="mt-6 border-t border-line pt-5 text-[15px] leading-relaxed text-body">{p.note}</p>}
+              </div>
             </li>
           );
         })}
       </ul>
       {/* Each "Filled" tick draws itself once the panel is in view */}
       <DrawMotion targetId="placements" />
+      <StackMotion targetId="placements" />
     </Section>
   );
 }
