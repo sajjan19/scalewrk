@@ -6,7 +6,7 @@
 <style>*{margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#000}#root{position:absolute;inset:0}#view{position:absolute;inset:0;width:1920px;height:1080px}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="35.25" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
+<div id="root" data-composition-id="main" data-start="0" data-duration="36.45" data-fps="24" data-width="1920" data-height="1080" data-no-timeline>
   <canvas id="view" width="1920" height="1080" data-layout-ignore></canvas>
 </div>
 <script id="frag" type="x-shader/x-fragment">#version 300 es
@@ -24,7 +24,8 @@ uniform float mixAB, cover, travel, fog;
 out vec4 o;
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
 uniform vec3 tint;
-uniform vec4 flare;            // the engines lighting: where, how strong, how wide
+uniform mat3 g0, g1;           // from the screen to the room behind the glass front, at the start and end of the shutter
+uniform vec2 glass;            // how much of the room shows, how much of the window frames
 vec3 look(sampler2D t, vec2 v, vec4 w, vec2 s){
   vec2 d=(v-s)*vec2(16./9.,1.); return texture(t,w.xy+vec2(d.x,d.y*w.w)*w.z*9./16.).rgb;
 }
@@ -37,6 +38,13 @@ vec3 scene(vec2 uv, float f){
   if(portal>0.){ vec2 q=abs(vb-.5)*2.; q*=q; m=portal*(1.-smoothstep(mix(1.25,.72,edge),mix(1.4,1.,edge),pow(dot(q,q),.25))); }
   vec3 c=vec3(0.);
   if(m<1.) c+=look(A,va,winA,scrA)*tint*(1.-m);
+  if(glass.x>0.){
+    vec3 h=mix(g0*vec3(uv,1.),g1*vec3(uv,1.),f); vec2 q=h.xy/h.z, e=min(q,1.-q); float in_=smoothstep(-.004,.008,min(e.x,e.y))*glass.x;
+    if(in_>0.){ vec3 L=vec3(.3,.59,.11); float here=dot(c,L), near=dot(textureLod(A,va,4.5).rgb,L);
+      float bars=mix(1.,smoothstep(.3,.8,here/max(near,.02))*smoothstep(.03,.12,here),glass.y);
+      vec3 room=look(B,q,winB,scrB); room=room*mix(vec3(1.),vec3(1.3,1.15,1.),glass.y)+c*.3*glass.y;
+      c=mix(c,mix(c*.6,room,bars),in_); }
+  }
   if(m>0.) c+=look(B,vb,winB,scrB)*m;
   return c;
 }
@@ -54,7 +62,6 @@ void main(){
   vec2 uv=vec2(gl_FragCoord.x/1920.,1.-gl_FragCoord.y/1080.);
   vec3 bg=vec3(0.); float jj=ign(gl_FragCoord.xy);
   for(int i=0;i<24;i++) bg+=scene(uv,(float(i)+jj)/24.)/24.;   // motion blur
-  if(flare.z>0.){ vec2 q=(uv-flare.xy)*vec2(16./9.,1.); float d=dot(q,q)/(flare.w*flare.w); bg=1.-(1.-min(bg,1.))*(1.-min(1.,flare.z)*vec3(1.,.8,.52)*exp(-d))*(1.-min(1.,flare.z)*vec3(.9,.5,.2)*exp(-d*.3)); }
   vec3 col=vec3(0.); float al=0.;
   if(cover>.01){
     vec3 rd=normalize(vec3((uv-.5)*vec2(16./9.,-1.)*1.25,1.)), ro=vec3(11.3,20.,travel), sun=normalize(vec3(.55,.7,.35));
@@ -86,8 +93,8 @@ void main(){
 <script>
 // From Earth through the clouds to San Francisco, into a building where a small team works, back out of their window
 // and along the skyline to New York, into a bigger team's office, back out and along to Seattle, into a large team's office, back out and along
-// to Los Angeles, straight at the rocket standing there, which lifts off, then up after it through the clouds to Earth.
-const END=35.25, UP=33, DOWN=3.9;
+// to Los Angeles, into the office building there, where engineers watch their rocket lift off, then up after it through the clouds to Earth.
+const END=36.45, UP=34.2, DOWN=3.9;
 // tgt: the spot the camera flies into. dive: when it speeds up and when the next picture fills the screen.
 // back: when the clip starts to run backwards, out of the window, and how long that takes.
 // melt: the next picture fades in over the whole screen during the dive, instead of opening from a small spot.
@@ -102,8 +109,8 @@ const shots=[
   {clip:4,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:15.3,back:[18.2,1.4],pan:[19.15,20.1],right:true},
   {clip:5,win:[.5,.5,1],scr:[.53,.5],tgt:[.28,.66],full:20.1,drift:.04,dive:[21.3,22.9],deep:6,melt:[.5,.8],soft:.35},   // down and left, into the tower there, which becomes the office tower
   {clip:6,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:22.9,back:[25.7,1.4],pan:[26.65,27.6],right:true},
-  {clip:8,win:[.5,.5,1],scr:[.5,.5],tgt:[.711,.357],to:[.64,.48],full:27.6,dive:[28.6,30],deep:2.3,melt:[.87,.95]},   // straight at the rocket; the flare of its engines covers the change of clip
-  {clip:9,win:[.413,.345,.62],scr:[.5,.5],tgt:[.64,.48],full:30},   // starts close on the rocket as it lifts off, then draws back
+  {clip:8,win:[.5,.5,1],scr:[.5,.5],tgt:[.433,.6],full:27.6,drift:.0001,dive:[28.6,30.1],deep:1.3,glass:true},   // the drone flies at the building, and the launch room is already behind its glass
+  {clip:9,win:[.408,.46,.78],scr:[.5,.5],tgt:[.5,.5],full:30.1},
 ];
 const cv=document.getElementById('view'), gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
@@ -122,29 +129,41 @@ function cam(i,t){ // where the target sits on screen, zoom
   const s=shots[i];
   if(i===0) return [...s.tgt,1];
   let z=Math.exp((s.drift||0)*Math.max(0,t-s.full+.5)), g=0;
-  const lift=i===8?.06*Math.pow(Math.max(0,t-31.8),2):0;   // the camera keeps rising after the rocket
-  if(i===8) z*=Math.exp(.35*Math.pow(Math.max(0,t-31.8),1.5));   // and pushes on into the clouds
-  if(i===8) z*=1+.64*Math.pow(1-Math.min(1,Math.max(0,(t-30)/1.1)),3);
+  const lift=i===8?.06*Math.pow(Math.max(0,t-33),2):0;   // the camera keeps rising after the rocket
+  if(i===8) z*=Math.exp(.35*Math.pow(Math.max(0,t-33),1.5));   // and pushes on into the clouds
   if(s.dive){ g=ss(...s.dive,t); z*=Math.exp(Math.log(s.deep||9)*g); }
   const to=s.to||[.5,.5]; return [mixv(s.tgt[0],to[0],ss(0,.7,g)),mixv(s.tgt[1],to[1],ss(0,.7,g))+lift,z];
 }
 // before it fills the screen, a picture is locked onto the target inside the one before it
-function inside(i,t){ const o=cam(i-1,t), e=cam(i-1,shots[i].full); const k=shots[i-1].soft||1; return [.5+(o[0]-.5)*k,.5+(o[1]-.5)*k,Math.pow(o[2]/e[2],k)*(i===8?1.64:1)]; }
+function inside(i,t){ const o=cam(i-1,t), e=cam(i-1,shots[i].full); const k=shots[i-1].soft||1; return [.5+(o[0]-.5)*k,.5+(o[1]-.5)*k,Math.pow(o[2]/e[2],k)]; }
 let ready=false,tex=[],clouds;
 // where each clip is, in seconds; on the way back up the first one runs backwards
-const plain=(i,t)=>i===0?t:i===3?2.4+.5*(t-11.9):i===5?2.2+.5*(t-19.6):i===7?.3+.56*(t-27.55):t-[0,3.15,7,0,14.4,0,22.3,27,28.35][i];   // the cities play slower
+const plain=(i,t)=>i===0?t:i===3?2.4+.5*(t-11.9):i===5?2.2+.5*(t-19.6):i===7?.3+.5*(t-27.55)+1.08*Math.pow(Math.max(0,t-28.5),2):i===8?.25*Math.max(0,t-28.6)+.75*Math.max(0,t-29.9):t-[0,3.15,7,0,14.4,0,22.3,27,28.35][i];   // the cities play slower
 const clipTime=(i,t)=>{ const b=shots[i].back;
   if(i===0&&t>END/2) return 2.7*Math.pow(Math.max(0,(END-t)/(END-UP)),1.5);
   if(b&&t>b[0]) return Math.min(95/24,plain(i,b[0]))*(1-Math.pow(Math.min(1,(t-b[0])/b[1]),1.7));
   return plain(i,t); };
-const frames=[], shown=[];
+// the glass front of the building in Los Angeles: its corners (top left, top right, bottom right, bottom left) in some frames
+const front=[[0,.407,.461,.6,.460,.6,.635,.407,.655],[32,.369,.454,.632,.455,.632,.679,.369,.710],[64,.286,.40,.69,.396,.69,.743,.286,.80],
+  [71,.255,.381,.708,.381,.708,.757,.255,.826],[83,.182,.324,.75,.335,.75,.805,.182,.90],[95,.05,.21,.816,.285,.816,.882,.05,1.02]];
+function room(i,k,t){ // the matrix that turns a place on the screen into a place in the room
+  let n=0; while(n<front.length-2&&k>front[n+1][0])n++;
+  const a=front[n],b=front[n+1],f=Math.min(1,Math.max(0,(k-a[0])/(b[0]-a[0]))),c=cam(i,t),land=ss(29.3,30.08,t);
+  const p=[0,0,1,0,1,1,0,1].map((v,j)=>{ const o=j%2, m=(front[Math.min(n+1,5)][j+1]-a[j+1])/(b[0]-a[0]),
+      s0=n?(b[j+1]-front[n-1][j+1])/(b[0]-front[n-1][0]):m, s1=n<4?(front[n+2][j+1]-a[j+1])/(front[n+2][0]-a[0]):2*m-s0, d=b[0]-a[0];
+    const q=(2*f**3-3*f*f+1)*a[j+1]+(f**3-2*f*f+f)*s0*d+(3*f*f-2*f**3)*b[j+1]+(f**3-f*f)*s1*d;
+    return mixv((q-shots[i].tgt[o])*c[2]+c[o],v,land); });
+  const [x0,y0,x1,y1,x2,y2,x3,y3]=p, dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1,
+    g=(dx3*dy2-dx2*dy3)/D,h=(dx1*dy3-dx3*dy1)/D, A=x1-x0+g*x1,B=x3-x0+h*x3,C=x0,d=y1-y0+g*y1,e=y3-y0+h*y3,F=y0;
+  const m=[e-F*h,F*g-d,d*h-e*g, C*h-B,A-C*g,B*g-A*h, B*F-C*e,C*d-A*F,A*e-B*d], w=m[8]||1; return m.map(v=>v/w); }
+const frames=[], shown=[], span=[];
 // when a clip runs faster than normal, the frames it skips are averaged into a soft motion blur
 const mixer=Object.assign(document.createElement('canvas'),{width:1280,height:720}), mx=mixer.getContext('2d');
 function clipFrame(i,t){ const exact=Math.min(95,Math.max(0,clipTime(i,t)*24)), part=shots[i].drift?exact%1:0;
   const at=x=>Math.min(95,Math.max(0,shots[i].drift?Math.floor(clipTime(i,x)*24):Math.round(clipTime(i,x)*24))), k=at(t), e=at(Math.min(END,t+1/24)), n=Math.abs(e-k), key=k+'-'+e+'-'+part.toFixed(2);
-  if(shown[i]===key)return; shown[i]=key; let src=frames[i][k];
-  if(part>.02&&k<95){ mx.globalAlpha=1; mx.drawImage(frames[i][k],0,0); mx.globalAlpha=part; mx.drawImage(frames[i][k+1],0,0); src=mixer; }
-  else if(n>1){ for(let q=0;q<=n;q++){ mx.globalAlpha=1/(q+1); mx.drawImage(frames[i][k+Math.sign(e-k)*q],0,0); } src=mixer; }
+  span[i]=[n>1?k:exact,n>1?e:exact]; if(shown[i]===key)return; shown[i]=key; let src=frames[i][k];
+  if(n>1){ for(let q=0;q<=n;q++){ mx.globalAlpha=1/(q+1); mx.drawImage(frames[i][k+Math.sign(e-k)*q],0,0); } src=mixer; }
+  else if(part>.02&&k<95){ mx.globalAlpha=1; mx.drawImage(frames[i][k],0,0); mx.globalAlpha=part; mx.drawImage(frames[i][k+1],0,0); src=mixer; }
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[i].t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);gl.generateMipmap(gl.TEXTURE_2D); }
 function renderAt(t){
   if(!ready)return;
@@ -156,15 +175,16 @@ function renderAt(t){
     B=Math.min(8,A+1);
     const s=shots[A]; if(s.pan&&t>s.pan[0]) sweep=s.pan;
     if(s.dive&&t>s.dive[0]){ const u=(t-s.dive[0])/(s.dive[1]-s.dive[0]); two=inside;
-      if(s.melt) melt=ss(...s.melt,u); else { port=ss(.12,.45,u); edge=1-ss(.5,.97,u); } }
+      if(s.melt) melt=ss(...s.melt,u); else if(!s.glass) { port=ss(.12,.45,u); edge=1-ss(.5,.97,u); } }
   }
   const set=(u,i,unit,f)=>{const s=shots[i],q=u.toLowerCase();gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex[i].t);
     gl.uniform4f(U('win'+u),...s.win,tex[i].a);gl.uniform2f(U('scr'+u),...s.scr);gl.uniform2f(U('tgt'+u),...s.tgt);
     gl.uniform3f(U(q+'0'),...f(i,Math.max(0,t-.02)));gl.uniform3f(U(q+'1'),...f(i,Math.min(END,t+.02)))};
   for(const i of [A,B]) if(shots[i].clip!==undefined) clipFrame(i,t);
   const w=down?ss(2.3,3.6,t):0;   // the grey clouds warm up to meet the pink ones over San Francisco
-  const fu=t-29.9, lit=t>29.3&&t<31.5?(fu<0?ss(-.45,0,fu):Math.exp(-fu/.3)):0, zz=t<29.95?.17*cam(7,t)[2]:.238*cam(8,t)[2];
-  gl.uniform4f(U('flare'),.64,Math.min(.95,.48+zz),lit,.25+.55*lit);
+  const g=shots[A].glass&&!up&&!down;
+  if(g){ const [k,e]=span[A]; gl.uniformMatrix3fv(U('g0'),false,room(A,k,Math.max(0,t-.02))); gl.uniformMatrix3fv(U('g1'),false,room(A,e,t+.02)); }
+  gl.uniform2f(U('glass'),g?ss(27.9,28.9,t):0,1-ss(29.5,30.05,t));
   gl.uniform3f(U('tint'),1-.16*w,1-.34*w,1-.36*w);
   set('A',A,gl.TEXTURE0,one);set('B',B,gl.TEXTURE1,two);
   const far=shots[A].right?-2.4:2.4, sl=x=>{ const u=Math.min(1,Math.max(0,(x-sweep[0])/(sweep[1]-sweep[0]))); return u*u*u*(u*(u*6-15)+10); };
