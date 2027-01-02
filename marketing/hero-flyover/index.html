@@ -84,7 +84,7 @@ void main(){
 <script>
 // From Earth through the clouds to San Francisco, into a building where a small team works, back out of their window
 // and along the skyline to New York, into a bigger team's office, back out and along to Seattle, into a large team's office, back out and along
-// to Los Angeles, into an office there and a room of engineers who watch their rocket lift off, then up after it through the clouds to Earth.
+// to Los Angeles, where the view of the rocket fades into a room of engineers who watch it lift off, then up after it through the clouds to Earth.
 const END=37.5, UP=35.25, DOWN=3.9;
 // tgt: the spot the camera flies into. dive: when it speeds up and when the next picture fills the screen.
 // back: when the clip starts to run backwards, out of the window, and how long that takes.
@@ -99,7 +99,7 @@ const shots=[
   {clip:4,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:15.3,back:[18.2,1.4],pan:[19.15,20.1],right:true},
   {clip:5,win:[.5,.5,1],scr:[.53,.5],tgt:[.74,.64],full:20.1,drift:.04,dive:[21.6,22.8],deep:11},
   {clip:6,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:22.8,back:[25.7,1.4],pan:[26.65,27.6],right:true},
-  {clip:8,win:[.5,.5,1],scr:[.5,.5],tgt:[.45,.46],full:27.6,dive:[29.95,31.05],deep:4,melt:[.42,.74]},
+  {clip:8,win:[.5,.5,1],scr:[.5,.5],tgt:[.615,.427],full:27.6,drift:.0186,dive:[29.5,31.05],deep:1.001,melt:[.3,.86]},   // the rocket stands in the same spot, at the same size, in this clip and the next
   {clip:9,win:[.408,.46,.78],scr:[.5,.5],tgt:[.5,.5],full:31.05},   // zoomed in and moved to the right, so the rocket clears the headline
 ];
 const cv=document.getElementById('view'), gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
@@ -128,7 +128,7 @@ function cam(i,t){ // where the target sits on screen, zoom
 function inside(i,t){ const o=cam(i-1,t), e=cam(i-1,shots[i].full); return [o[0],o[1],o[2]/e[2]]; }
 let ready=false,tex=[],clouds;
 // where each clip is, in seconds; on the way back up the first one runs backwards
-const plain=(i,t)=>i===0?t:i===3?2.4+.5*(t-11.9):i===5?2.2+.5*(t-19.6):t-[0,3.15,7,0,14.4,0,22.3,27,30.6][i];   // the two cities start once the camera is out in the open
+const plain=(i,t)=>i===0?t:i===3?2.4+.5*(t-11.9):i===5?2.2+.5*(t-19.6):i===7?.3+.75*(t-27.55):t-[0,3.15,7,0,14.4,0,22.3,27,30.6][i];   // the cities play slower
 const clipTime=(i,t)=>{ const b=shots[i].back;
   if(i===0&&t>END/2) return 2.7*Math.pow(Math.max(0,(END-t)/(END-UP)),1.5);
   if(b&&t>b[0]) return Math.min(95/24,plain(i,b[0]))*(1-Math.pow(Math.min(1,(t-b[0])/b[1]),1.7));
