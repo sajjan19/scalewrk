@@ -89,6 +89,7 @@ const END=37.5, UP=35.25, DOWN=3.9;
 // tgt: the spot the camera flies into. dive: when it speeds up and when the next picture fills the screen.
 // back: when the clip starts to run backwards, out of the window, and how long that takes.
 // melt: the next picture fades in over the whole screen during the dive, instead of opening from a small spot.
+// soft: how much of the dive the next picture follows while it fades in (1 is all of it).
 // pan: a fast sweep along the skyline, which lands in the next city. It goes left, or right when right is set.
 // nine video clips (assets/clip0 to clip6, clip8 and clip9, one picture per frame)
 const shots=[
@@ -97,8 +98,8 @@ const shots=[
   {clip:2,win:[.5,.5,1],scr:[.53,.5],tgt:[.5,.5],full:7.8,back:[10.5,1.4],pan:[11.45,12.4]},
   {clip:3,win:[.5,.5,1],scr:[.5,.5],tgt:[.735,.62],full:12.4,drift:.04,dive:[14.1,15.3],deep:12},
   {clip:4,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:15.3,back:[18.2,1.4],pan:[19.15,20.1],right:true},
-  {clip:5,win:[.5,.5,1],scr:[.53,.5],tgt:[.74,.64],full:20.1,drift:.04,dive:[21.6,22.8],deep:11},
-  {clip:6,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:22.8,back:[25.7,1.4],pan:[26.65,27.6],right:true},
+  {clip:5,win:[.5,.5,1],scr:[.53,.5],tgt:[.29,.5],full:20.1,drift:.04,dive:[21.5,22.9],deep:3,melt:[.42,.8],soft:.3},   // toward the downtown towers, with the skyline at the same height in both clips
+  {clip:6,win:[.5,.5,1],scr:[.5,.5],tgt:[.5,.5],full:22.9,back:[25.7,1.4],pan:[26.65,27.6],right:true},
   {clip:8,win:[.5,.5,1],scr:[.5,.5],tgt:[.615,.427],full:27.6,drift:.0186,dive:[29.5,31.05],deep:1.001,melt:[.3,.86]},   // the rocket stands in the same spot, at the same size, in this clip and the next
   {clip:9,win:[.408,.46,.78],scr:[.5,.5],tgt:[.5,.5],full:31.05},   // zoomed in and moved to the right, so the rocket clears the headline
 ];
@@ -125,7 +126,7 @@ function cam(i,t){ // where the target sits on screen, zoom
   return [mixv(s.tgt[0],.5,ss(0,.7,g)),mixv(s.tgt[1],.5,ss(0,.7,g))+lift,z];
 }
 // before it fills the screen, a picture is locked onto the target inside the one before it
-function inside(i,t){ const o=cam(i-1,t), e=cam(i-1,shots[i].full); return [o[0],o[1],o[2]/e[2]]; }
+function inside(i,t){ const o=cam(i-1,t), e=cam(i-1,shots[i].full); const k=shots[i-1].soft||1; return [.5+(o[0]-.5)*k,.5+(o[1]-.5)*k,Math.pow(o[2]/e[2],k)]; }
 let ready=false,tex=[],clouds;
 // where each clip is, in seconds; on the way back up the first one runs backwards
 const plain=(i,t)=>i===0?t:i===3?2.4+.5*(t-11.9):i===5?2.2+.5*(t-19.6):i===7?.3+.75*(t-27.55):t-[0,3.15,7,0,14.4,0,22.3,27,30.6][i];   // the cities play slower
