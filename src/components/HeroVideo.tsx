@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 /*
   The clip behind the Home hero (public/hero/growth.mp4): a startup growing up. From Earth down through the clouds to San Francisco
   and a small team, out of their window to New York and a bigger team, then to Seattle and a large office, and back up to Earth.
-  It is made from still photos in marketing/hero-flyover. The teams are stock photos, so no city name shows over them.
+  It is made from eight still pictures in marketing/hero-flyover. The pictures are AI-generated, so the teams are not real clients.
   It loops, about 23 seconds a round: it ends on the same picture of Earth it starts with, so there is no jump.
   The words in the corner follow the clip's own clock.
   It pauses while it is scrolled out of view. Phones get a smaller file.
@@ -32,7 +32,7 @@ export function HeroVideo({ className = "" }: { className?: string }) {
       setScene("");
       video.removeAttribute("src");
       video.load();
-      video.poster = "/hero/cities-end.webp";
+      video.poster = "/hero/flyover-start.webp";
     };
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -93,7 +93,7 @@ export function HeroVideo({ className = "" }: { className?: string }) {
         {scenes.map((c) => (
           <span
             key={c.name}
-            className={`col-start-1 row-start-1 text-lg font-medium text-white transition-opacity duration-300 [text-shadow:0_1px_12px_rgb(6_11_32/0.9)] sm:text-xl ${
+            className={`col-start-1 row-start-1 text-lg font-medium text-white transition-opacity duration-300 [text-shadow:0_1px_3px_rgb(6_11_32/0.95),0_0_14px_rgb(6_11_32/0.95),0_0_28px_rgb(6_11_32/0.8)] sm:text-xl ${
               scene === c.name ? "opacity-100" : "opacity-0"
             }`}
           >

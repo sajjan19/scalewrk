@@ -549,8 +549,8 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 ## 2027-01-01: New Home hero video (branch `hero-teams`, not live yet)
 
 - `public/hero/growth.mp4` (computers) and `growth-small.mp4` (phones): a silent 23-second loop that shows a startup growing. Earth, down through the clouds, San Francisco, a small team, New York, a bigger team, Seattle, a large office, up through the clouds to Earth.
-- Made only from still pictures in `marketing/hero-flyover/index.html` (HyperFrames). The cities are from `public/places/`.
-- Team photos are stock photos from Unsplash (Unsplash License): small by Annie Spratt (hCb3lIB8L8E), medium by Israel Andrade (YI_9SivVt_s), large by Alex Kotliarskyi (QBpZGqEMsKg). They are not clients and not in those cities, so the corner says "Small team", "Growing team" and "Large team" over them, never a city name.
+- Made from eight still pictures the user created in Google Flow (Earth, clouds, three cities, three teams). The people and rooms are AI-generated, not clients, so the corner says "Small team", "Growing team" and "Large team" over them.
+- The camera movement is drawn in `marketing/hero-flyover/index.html` (HyperFrames): it flies into a lit window of each building and out through the room's window to the next city. The `mask-` pictures mark the glass. The pictures stay on this computer (`assets/` is not in git).
 - `HeroVideo.tsx` plays it. The times for the words are in the `scenes` list there.
 - People who turn off motion or save data get the still Earth, with no words.
 - The version before it (seven cities, `flyover.mp4`) is in the git history (commit a524ccd).

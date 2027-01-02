@@ -11,13 +11,14 @@
 </div>
 <script id="frag" type="x-shader/x-fragment">#version 300 es
 precision highp float; precision highp sampler3D;
-uniform sampler2D A, B; uniform sampler3D N;
+uniform sampler2D A, B, C, M;   // this picture, the next one, the cloud photo, the glass in the room's windows
+uniform sampler3D N;
 uniform vec4 winA, winB;   // the photo point at scr, width of the view, photo aspect
 uniform vec2 scrA, scrB;
 uniform vec3 a0, a1, b0, b1;   // camera at the start and end of this frame's shutter: where the target sits on screen, zoom
 uniform vec2 tgtA, tgtB;       // the target the camera flies at, in the unzoomed view
 uniform float portal, edge;    // the next picture opening up inside the target, and how soft its border is
-uniform vec4 pane; uniform float glass, through;   // a real window in the room: its box, whether its glass is light (1) or dark (-1), how far through it we are
+uniform float glass, through, cz;   // 1 when we leave through a window, how far through it we are, zoom of the cloud photo
 uniform float mixAB, cover, travel, fog;
 out vec4 o;
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
@@ -30,13 +31,10 @@ vec3 scene(vec2 uv, float f){
   vec2 va=(uv-ca.xy)/ca.z+tgtA, vb=(uv-cb.xy)/cb.z+tgtB;
   float m=mixAB;
   if(glass!=0.){   // the city sits behind the glass; anything in front of the window stays in front
-    vec3 room=look(A,va,winA,scrA); float l=dot(room,vec3(.3,.6,.1));
-    vec2 q=smoothstep(pane.zw+.002,pane.zw-.002,abs(va-pane.xy));
-    float k=glass>0.?smoothstep(.52,.64,l):1.-smoothstep(.40,.54,l);
-    m=portal*max(q.x*q.y*k,through);
-    return mix(room,look(B,vb,winB,scrB),m);
+    m=max(portal*look(M,va,winA,scrA).r,through);
+    return mix(look(A,va,winA,scrA),look(B,vb,winB,scrB),m);
   }
-  if(portal>0.){ m=portal*(1.-smoothstep(mix(1.43,.05,edge),mix(1.6,1.,edge),length((vb-.5)*2.))); }
+  if(portal>0.){ vec2 q=abs(vb-.5)*2.; q*=q; m=portal*(1.-smoothstep(mix(1.25,.72,edge),mix(1.4,1.,edge),pow(dot(q,q),.25))); }
   vec3 c=vec3(0.);
   if(m<1.) c+=look(A,va,winA,scrA)*(1.-m);
   if(m>0.) c+=look(B,vb,winB,scrB)*m;
@@ -77,7 +75,7 @@ void main(){
     }
     sc+=col*.25; sa+=al*.25; }
     col=sc; al=sa;
-    vec3 mist=mix(vec3(.74,.82,.92),vec3(.46,.57,.72),uv.y); col+=mist*fog*(1.-al); al+=fog*(1.-al);
+    vec3 mist=texture(C,(uv-vec2(.56,.45))/cz+vec2(.56,.45)).rgb*1.05; col*=vec3(.80,.77,.74); col=mix(col,mist,fog); al=mix(al,1.,fog);
   }
   vec3 c=bg*(1.-al)+col*.92;
   c+=(ign(gl_FragCoord.xy+17.)-.5)/255.;
@@ -91,13 +89,13 @@ void main(){
 const END=22.6, UP=20.3, DOWN=2.2;
 // tgt: the spot the camera flies into. dive: when it speeds up and when the next picture fills the screen.
 const shots=[
-  {f:'earth',win:[.5,.5,1],scr:[.53,.5],tgt:[.53,.5]},
-  {f:'san-francisco',win:[.42,.42,.8],scr:[.58,.42],tgt:[.36,.405],full:DOWN,dive:[4.2,5.5]},
-  {f:'team-small',win:[.5,.53,.97],scr:[.5,.5],tgt:[.448,.42],full:5.5,dive:[7.5,8.9],deep:9.5,pane:[.448,.34,.078,.33],glass:1},
-  {f:'new-york',win:[.5,.24,.85],scr:[.58,.22],tgt:[.62,.42],full:8.9,dive:[10.3,11.6]},
-  {f:'team-medium',win:[.5,.55,.97],scr:[.5,.5],tgt:[.507,.45],full:11.6,dive:[13.5,15],deep:14,pane:[.507,.458,.0425,.133],glass:-1},
-  {f:'seattle',win:[.40,.5,.8],scr:[.58,.5],tgt:[.56,.5],full:15,dive:[16.4,17.7]},
-  {f:'team-large',win:[.5,.52,.97],scr:[.5,.5],tgt:[.72,.42],full:17.7},
+  {f:'earth',win:[.53,.5,1],scr:[.5,.5],tgt:[.44,.52]},
+  {f:'san-francisco',win:[.54,.5,.92],scr:[.5,.5],tgt:[.720,.822],full:DOWN,dive:[4.1,5.5],deep:13},
+  {f:'team-small',win:[.54,.5,.92],scr:[.5,.5],tgt:[.613,.39],full:5.5,dive:[7.5,8.9],deep:7,mask:1},
+  {f:'new-york',win:[.54,.5,.92],scr:[.5,.5],tgt:[.635,.60],full:8.9,dive:[10.2,11.6],deep:11},
+  {f:'team-medium',win:[.53,.5,.94],scr:[.5,.5],tgt:[.81,.30],full:11.6,dive:[13.6,15],deep:7,mask:1},
+  {f:'seattle',win:[.54,.5,.92],scr:[.5,.5],tgt:[.625,.56],full:15,dive:[16.3,17.7],deep:11},
+  {f:'team-large',win:[.54,.5,.92],scr:[.5,.5],tgt:[.63,.34],full:17.7},
 ];
 const cv=document.getElementById('view'), gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
@@ -109,7 +107,7 @@ let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967
 const n=new Float32Array(64**3).map(rnd);
 const t3=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_3D,t3);gl.texImage3D(gl.TEXTURE_3D,0,gl.R16F,64,64,64,0,gl.RED,gl.FLOAT,n);
 for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_3D,k,gl.LINEAR);
-gl.uniform1i(U('A'),0);gl.uniform1i(U('B'),1);gl.uniform1i(U('N'),2);
+gl.uniform1i(U('A'),0);gl.uniform1i(U('B'),1);gl.uniform1i(U('N'),2);gl.uniform1i(U('C'),3);gl.uniform1i(U('M'),4);
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const mixv=(a,b,x)=>a+(b-a)*x;
 function cam(i,t){ // where the target sits on screen, zoom
@@ -123,38 +121,40 @@ function cam(i,t){ // where the target sits on screen, zoom
 }
 // before it fills the screen, a picture is locked onto the target inside the one before it
 // behind a window the city is far away, so it hardly changes size while the window grows around it
-function inside(i,t){ const w=shots[i-1]; if(w.pane){ const g=ss(w.dive[0]-.6,w.dive[1],t); return [.5,.5,.93+.07*g]; }
+function inside(i,t){ const w=shots[i-1]; if(w.mask){ const g=ss(w.dive[0]-.6,w.dive[1],t); return [.5,.5,.93+.07*g]; }
    const o=cam(i-1,t), e=cam(i-1,shots[i].full); return [o[0],o[1],o[2]/e[2]]; }
-let ready=false,tex=[];
+let ready=false,tex=[],clouds,masks={};
 function renderAt(t){
   if(!ready)return;
   t=Math.min(END,Math.max(0,t));
   const up=t>shots[6].full+.5, cloudy=up||t<4;
-  let A=0,B=1,d=t-DOWN,port=0,edge=.1,glass=0,through=0,pane=[0,0,0,0], one=cam, two=cam;
+  let A=0,B=1,d=t-DOWN,port=0,edge=.1,glass=0,through=0, one=cam, two=cam;
   if(up){ A=6;B=0;d=t-UP; } else if(!cloudy){
     A=1; for(let i=1;i<6;i++) if(t>=shots[i].full)A=i;
     if(t>=shots[6].full)A=6;
     B=Math.min(6,A+1);
     const s=shots[A];
-    if(s.dive&&t>s.dive[0]-(s.pane?.6:0)){ const u=(t-s.dive[0])/(s.dive[1]-s.dive[0]); two=inside;
-      if(s.pane){ glass=s.glass; pane=s.pane; port=ss(-.4,.05,u); through=ss(.86,.97,u); }
-      else { port=ss(.22,.6,u); edge=1-ss(.5,.97,u); } }
+    if(s.dive&&t>s.dive[0]-(s.mask?.25:0)){ const u=(t-s.dive[0])/(s.dive[1]-s.dive[0]); two=inside;
+      if(s.mask){ glass=1; port=ss(-.15,.32,u); through=ss(.62,.9,u); }
+      else { port=ss(.12,.45,u); edge=1-ss(.5,.97,u); } }
   }
   const set=(u,i,unit,f)=>{const s=shots[i],q=u.toLowerCase();gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex[i].t);
     gl.uniform4f(U('win'+u),...s.win,tex[i].a);gl.uniform2f(U('scr'+u),...s.scr);gl.uniform2f(U('tgt'+u),...(f===inside?[.5,.5]:s.tgt));
     gl.uniform3f(U(q+'0'),...f(i,Math.max(0,t-.02)));gl.uniform3f(U(q+'1'),...f(i,Math.min(END,t+.02)))};
   set('A',A,gl.TEXTURE0,one);set('B',B,gl.TEXTURE1,two);
-  gl.uniform1f(U('portal'),port);gl.uniform1f(U('glass'),glass);gl.uniform1f(U('through'),through);gl.uniform4f(U('pane'),...pane);gl.uniform1f(U('edge'),edge);
+  gl.uniform1f(U('portal'),port);gl.uniform1f(U('glass'),glass);gl.uniform1f(U('through'),through);gl.uniform1f(U('cz'),1.12+.16*(d+1));gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,clouds.t);if(glass){gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,masks[A].t);}gl.uniform1f(U('edge'),edge);
   const k=up?7:0;
   const c=!cloudy?0:d<0?ss(-1.0,-.12,d):1-ss(.1,1.15,d);
-  gl.uniform1f(U('mixAB'),cloudy?ss(-.12,.12,d):0);gl.uniform1f(U('cover'),c);gl.uniform1f(U('fog'),ss(-.45,-.14,d)*(1-ss(.14,.5,d)));
+  gl.uniform1f(U('mixAB'),cloudy?ss(-.12,.12,d):0);gl.uniform1f(U('cover'),c);gl.uniform1f(U('fog'),ss(-.62,-.16,d)*(1-ss(.16,.62,d)));
   gl.uniform1f(U('travel'),t*2.1+k*3.3+1.1*(ss(-1,1,d)));
   gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();
 }
 window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};
-window.__hf.buildReady.photos=Promise.all(shots.map(async s=>{const im=new Image();im.src='assets/'+s.f+'.jpg';await im.decode();return im})).then(ims=>{
-  tex=ims.map(im=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.MIRRORED_REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.MIRRORED_REPEAT);return{t,a:im.width/im.height}});
+const load=async f=>{const im=new Image();im.src='assets/'+f+'.jpg';await im.decode();return im};
+const texture=im=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);return{t,a:im.width/im.height}};
+window.__hf.buildReady.photos=Promise.all([...shots.map(s=>s.f),'clouds','mask-team-small','mask-team-medium'].map(load)).then(ims=>{
+  const all=ims.map(texture);tex=all.slice(0,7);clouds=all[7];masks={2:all[8],4:all[9]};
   ready=true;renderAt(last);
 });
 let last=0;
