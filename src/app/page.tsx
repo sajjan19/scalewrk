@@ -91,17 +91,17 @@ export default function Home() {
     <>
       {/* Hero */}
       {/* The clip (HeroVideo) fills the whole first screen, also behind the see-through nav bar, with the words on top.
-          Phones: the words sit at the bottom. Tablets up: on the left, in the middle.
+          Phones: the nav bar is clear at the top and the words sit low, so the picture runs edge to edge. Tablets up: on the left, in the middle.
           .hero-shade darkens the picture only where the words are. The rest of the page is white. */}
       <section className="theme-dark relative -mt-[65px] flex min-h-svh overflow-hidden">
         <HeroVideo className="absolute inset-0 h-full w-full object-cover" />
         <div aria-hidden="true" className="hero-shade absolute inset-0" />
-        <Container className="relative flex items-end pt-24 pb-10 sm:items-center sm:pt-32 sm:pb-20">
+        <Container className="relative flex items-end pt-24 pb-6 sm:items-center sm:pt-32 sm:pb-20">
           <div>
             {/* Hero pieces come in one after another on page load, in the order of data-hero (HeroMotion, GSAP) */}
             {/* One sentence per line, never wrapping (the size shrinks on small phones so it fits, and never grows past
-                9vw on phones, even when someone sets a very large text size) */}
-            <h1 className="text-ink text-[min(clamp(1.75rem,9vw,2.75rem),9vw)] leading-[1.08] font-bold tracking-tight sm:text-6xl">
+                9.4vw on phones, even when someone sets a very large text size) */}
+            <h1 className="text-ink text-[min(clamp(1.75rem,9.4vw,2.75rem),9.4vw)] leading-[1.08] font-bold tracking-tight sm:text-6xl">
               <span data-hero="1" className="block whitespace-nowrap">
                 AI-powered search.
               </span>
@@ -109,16 +109,16 @@ export default function Home() {
                 Human connection.
               </span>
             </h1>
-            <p data-hero="3" className="mt-4 max-w-md text-lg leading-relaxed text-ink text-pretty sm:mt-5 sm:text-xl sm:leading-relaxed">
+            <p data-hero="3" className="mt-3 max-w-md text-base leading-normal text-ink text-pretty sm:mt-5 sm:text-xl sm:leading-relaxed">
               We help venture-backed startups hire engineers, AI specialists and sales leaders across the US and Canada.
             </p>
             {/* One button per audience: startups book a call, candidates go to For Candidates.
                 Side by side on every screen; on phones they share the width and "Find a role" is shorter */}
-            <div data-hero="4" className="mt-6 flex gap-2 sm:mt-8 sm:gap-3">
-              <Button href={bookingHref} variant="brand" className="flex-1 sm:flex-none">
+            <div data-hero="4" className="mt-5 flex gap-2 sm:mt-8 sm:gap-3">
+              <Button href={bookingHref} variant="brand" className="flex-1 whitespace-nowrap max-sm:px-3 sm:flex-none">
                 <CalendarIcon /> Book a call
               </Button>
-              <Button href="/engineers" variant="secondary" className="flex-1 sm:flex-none">
+              <Button href="/engineers" variant="secondary" className="flex-1 max-sm:border max-sm:border-white/40 max-sm:bg-white/15 sm:flex-none">
                 <span className="sm:hidden">Find a role</span>
                 <span className="hidden sm:inline">Find your next role</span>
               </Button>

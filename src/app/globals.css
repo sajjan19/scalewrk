@@ -930,8 +930,8 @@ body[data-menu="open"] .mobile-book-bar {
 /* Navy shade over the full-screen hero clip (HeroVideo.tsx), only where the words are */
 .hero-shade {
   background:
-    linear-gradient(to top, rgb(11 20 51 / 0.97), rgb(11 20 51 / 0.9) 16rem, rgb(11 20 51 / 0.62) 20rem, transparent 30rem),
-    linear-gradient(to bottom, rgb(11 20 51 / 0.55), transparent 8rem);
+    linear-gradient(to top, rgb(11 20 51 / 0.88), rgb(11 20 51 / 0.78) 10rem, rgb(11 20 51 / 0.62) 16rem, rgb(11 20 51 / 0.3) 20rem, transparent 26rem),
+    linear-gradient(to bottom, rgb(11 20 51 / 0.6), transparent 7rem);
 }
 @media (min-width: 640px) {
   .hero-shade {

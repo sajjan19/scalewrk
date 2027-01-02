@@ -43,10 +43,12 @@ function crumbFor(pathname: string) {
 function useBehind(pathname: string) {
   const [dark, setDark] = useState(true);
   const [section, setSection] = useState<string | null>(null);
+  const [atTop, setAtTop] = useState(true);
   useEffect(() => {
     let frame = 0;
     const check = () => {
       frame = 0;
+      setAtTop(window.scrollY < 24);
       // Dark only when both sides of the middle are dark, so a navy card on one half doesn't count
       setDark([0.35, 0.65].every((x) => document.elementFromPoint(window.innerWidth * x, 72)?.closest(".theme-dark, footer")));
       // The section being read is the one filling most of the screen: look 40% of the way down, not just under the bar
@@ -66,13 +68,15 @@ function useBehind(pathname: string) {
       if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
-  return { dark, section };
+  return { dark, section, atTop };
 }
 
 export function Header() {
   const pathname = usePathname();
   // See-through nav bar: dark glass over dark sections, white glass over white ones
-  const { dark: onDark, section } = useBehind(pathname);
+  const { dark: onDark, section, atTop } = useBehind(pathname);
+  // Phones, top of Home: no bar at all, so the hero clip reaches the top edge. The glass comes back on scroll
+  const clear = pathname === "/" && atTop ? "max-sm:border-transparent max-sm:bg-transparent max-sm:backdrop-blur-none" : "";
   // Where the visitor is: the page name, then the section they've scrolled to ("/ about / our team").
   // Home has no page name, so it shows just the section (nothing at the top)
   const page = crumbFor(pathname);
@@ -111,7 +115,7 @@ export function Header() {
   return (
     // No blur while the menu is open: blur would trap the full-screen menu inside the header
     <header
-      className={`sticky top-0 z-40 border-b transition-colors duration-300 ${onDark ? "theme-dark" : "theme-light"} ${open ? "border-transparent bg-surface" : "border-line bg-night/70 backdrop-blur-md"}`}
+      className={`sticky top-0 z-40 border-b transition-colors duration-300 ${onDark ? "theme-dark" : "theme-light"} ${open ? "border-transparent bg-surface" : `border-line bg-night/70 backdrop-blur-md ${clear}`}`}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
         <div className="flex min-w-0 items-center">

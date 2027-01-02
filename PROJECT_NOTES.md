@@ -548,10 +548,10 @@ See the "Decisions" section of [TODO.md](TODO.md): resume uploads, partner refer
 
 ## 2027-01-01: New Home hero video (branch `hero-teams`, not live yet)
 
-- The clip fills the whole first screen with the words on top: left and centred on computers and tablets, at the bottom on phones. `.hero-shade` in globals.css darkens it only behind the words.
+- The clip fills the whole first screen with the words on top: left and centred on computers and tablets, at the bottom on phones. `.hero-shade` in globals.css darkens it only behind the words. On phones the nav bar has no background at the top of Home (`clear` in `Header.tsx`), so the clip reaches the top edge; the glass bar comes back on scroll.
 - `public/hero/growth.mp4` (computers) and `growth-small.mp4` (phones: a tall cut that follows the action, made with `marketing/hero-flyover/phone-crop.py`): a silent 38-second loop that shows a startup growing. Earth, down through the clouds, San Francisco, a small team, New York, a bigger team, Seattle, a large team, Los Angeles, a team watching their rocket lift off, up through the clouds to Earth.
 - Made from nine short video clips (Earth, San Francisco, small team, New York, medium team, Seattle, large team, Los Angeles, rocket launch) and one cloud picture the user created in Google Flow. The people and rooms are AI-generated, not clients. The city and team names in the corner were removed (user's request).
-- The camera movement is drawn in `marketing/hero-flyover/index.html` (HyperFrames): it flies into a lit window of each building and back out of the team's window and along the skyline to the next city. At the end the camera follows the rocket into the clouds, which open onto Earth. The pictures stay on this computer (`assets/` is not in git).
+- The camera movement is drawn in `marketing/hero-flyover/index.html` (HyperFrames): it flies into a lit window of each building and back out of the team's window and along the skyline to the next city. At the end the camera follows the rocket into the clouds, which open onto Earth. Los Angeles fades into the launch room with the rocket in the same spot and size in both clips. The pictures stay on this computer (`assets/` is not in git).
 - `HeroVideo.tsx` plays it.
 - People who turn off motion or save data get the still Earth.
 - The version before it (seven cities, `flyover.mp4`) is in the git history (commit a524ccd).
