@@ -930,7 +930,7 @@ body[data-menu="open"] .mobile-book-bar {
 /* Navy shade over the full-screen hero clip (HeroVideo.tsx), only where the words are */
 .hero-shade {
   background:
-    linear-gradient(to bottom, rgb(11 20 51 / 0.75), rgb(11 20 51 / 0.45) 5rem, rgb(11 20 51 / 0.45) 15rem, transparent 21rem),
+    linear-gradient(to bottom, rgb(7 13 36 / 0.94), rgb(7 13 36 / 0.9) 11rem, rgb(7 13 36 / 0.82) 15.5rem, rgb(7 13 36 / 0.45) 19.5rem, rgb(7 13 36 / 0.14) 23.5rem, transparent 27rem),
     linear-gradient(to top, rgb(11 20 51 / 0.85), rgb(11 20 51 / 0.6) 6rem, transparent 12rem);
 }
 @media (min-width: 640px) {
@@ -943,13 +943,6 @@ body[data-menu="open"] .mobile-book-bar {
 
 /* Phones: the hero words and buttons stand out from the moving picture. "Book a call" is white here, the strongest thing on the screen */
 @media (max-width: 639px) {
-  /* See-through Persian blue panel behind the headline and tagline */
-  .hero-panel {
-    margin-inline: -0.75rem;
-    padding: 1rem 0.75rem 1.125rem;
-    border-radius: 1rem;
-    background: rgb(28 57 187 / 0.5);
-  }
   .hero-words {
     color: #fff;
     text-shadow: 0 1px 2px rgb(11 20 51 / 0.7), 0 2px 18px rgb(11 20 51 / 0.6);
